@@ -1,0 +1,16 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Heavy datasets, cached image tensors, and stress test outputs
+data/raw/
+data/processed/roi_224/
+data/processed/train_aug_imgs/
+data/processed/cache_3ch/
+data/stress_test/
+
+# Temporary working directories
+tmp_*/
