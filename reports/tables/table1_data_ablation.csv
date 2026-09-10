@@ -1,0 +1,5 @@
+config,checkpoint,input_mode,train_samples,best_epoch,val_acc,val_f1,neu_clean_acc,neu_clean_f1,enriched_acc,enriched_f1,blur_7px_f1,blur_11px_f1,blur_acc,blur_f1,glare_acc,glare_f1
+Config A: NEU Raw (Gray 3ch),t1_cfgA_mobilenetv2_seed42_best.pth,gray_3ch,1224,25,78.36,78.39,96.39,96.39,40.48,35.11,58.68,46.84,56.81,52.92,95.28,95.31
+Config B: NEU + Reflect-101 Aug (Gray 3ch),t1_cfgB_mobilenetv2_seed42_best.pth,gray_3ch,4500,27,73.39,73.55,99.17,99.17,30.48,26.64,68.08,51.36,64.58,60.1,98.61,98.61
+Config C: NEU + Severstal + X-SDD + Aug (Gray 3ch),t1_cfgC_mobilenetv2_seed42_best.pth,gray_3ch,6600,39,96.49,96.49,100.0,100.0,87.14,87.06,54.94,41.79,55.42,48.61,98.89,98.88
+Config D: Config C + 3-Ch Fusion (Gray+CLAHE+Sobel),mobilenetv2_seed42_best.pth,fusion_3ch,6600,26,96.78,96.8,99.17,99.17,84.29,84.18,59.26,40.16,57.08,50.23,97.22,97.2

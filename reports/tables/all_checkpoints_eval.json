@@ -1,0 +1,7554 @@
+{
+  "t1_cfgA_mobilenetv2_seed42_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 42,
+    "best_epoch": 25,
+    "val_macro_f1_ckpt": 78.3929,
+    "input_mode": "gray_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.299,
+    "gpu_fps": 120.5,
+    "cpu_latency_ms": 30.88,
+    "cpu_fps": 32.38,
+    "eval_elapsed_s": 16.1,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 78.36,
+        "macro_f1": 78.39,
+        "macro_precision": 80.28,
+        "macro_recall": 78.36,
+        "per_class_f1": {
+          "crazing": 75.38,
+          "inclusion": 85.25,
+          "patches": 74.6,
+          "pitted_surface": 74.0,
+          "rolled-in_scale": 82.69,
+          "scratches": 78.43
+        },
+        "confusion_matrix": [
+          [
+            49,
+            0,
+            5,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            52,
+            2,
+            1,
+            0,
+            2
+          ],
+          [
+            8,
+            0,
+            47,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            0,
+            10,
+            37,
+            1,
+            1
+          ],
+          [
+            0,
+            13,
+            0,
+            1,
+            43,
+            0
+          ],
+          [
+            8,
+            0,
+            5,
+            2,
+            2,
+            40
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 96.39,
+        "macro_f1": 96.39,
+        "macro_precision": 96.58,
+        "macro_recall": 96.39,
+        "per_class_f1": {
+          "crazing": 99.16,
+          "inclusion": 93.65,
+          "patches": 97.56,
+          "pitted_surface": 93.22,
+          "rolled-in_scale": 100.0,
+          "scratches": 94.74
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            55,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            2,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 40.48,
+        "macro_f1": 35.11,
+        "macro_precision": 37.32,
+        "macro_recall": 40.48,
+        "per_class_f1": {
+          "crazing": 48.89,
+          "inclusion": 60.67,
+          "patches": 48.94,
+          "pitted_surface": 9.3,
+          "rolled-in_scale": 17.86,
+          "scratches": 25.0
+        },
+        "confusion_matrix": [
+          [
+            22,
+            0,
+            11,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            27,
+            2,
+            2,
+            1,
+            3
+          ],
+          [
+            8,
+            0,
+            23,
+            0,
+            3,
+            1
+          ],
+          [
+            19,
+            0,
+            8,
+            2,
+            4,
+            2
+          ],
+          [
+            0,
+            27,
+            0,
+            3,
+            5,
+            0
+          ],
+          [
+            6,
+            0,
+            15,
+            1,
+            7,
+            6
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 56.81,
+        "macro_f1": 52.92,
+        "macro_precision": 56.61,
+        "macro_recall": 56.81,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 56.21,
+          "patches": 93.81,
+          "pitted_surface": 42.78,
+          "rolled-in_scale": 47.18,
+          "scratches": 77.55
+        },
+        "confusion_matrix": [
+          [
+            0,
+            10,
+            0,
+            14,
+            96,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            106,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            0,
+            40,
+            1,
+            0
+          ],
+          [
+            0,
+            52,
+            0,
+            1,
+            67,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            1,
+            0,
+            76
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 95.28,
+        "macro_f1": 95.31,
+        "macro_precision": 95.59,
+        "macro_recall": 95.28,
+        "per_class_f1": {
+          "crazing": 99.16,
+          "inclusion": 91.47,
+          "patches": 96.67,
+          "pitted_surface": 89.83,
+          "rolled-in_scale": 100.0,
+          "scratches": 94.74
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            58,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            53,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            2,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 63.06,
+        "macro_f1": 58.68,
+        "macro_precision": 60.18,
+        "macro_recall": 63.06,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 62.5,
+          "patches": 98.31,
+          "pitted_surface": 56.57,
+          "rolled-in_scale": 52.35,
+          "scratches": 82.35
+        },
+        "confusion_matrix": [
+          [
+            0,
+            3,
+            0,
+            7,
+            50,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            58,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            28,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            1,
+            39,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            1,
+            0,
+            42
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 50.56,
+        "macro_f1": 46.84,
+        "macro_precision": 52.41,
+        "macro_recall": 50.56,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 51.06,
+          "patches": 88.89,
+          "pitted_surface": 27.27,
+          "rolled-in_scale": 41.48,
+          "scratches": 72.34
+        },
+        "confusion_matrix": [
+          [
+            0,
+            7,
+            0,
+            7,
+            46,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            48,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            47,
+            0,
+            12,
+            1,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            28,
+            0
+          ],
+          [
+            0,
+            26,
+            0,
+            0,
+            0,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  "t1_cfgB_mobilenetv2_seed42_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 42,
+    "best_epoch": 27,
+    "val_macro_f1_ckpt": 73.5473,
+    "input_mode": "gray_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.501,
+    "gpu_fps": 117.63,
+    "cpu_latency_ms": 29.718,
+    "cpu_fps": 33.65,
+    "eval_elapsed_s": 14.72,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 73.39,
+        "macro_f1": 73.55,
+        "macro_precision": 75.23,
+        "macro_recall": 73.39,
+        "per_class_f1": {
+          "crazing": 73.58,
+          "inclusion": 77.19,
+          "patches": 69.01,
+          "pitted_surface": 71.29,
+          "rolled-in_scale": 72.73,
+          "scratches": 77.48
+        },
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            16,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            44,
+            2,
+            1,
+            0,
+            10
+          ],
+          [
+            5,
+            0,
+            49,
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            0,
+            16,
+            36,
+            2,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            4,
+            40,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            1,
+            9,
+            43
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.17,
+        "macro_f1": 99.17,
+        "macro_precision": 99.18,
+        "macro_recall": 99.17,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 97.52,
+          "patches": 100.0,
+          "pitted_surface": 99.17,
+          "rolled-in_scale": 100.0,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 30.48,
+        "macro_f1": 26.64,
+        "macro_precision": 26.46,
+        "macro_recall": 30.48,
+        "per_class_f1": {
+          "crazing": 23.53,
+          "inclusion": 49.38,
+          "patches": 45.71,
+          "pitted_surface": 0.0,
+          "rolled-in_scale": 12.66,
+          "scratches": 28.57
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            22,
+            1,
+            4,
+            2
+          ],
+          [
+            0,
+            20,
+            2,
+            0,
+            0,
+            13
+          ],
+          [
+            1,
+            0,
+            24,
+            0,
+            7,
+            3
+          ],
+          [
+            7,
+            1,
+            14,
+            0,
+            12,
+            1
+          ],
+          [
+            0,
+            25,
+            0,
+            5,
+            5,
+            0
+          ],
+          [
+            2,
+            0,
+            8,
+            0,
+            16,
+            9
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 64.58,
+        "macro_f1": 60.1,
+        "macro_precision": 76.7,
+        "macro_recall": 64.58,
+        "per_class_f1": {
+          "crazing": 1.65,
+          "inclusion": 66.67,
+          "patches": 97.89,
+          "pitted_surface": 56.44,
+          "rolled-in_scale": 52.09,
+          "scratches": 85.85
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1,
+            11,
+            107,
+            0
+          ],
+          [
+            0,
+            119,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            116,
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            62,
+            0,
+            57,
+            1,
+            0
+          ],
+          [
+            0,
+            29,
+            0,
+            10,
+            81,
+            0
+          ],
+          [
+            0,
+            27,
+            0,
+            2,
+            0,
+            91
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.61,
+        "macro_f1": 98.61,
+        "macro_precision": 98.63,
+        "macro_recall": 98.61,
+        "per_class_f1": {
+          "crazing": 98.33,
+          "inclusion": 97.52,
+          "patches": 99.16,
+          "pitted_surface": 99.17,
+          "rolled-in_scale": 99.17,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            59,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 73.06,
+        "macro_f1": 68.08,
+        "macro_precision": 81.52,
+        "macro_recall": 73.06,
+        "per_class_f1": {
+          "crazing": 3.28,
+          "inclusion": 79.73,
+          "patches": 98.33,
+          "pitted_surface": 75.86,
+          "rolled-in_scale": 59.26,
+          "scratches": 92.04
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1,
+            4,
+            54,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            59,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            16,
+            0,
+            44,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            7,
+            48,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            52
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 56.11,
+        "macro_f1": 51.36,
+        "macro_precision": 54.56,
+        "macro_recall": 56.11,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 57.42,
+          "patches": 97.44,
+          "pitted_surface": 30.23,
+          "rolled-in_scale": 44.3,
+          "scratches": 78.79
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            7,
+            53,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            57,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            46,
+            0,
+            13,
+            1,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            3,
+            33,
+            0
+          ],
+          [
+            0,
+            19,
+            0,
+            2,
+            0,
+            39
+          ]
+        ]
+      }
+    }
+  },
+  "t1_cfgC_mobilenetv2_seed42_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 42,
+    "best_epoch": 39,
+    "val_macro_f1_ckpt": 96.4881,
+    "input_mode": "gray_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.003,
+    "gpu_fps": 124.95,
+    "cpu_latency_ms": 30.039,
+    "cpu_fps": 33.29,
+    "eval_elapsed_s": 14.22,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.49,
+        "macro_f1": 96.49,
+        "macro_precision": 96.53,
+        "macro_recall": 96.49,
+        "per_class_f1": {
+          "crazing": 98.25,
+          "inclusion": 97.3,
+          "patches": 95.65,
+          "pitted_surface": 95.65,
+          "rolled-in_scale": 98.28,
+          "scratches": 93.81
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            54,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            55,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            1,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 100.0,
+        "macro_f1": 100.0,
+        "macro_precision": 100.0,
+        "macro_recall": 100.0,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 100.0,
+          "patches": 100.0,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 100.0,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 87.14,
+        "macro_f1": 87.06,
+        "macro_precision": 87.37,
+        "macro_recall": 87.14,
+        "per_class_f1": {
+          "crazing": 90.67,
+          "inclusion": 98.55,
+          "patches": 81.82,
+          "pitted_surface": 78.79,
+          "rolled-in_scale": 98.59,
+          "scratches": 73.97
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            27,
+            1,
+            0,
+            6
+          ],
+          [
+            3,
+            0,
+            1,
+            26,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            3,
+            0,
+            27
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 55.42,
+        "macro_f1": 48.61,
+        "macro_precision": 57.38,
+        "macro_recall": 55.42,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 56.65,
+          "patches": 24.82,
+          "pitted_surface": 58.06,
+          "rolled-in_scale": 60.07,
+          "scratches": 92.04
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            35,
+            85,
+            0
+          ],
+          [
+            0,
+            115,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            87,
+            17,
+            12,
+            2,
+            2
+          ],
+          [
+            0,
+            48,
+            0,
+            72,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            9,
+            91,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            104
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.89,
+        "macro_f1": 98.88,
+        "macro_precision": 98.92,
+        "macro_recall": 98.89,
+        "per_class_f1": {
+          "crazing": 98.36,
+          "inclusion": 100.0,
+          "patches": 96.55,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 99.17,
+          "scratches": 99.17
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            56,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 63.06,
+        "macro_f1": 54.94,
+        "macro_precision": 60.48,
+        "macro_recall": 63.06,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 68.24,
+          "patches": 30.99,
+          "pitted_surface": 68.92,
+          "rolled-in_scale": 68.39,
+          "scratches": 93.1
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            21,
+            39,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            35,
+            11,
+            11,
+            1,
+            2
+          ],
+          [
+            0,
+            9,
+            0,
+            51,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            5,
+            53,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 47.78,
+        "macro_f1": 41.79,
+        "macro_precision": 54.68,
+        "macro_recall": 47.78,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 48.31,
+          "patches": 18.18,
+          "pitted_surface": 42.0,
+          "rolled-in_scale": 51.35,
+          "scratches": 90.91
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            14,
+            46,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            52,
+            6,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            39,
+            0,
+            21,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            4,
+            38,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  "mobilenetv2_seed42_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 42,
+    "best_epoch": 26,
+    "val_macro_f1_ckpt": 97.0908,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.118,
+    "gpu_fps": 123.19,
+    "cpu_latency_ms": 30.0,
+    "cpu_fps": 33.33,
+    "eval_elapsed_s": 14.4,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.78,
+        "macro_f1": 96.8,
+        "macro_precision": 96.82,
+        "macro_recall": 96.78,
+        "per_class_f1": {
+          "crazing": 98.25,
+          "inclusion": 99.12,
+          "patches": 94.74,
+          "pitted_surface": 95.58,
+          "rolled-in_scale": 100.0,
+          "scratches": 93.1
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            56,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            54,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            54,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.17,
+        "macro_f1": 99.17,
+        "macro_precision": 99.19,
+        "macro_recall": 99.17,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 98.36,
+          "patches": 100.0,
+          "pitted_surface": 99.16,
+          "rolled-in_scale": 99.17,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            59,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 84.29,
+        "macro_f1": 84.18,
+        "macro_precision": 84.72,
+        "macro_recall": 84.29,
+        "per_class_f1": {
+          "crazing": 89.47,
+          "inclusion": 94.29,
+          "patches": 84.38,
+          "pitted_surface": 70.77,
+          "rolled-in_scale": 98.59,
+          "scratches": 67.57
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            27,
+            1,
+            0,
+            6
+          ],
+          [
+            5,
+            0,
+            0,
+            23,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            2,
+            2,
+            5,
+            0,
+            25
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 57.08,
+        "macro_f1": 50.23,
+        "macro_precision": 57.82,
+        "macro_recall": 57.08,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 65.57,
+          "patches": 33.33,
+          "pitted_surface": 51.79,
+          "rolled-in_scale": 57.78,
+          "scratches": 92.92
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            3,
+            117,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            42,
+            24,
+            37,
+            17,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            58,
+            1,
+            1
+          ],
+          [
+            0,
+            10,
+            0,
+            6,
+            104,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            1,
+            105
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 97.22,
+        "macro_f1": 97.2,
+        "macro_precision": 97.31,
+        "macro_recall": 97.22,
+        "per_class_f1": {
+          "crazing": 96.72,
+          "inclusion": 97.56,
+          "patches": 94.74,
+          "pitted_surface": 96.72,
+          "rolled-in_scale": 100.0,
+          "scratches": 97.48
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            54,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 65.56,
+        "macro_f1": 59.26,
+        "macro_precision": 62.75,
+        "macro_recall": 65.56,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 75.95,
+          "patches": 51.85,
+          "pitted_surface": 69.42,
+          "rolled-in_scale": 62.7,
+          "scratches": 95.65
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            1,
+            59,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            21,
+            17,
+            7,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            42,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            58,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 48.61,
+        "macro_f1": 40.16,
+        "macro_precision": 52.63,
+        "macro_recall": 48.61,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 57.69,
+          "patches": 9.52,
+          "pitted_surface": 31.07,
+          "rolled-in_scale": 52.57,
+          "scratches": 90.09
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            27,
+            3,
+            20,
+            10,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            16,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            5,
+            46,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            1,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  "mobilenetv2_seed123_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 123,
+    "best_epoch": 49,
+    "val_macro_f1_ckpt": 96.4936,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.048,
+    "gpu_fps": 124.25,
+    "cpu_latency_ms": 30.363,
+    "cpu_fps": 32.94,
+    "eval_elapsed_s": 14.42,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.49,
+        "macro_f1": 96.49,
+        "macro_precision": 96.51,
+        "macro_recall": 96.49,
+        "per_class_f1": {
+          "crazing": 98.25,
+          "inclusion": 95.58,
+          "patches": 95.65,
+          "pitted_surface": 96.49,
+          "rolled-in_scale": 97.35,
+          "scratches": 95.65
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            54,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            55,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            55,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 98.89,
+        "macro_f1": 98.88,
+        "macro_precision": 98.9,
+        "macro_recall": 98.89,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 96.61,
+          "patches": 100.0,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 98.36,
+          "scratches": 98.33
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 86.19,
+        "macro_f1": 85.85,
+        "macro_precision": 86.28,
+        "macro_recall": 86.19,
+        "per_class_f1": {
+          "crazing": 88.31,
+          "inclusion": 90.67,
+          "patches": 86.57,
+          "pitted_surface": 73.02,
+          "rolled-in_scale": 97.14,
+          "scratches": 79.41
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            29,
+            2,
+            0,
+            1
+          ],
+          [
+            6,
+            1,
+            0,
+            23,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            2,
+            0,
+            27
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 60.97,
+        "macro_f1": 56.6,
+        "macro_precision": 62.14,
+        "macro_recall": 60.97,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 58.45,
+          "patches": 65.17,
+          "pitted_surface": 60.64,
+          "rolled-in_scale": 60.62,
+          "scratches": 94.74
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            8,
+            112,
+            0
+          ],
+          [
+            0,
+            109,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            59,
+            58,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            2,
+            107,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            0,
+            1,
+            108
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 93.06,
+        "macro_f1": 93.08,
+        "macro_precision": 93.66,
+        "macro_recall": 93.06,
+        "per_class_f1": {
+          "crazing": 87.27,
+          "inclusion": 96.67,
+          "patches": 92.44,
+          "pitted_surface": 87.22,
+          "rolled-in_scale": 95.73,
+          "scratches": 99.17
+        },
+        "confusion_matrix": [
+          [
+            48,
+            0,
+            4,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            55,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            56,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 69.44,
+        "macro_f1": 64.72,
+        "macro_precision": 65.79,
+        "macro_recall": 69.44,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 69.62,
+          "patches": 82.35,
+          "pitted_surface": 75.73,
+          "rolled-in_scale": 64.09,
+          "scratches": 96.55
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            3,
+            57,
+            0
+          ],
+          [
+            0,
+            55,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            16,
+            42,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            39,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            58,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            56
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 52.5,
+        "macro_f1": 47.42,
+        "macro_precision": 58.43,
+        "macro_recall": 52.5,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 50.23,
+          "patches": 42.11,
+          "pitted_surface": 42.35,
+          "rolled-in_scale": 56.98,
+          "scratches": 92.86
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            5,
+            55,
+            0
+          ],
+          [
+            0,
+            54,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            43,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            42,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            2,
+            49,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            1,
+            52
+          ]
+        ]
+      }
+    }
+  },
+  "mobilenetv2_seed2026_best.pth": {
+    "model_name": "mobilenetv2",
+    "seed": 2026,
+    "best_epoch": 63,
+    "val_macro_f1_ckpt": 97.6657,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2316,
+    "flops_g": 0.3263,
+    "file_size_mb": 8.74,
+    "gpu_latency_ms": 8.636,
+    "gpu_fps": 115.79,
+    "cpu_latency_ms": 30.327,
+    "cpu_fps": 32.97,
+    "eval_elapsed_s": 14.41,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 97.66,
+        "macro_f1": 97.67,
+        "macro_precision": 97.7,
+        "macro_recall": 97.66,
+        "per_class_f1": {
+          "crazing": 99.12,
+          "inclusion": 98.21,
+          "patches": 96.49,
+          "pitted_surface": 98.25,
+          "rolled-in_scale": 98.28,
+          "scratches": 95.65
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            55,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            56,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.44,
+        "macro_f1": 99.44,
+        "macro_precision": 99.45,
+        "macro_recall": 99.44,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 98.33,
+          "patches": 100.0,
+          "pitted_surface": 99.17,
+          "rolled-in_scale": 100.0,
+          "scratches": 99.16
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 89.05,
+        "macro_f1": 88.95,
+        "macro_precision": 89.33,
+        "macro_recall": 89.05,
+        "per_class_f1": {
+          "crazing": 91.89,
+          "inclusion": 97.14,
+          "patches": 86.57,
+          "pitted_surface": 81.25,
+          "rolled-in_scale": 95.77,
+          "scratches": 81.08
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            29,
+            1,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            0,
+            26,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            0,
+            30
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 61.25,
+        "macro_f1": 55.81,
+        "macro_precision": 64.26,
+        "macro_recall": 61.25,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 75.84,
+          "patches": 32.17,
+          "pitted_surface": 46.92,
+          "rolled-in_scale": 82.51,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            116,
+            4,
+            0
+          ],
+          [
+            0,
+            113,
+            0,
+            2,
+            5,
+            0
+          ],
+          [
+            0,
+            35,
+            23,
+            62,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            99,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            23,
+            92,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            1,
+            114
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.61,
+        "macro_f1": 98.61,
+        "macro_precision": 98.63,
+        "macro_recall": 98.61,
+        "per_class_f1": {
+          "crazing": 97.52,
+          "inclusion": 99.16,
+          "patches": 96.61,
+          "pitted_surface": 98.36,
+          "rolled-in_scale": 100.0,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            57,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 66.67,
+        "macro_f1": 61.35,
+        "macro_precision": 67.49,
+        "macro_recall": 66.67,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 84.67,
+          "patches": 44.16,
+          "pitted_surface": 53.27,
+          "rolled-in_scale": 87.72,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            57,
+            3,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            14,
+            17,
+            29,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            10,
+            50,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 55.83,
+        "macro_f1": 50.08,
+        "macro_precision": 61.42,
+        "macro_recall": 55.83,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 68.32,
+          "patches": 18.18,
+          "pitted_surface": 40.38,
+          "rolled-in_scale": 77.06,
+          "scratches": 96.55
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            59,
+            1,
+            0
+          ],
+          [
+            0,
+            55,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            21,
+            6,
+            33,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            42,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            13,
+            42,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            1,
+            56
+          ]
+        ]
+      }
+    }
+  },
+  "cbam_mobilenetv2_seed42_best.pth": {
+    "model_name": "cbam_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 68,
+    "val_macro_f1_ckpt": 97.3655,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2612,
+    "flops_g": 0.3269,
+    "file_size_mb": 8.87,
+    "gpu_latency_ms": 17.332,
+    "gpu_fps": 57.7,
+    "cpu_latency_ms": 40.476,
+    "cpu_fps": 24.71,
+    "eval_elapsed_s": 20.1,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 97.37,
+        "macro_f1": 97.37,
+        "macro_precision": 97.38,
+        "macro_recall": 97.37,
+        "per_class_f1": {
+          "crazing": 98.25,
+          "inclusion": 96.43,
+          "patches": 97.35,
+          "pitted_surface": 97.39,
+          "rolled-in_scale": 99.13,
+          "scratches": 95.65
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            54,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            55,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            56,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.17,
+        "macro_f1": 99.17,
+        "macro_precision": 99.19,
+        "macro_recall": 99.17,
+        "per_class_f1": {
+          "crazing": 99.16,
+          "inclusion": 99.16,
+          "patches": 99.17,
+          "pitted_surface": 99.16,
+          "rolled-in_scale": 100.0,
+          "scratches": 98.36
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 87.62,
+        "macro_f1": 87.48,
+        "macro_precision": 87.42,
+        "macro_recall": 87.62,
+        "per_class_f1": {
+          "crazing": 95.77,
+          "inclusion": 97.14,
+          "patches": 81.16,
+          "pitted_surface": 80.56,
+          "rolled-in_scale": 98.59,
+          "scratches": 71.64
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            28,
+            3,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            29,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            1,
+            5,
+            4,
+            0,
+            24
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 60.97,
+        "macro_f1": 56.01,
+        "macro_precision": 77.55,
+        "macro_recall": 60.97,
+        "per_class_f1": {
+          "crazing": 6.45,
+          "inclusion": 62.5,
+          "patches": 56.29,
+          "pitted_surface": 57.89,
+          "rolled-in_scale": 64.14,
+          "scratches": 88.79
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            5,
+            111,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            52,
+            47,
+            10,
+            2,
+            9
+          ],
+          [
+            0,
+            65,
+            0,
+            55,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            110,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0,
+            103
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 96.39,
+        "macro_f1": 96.39,
+        "macro_precision": 96.59,
+        "macro_recall": 96.39,
+        "per_class_f1": {
+          "crazing": 99.17,
+          "inclusion": 95.73,
+          "patches": 94.74,
+          "pitted_surface": 93.55,
+          "rolled-in_scale": 99.16,
+          "scratches": 96.0
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            54,
+            2,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            58,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            59,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 68.89,
+        "macro_f1": 64.46,
+        "macro_precision": 81.49,
+        "macro_recall": 68.89,
+        "per_class_f1": {
+          "crazing": 9.52,
+          "inclusion": 72.29,
+          "patches": 70.97,
+          "pitted_surface": 74.77,
+          "rolled-in_scale": 67.05,
+          "scratches": 92.17
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            1,
+            56,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            33,
+            6,
+            1,
+            2
+          ],
+          [
+            0,
+            20,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 53.06,
+        "macro_f1": 46.48,
+        "macro_precision": 73.1,
+        "macro_recall": 53.06,
+        "per_class_f1": {
+          "crazing": 3.28,
+          "inclusion": 55.05,
+          "patches": 37.84,
+          "pitted_surface": 36.14,
+          "rolled-in_scale": 61.08,
+          "scratches": 85.47
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            4,
+            55,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            14,
+            4,
+            1,
+            7
+          ],
+          [
+            0,
+            45,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  "cbam_mobilenetv2_seed123_best.pth": {
+    "model_name": "cbam_mobilenetv2",
+    "seed": 123,
+    "best_epoch": 20,
+    "val_macro_f1_ckpt": 95.9055,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2612,
+    "flops_g": 0.3269,
+    "file_size_mb": 8.87,
+    "gpu_latency_ms": 19.193,
+    "gpu_fps": 52.1,
+    "cpu_latency_ms": 40.55,
+    "cpu_fps": 24.66,
+    "eval_elapsed_s": 20.8,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 95.91,
+        "macro_f1": 95.91,
+        "macro_precision": 95.95,
+        "macro_recall": 95.91,
+        "per_class_f1": {
+          "crazing": 94.83,
+          "inclusion": 96.43,
+          "patches": 97.35,
+          "pitted_surface": 94.64,
+          "rolled-in_scale": 98.28,
+          "scratches": 93.91
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            54,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            55,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            53,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 97.22,
+        "macro_f1": 97.23,
+        "macro_precision": 97.27,
+        "macro_recall": 97.22,
+        "per_class_f1": {
+          "crazing": 99.16,
+          "inclusion": 96.61,
+          "patches": 96.72,
+          "pitted_surface": 95.08,
+          "rolled-in_scale": 99.17,
+          "scratches": 96.61
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            59,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            58,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            57
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 79.52,
+        "macro_f1": 79.21,
+        "macro_precision": 79.33,
+        "macro_recall": 79.52,
+        "per_class_f1": {
+          "crazing": 83.78,
+          "inclusion": 97.14,
+          "patches": 73.85,
+          "pitted_surface": 67.57,
+          "rolled-in_scale": 94.44,
+          "scratches": 58.46
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            24,
+            4,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            0,
+            25,
+            1,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            3,
+            0,
+            6,
+            7,
+            0,
+            19
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 70.56,
+        "macro_f1": 65.78,
+        "macro_precision": 80.97,
+        "macro_recall": 70.56,
+        "per_class_f1": {
+          "crazing": 6.45,
+          "inclusion": 73.29,
+          "patches": 85.05,
+          "pitted_surface": 68.87,
+          "rolled-in_scale": 69.01,
+          "scratches": 92.04
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            3,
+            11,
+            102,
+            0
+          ],
+          [
+            0,
+            118,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            21,
+            91,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            45,
+            0,
+            73,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            118,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            104
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 94.44,
+        "macro_f1": 94.43,
+        "macro_precision": 94.89,
+        "macro_recall": 94.44,
+        "per_class_f1": {
+          "crazing": 94.83,
+          "inclusion": 91.89,
+          "patches": 93.33,
+          "pitted_surface": 93.75,
+          "rolled-in_scale": 98.31,
+          "scratches": 94.49
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            4,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            51,
+            0,
+            2,
+            0,
+            7
+          ],
+          [
+            1,
+            0,
+            56,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 77.22,
+        "macro_f1": 72.27,
+        "macro_precision": 84.54,
+        "macro_recall": 77.22,
+        "per_class_f1": {
+          "crazing": 9.52,
+          "inclusion": 84.89,
+          "patches": 94.12,
+          "pitted_surface": 79.65,
+          "rolled-in_scale": 70.59,
+          "scratches": 94.83
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            3,
+            5,
+            49,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            56,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            45,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 63.89,
+        "macro_f1": 59.09,
+        "macro_precision": 78.26,
+        "macro_recall": 63.89,
+        "per_class_f1": {
+          "crazing": 3.28,
+          "inclusion": 64.48,
+          "patches": 73.68,
+          "pitted_surface": 56.57,
+          "rolled-in_scale": 67.44,
+          "scratches": 89.09
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            6,
+            53,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            20,
+            35,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            0,
+            28,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            58,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            0,
+            0,
+            49
+          ]
+        ]
+      }
+    }
+  },
+  "cbam_mobilenetv2_seed2026_best.pth": {
+    "model_name": "cbam_mobilenetv2",
+    "seed": 2026,
+    "best_epoch": 59,
+    "val_macro_f1_ckpt": 96.208,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2612,
+    "flops_g": 0.3269,
+    "file_size_mb": 8.87,
+    "gpu_latency_ms": 17.437,
+    "gpu_fps": 57.35,
+    "cpu_latency_ms": 39.353,
+    "cpu_fps": 25.41,
+    "eval_elapsed_s": 19.97,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.2,
+        "macro_f1": 96.21,
+        "macro_precision": 96.26,
+        "macro_recall": 96.2,
+        "per_class_f1": {
+          "crazing": 96.55,
+          "inclusion": 99.12,
+          "patches": 95.5,
+          "pitted_surface": 93.1,
+          "rolled-in_scale": 100.0,
+          "scratches": 92.98
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            53,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            0,
+            54,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.72,
+        "macro_f1": 99.72,
+        "macro_precision": 99.73,
+        "macro_recall": 99.72,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 99.17,
+          "patches": 100.0,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 100.0,
+          "scratches": 99.16
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 83.81,
+        "macro_f1": 83.66,
+        "macro_precision": 83.73,
+        "macro_recall": 83.81,
+        "per_class_f1": {
+          "crazing": 91.43,
+          "inclusion": 95.65,
+          "patches": 74.63,
+          "pitted_surface": 75.68,
+          "rolled-in_scale": 95.89,
+          "scratches": 68.66
+        },
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            25,
+            3,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            0,
+            28,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            0,
+            7,
+            4,
+            0,
+            23
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 64.31,
+        "macro_f1": 58.98,
+        "macro_precision": 60.81,
+        "macro_recall": 64.31,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 66.12,
+          "patches": 68.13,
+          "pitted_surface": 61.92,
+          "rolled-in_scale": 70.03,
+          "scratches": 87.67
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            34,
+            86,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            45,
+            62,
+            11,
+            0,
+            2
+          ],
+          [
+            0,
+            45,
+            0,
+            74,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            111,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            0,
+            96
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 97.78,
+        "macro_f1": 97.77,
+        "macro_precision": 97.83,
+        "macro_recall": 97.78,
+        "per_class_f1": {
+          "crazing": 97.48,
+          "inclusion": 99.17,
+          "patches": 96.55,
+          "pitted_surface": 95.87,
+          "rolled-in_scale": 100.0,
+          "scratches": 97.56
+        },
+        "confusion_matrix": [
+          [
+            58,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            56,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            58,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 73.89,
+        "macro_f1": 67.79,
+        "macro_precision": 65.51,
+        "macro_recall": 73.89,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 82.76,
+          "patches": 83.5,
+          "pitted_surface": 72.99,
+          "rolled-in_scale": 74.53,
+          "scratches": 92.98
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            19,
+            41,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            43,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            10,
+            0,
+            50,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 54.72,
+        "macro_f1": 49.58,
+        "macro_precision": 57.3,
+        "macro_recall": 54.72,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 55.05,
+          "patches": 48.1,
+          "pitted_surface": 47.06,
+          "rolled-in_scale": 65.38,
+          "scratches": 81.9
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            15,
+            45,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            37,
+            19,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            35,
+            0,
+            24,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0,
+            43
+          ]
+        ]
+      }
+    }
+  },
+  "ca_ms_mobilenetv2_seed42_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 22,
+    "val_macro_f1_ckpt": 96.4982,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.6118,
+    "flops_g": 0.3375,
+    "file_size_mb": 10.24,
+    "gpu_latency_ms": 17.504,
+    "gpu_fps": 57.13,
+    "cpu_latency_ms": 45.443,
+    "cpu_fps": 22.01,
+    "eval_elapsed_s": 22.94,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.49,
+        "macro_f1": 96.5,
+        "macro_precision": 96.54,
+        "macro_recall": 96.49,
+        "per_class_f1": {
+          "crazing": 95.73,
+          "inclusion": 97.35,
+          "patches": 95.65,
+          "pitted_surface": 95.58,
+          "rolled-in_scale": 99.12,
+          "scratches": 95.58
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            55,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            54,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            56,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 98.33,
+        "macro_f1": 98.33,
+        "macro_precision": 98.38,
+        "macro_recall": 98.33,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 97.44,
+          "patches": 100.0,
+          "pitted_surface": 96.61,
+          "rolled-in_scale": 98.36,
+          "scratches": 97.56
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            57,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 81.43,
+        "macro_f1": 80.98,
+        "macro_precision": 81.77,
+        "macro_recall": 81.43,
+        "per_class_f1": {
+          "crazing": 82.93,
+          "inclusion": 91.67,
+          "patches": 80.0,
+          "pitted_surface": 68.85,
+          "rolled-in_scale": 92.75,
+          "scratches": 69.7
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            0,
+            28,
+            1,
+            1,
+            2
+          ],
+          [
+            7,
+            1,
+            1,
+            21,
+            0,
+            5
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            3,
+            0,
+            6,
+            3,
+            0,
+            23
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 73.89,
+        "macro_f1": 68.83,
+        "macro_precision": 67.46,
+        "macro_recall": 73.89,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 81.36,
+          "patches": 92.86,
+          "pitted_surface": 80.18,
+          "rolled-in_scale": 61.14,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            2,
+            118,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            104,
+            2,
+            5,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            87,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            6,
+            107,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            114
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 97.78,
+        "macro_f1": 97.78,
+        "macro_precision": 97.84,
+        "macro_recall": 97.78,
+        "per_class_f1": {
+          "crazing": 99.17,
+          "inclusion": 96.61,
+          "patches": 98.31,
+          "pitted_surface": 96.72,
+          "rolled-in_scale": 98.31,
+          "scratches": 97.56
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            58,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 79.72,
+        "macro_f1": 74.47,
+        "macro_precision": 72.18,
+        "macro_recall": 79.72,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 93.02,
+          "patches": 96.55,
+          "pitted_surface": 94.83,
+          "rolled-in_scale": 64.09,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            56,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            55,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            58,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 68.06,
+        "macro_f1": 63.18,
+        "macro_precision": 63.27,
+        "macro_recall": 68.06,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 72.29,
+          "patches": 88.89,
+          "pitted_surface": 63.37,
+          "rolled-in_scale": 57.99,
+          "scratches": 96.55
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            48,
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            28,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            5,
+            49,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            56
+          ]
+        ]
+      }
+    }
+  },
+  "ca_ms_mobilenetv2_seed123_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 123,
+    "best_epoch": 43,
+    "val_macro_f1_ckpt": 96.4936,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.6118,
+    "flops_g": 0.3375,
+    "file_size_mb": 10.25,
+    "gpu_latency_ms": 18.885,
+    "gpu_fps": 52.95,
+    "cpu_latency_ms": 45.27,
+    "cpu_fps": 22.09,
+    "eval_elapsed_s": 23.44,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.49,
+        "macro_f1": 96.49,
+        "macro_precision": 96.51,
+        "macro_recall": 96.49,
+        "per_class_f1": {
+          "crazing": 95.65,
+          "inclusion": 99.12,
+          "patches": 93.81,
+          "pitted_surface": 95.65,
+          "rolled-in_scale": 100.0,
+          "scratches": 94.74
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            56,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            53,
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            0,
+            55,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.44,
+        "macro_f1": 99.44,
+        "macro_precision": 99.44,
+        "macro_recall": 99.44,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 98.33,
+          "patches": 100.0,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 100.0,
+          "scratches": 98.33
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 84.29,
+        "macro_f1": 83.87,
+        "macro_precision": 83.94,
+        "macro_recall": 84.29,
+        "per_class_f1": {
+          "crazing": 90.67,
+          "inclusion": 97.14,
+          "patches": 78.26,
+          "pitted_surface": 69.84,
+          "rolled-in_scale": 95.89,
+          "scratches": 71.43
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            27,
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            1,
+            1,
+            22,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            0,
+            6,
+            3,
+            0,
+            25
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 64.44,
+        "macro_f1": 60.44,
+        "macro_precision": 81.47,
+        "macro_recall": 64.44,
+        "per_class_f1": {
+          "crazing": 11.02,
+          "inclusion": 63.49,
+          "patches": 73.02,
+          "pitted_surface": 55.81,
+          "rolled-in_scale": 65.52,
+          "scratches": 93.81
+        },
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0,
+            3,
+            110,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            49,
+            69,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            70,
+            0,
+            48,
+            2,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            1,
+            114,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            0,
+            106
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 97.78,
+        "macro_f1": 97.78,
+        "macro_precision": 97.84,
+        "macro_recall": 97.78,
+        "per_class_f1": {
+          "crazing": 99.17,
+          "inclusion": 97.56,
+          "patches": 97.44,
+          "pitted_surface": 94.21,
+          "rolled-in_scale": 98.31,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            57,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 77.22,
+        "macro_f1": 73.84,
+        "macro_precision": 86.54,
+        "macro_recall": 77.22,
+        "per_class_f1": {
+          "crazing": 20.9,
+          "inclusion": 81.63,
+          "patches": 92.86,
+          "pitted_surface": 80.39,
+          "rolled-in_scale": 68.97,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0,
+            1,
+            52,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            52,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            41,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 51.67,
+        "macro_f1": 44.51,
+        "macro_precision": 58.74,
+        "macro_recall": 51.67,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 51.95,
+          "patches": 44.16,
+          "pitted_surface": 20.0,
+          "rolled-in_scale": 62.07,
+          "scratches": 88.89
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            2,
+            58,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            42,
+            17,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            52,
+            0,
+            7,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            1,
+            54,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            48
+          ]
+        ]
+      }
+    }
+  },
+  "ca_ms_mobilenetv2_seed2026_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 2026,
+    "best_epoch": 17,
+    "val_macro_f1_ckpt": 96.7794,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.6118,
+    "flops_g": 0.3375,
+    "file_size_mb": 10.25,
+    "gpu_latency_ms": 18.171,
+    "gpu_fps": 55.03,
+    "cpu_latency_ms": 48.221,
+    "cpu_fps": 20.74,
+    "eval_elapsed_s": 23.41,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.78,
+        "macro_f1": 96.78,
+        "macro_precision": 96.87,
+        "macro_recall": 96.78,
+        "per_class_f1": {
+          "crazing": 95.65,
+          "inclusion": 97.3,
+          "patches": 96.61,
+          "pitted_surface": 97.35,
+          "rolled-in_scale": 98.28,
+          "scratches": 95.5
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            54,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            57,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            55,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            0,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.17,
+        "macro_f1": 99.17,
+        "macro_precision": 99.17,
+        "macro_recall": 99.17,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 97.52,
+          "patches": 100.0,
+          "pitted_surface": 97.48,
+          "rolled-in_scale": 100.0,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 84.29,
+        "macro_f1": 84.13,
+        "macro_precision": 84.24,
+        "macro_recall": 84.29,
+        "per_class_f1": {
+          "crazing": 94.44,
+          "inclusion": 89.55,
+          "patches": 83.33,
+          "pitted_surface": 75.76,
+          "rolled-in_scale": 93.15,
+          "scratches": 68.57
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            30,
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            30,
+            2,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            2,
+            25,
+            0,
+            6
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            1,
+            1,
+            5,
+            4,
+            0,
+            24
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 66.67,
+        "macro_f1": 61.88,
+        "macro_precision": 60.76,
+        "macro_recall": 66.67,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 66.85,
+          "patches": 91.48,
+          "pitted_surface": 62.45,
+          "rolled-in_scale": 60.99,
+          "scratches": 89.5
+        },
+        "confusion_matrix": [
+          [
+            0,
+            5,
+            1,
+            39,
+            75,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            102,
+            4,
+            1,
+            1
+          ],
+          [
+            0,
+            46,
+            0,
+            74,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            86,
+            0
+          ],
+          [
+            0,
+            22,
+            0,
+            0,
+            0,
+            98
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.61,
+        "macro_f1": 98.61,
+        "macro_precision": 98.64,
+        "macro_recall": 98.61,
+        "per_class_f1": {
+          "crazing": 97.52,
+          "inclusion": 98.33,
+          "patches": 98.31,
+          "pitted_surface": 99.16,
+          "rolled-in_scale": 98.36,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 71.67,
+        "macro_f1": 66.05,
+        "macro_precision": 62.94,
+        "macro_recall": 71.67,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 74.53,
+          "patches": 95.73,
+          "pitted_surface": 64.62,
+          "rolled-in_scale": 68.57,
+          "scratches": 92.86
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            1,
+            27,
+            32,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            56,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            42,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            52
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 61.67,
+        "macro_f1": 57.79,
+        "macro_precision": 59.3,
+        "macro_recall": 61.67,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 60.61,
+          "patches": 86.79,
+          "pitted_surface": 59.81,
+          "rolled-in_scale": 53.52,
+          "scratches": 85.98
+        },
+        "confusion_matrix": [
+          [
+            0,
+            5,
+            0,
+            12,
+            43,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            46,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            28,
+            0,
+            32,
+            0,
+            0
+          ],
+          [
+            0,
+            22,
+            0,
+            0,
+            38,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            0,
+            46
+          ]
+        ]
+      }
+    }
+  },
+  "t3_ms_only_ca_ms_mobilenetv2_seed42_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 34,
+    "val_macro_f1_ckpt": 97.6649,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.2746,
+    "flops_g": 0.3318,
+    "file_size_mb": 8.93,
+    "gpu_latency_ms": 10.547,
+    "gpu_fps": 94.81,
+    "cpu_latency_ms": 36.367,
+    "cpu_fps": 27.5,
+    "eval_elapsed_s": 16.51,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 97.66,
+        "macro_f1": 97.66,
+        "macro_precision": 97.74,
+        "macro_recall": 97.66,
+        "per_class_f1": {
+          "crazing": 96.49,
+          "inclusion": 99.12,
+          "patches": 97.35,
+          "pitted_surface": 96.61,
+          "rolled-in_scale": 99.13,
+          "scratches": 97.3
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            54
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 98.89,
+        "macro_f1": 98.89,
+        "macro_precision": 98.91,
+        "macro_recall": 98.89,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 96.72,
+          "patches": 100.0,
+          "pitted_surface": 99.16,
+          "rolled-in_scale": 100.0,
+          "scratches": 97.48
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 86.67,
+        "macro_f1": 86.37,
+        "macro_precision": 87.09,
+        "macro_recall": 86.67,
+        "per_class_f1": {
+          "crazing": 93.15,
+          "inclusion": 92.54,
+          "patches": 83.33,
+          "pitted_surface": 80.0,
+          "rolled-in_scale": 95.89,
+          "scratches": 73.33
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            30,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1,
+            30,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            1,
+            5,
+            6,
+            0,
+            22
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 66.53,
+        "macro_f1": 62.07,
+        "macro_precision": 80.57,
+        "macro_recall": 66.53,
+        "per_class_f1": {
+          "crazing": 1.65,
+          "inclusion": 75.73,
+          "patches": 68.85,
+          "pitted_surface": 75.56,
+          "rolled-in_scale": 56.3,
+          "scratches": 94.32
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            5,
+            114,
+            0
+          ],
+          [
+            0,
+            117,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            22,
+            63,
+            5,
+            29,
+            1
+          ],
+          [
+            0,
+            34,
+            0,
+            85,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            9,
+            105,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            2,
+            108
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.06,
+        "macro_f1": 98.05,
+        "macro_precision": 98.14,
+        "macro_recall": 98.06,
+        "per_class_f1": {
+          "crazing": 98.36,
+          "inclusion": 98.33,
+          "patches": 96.55,
+          "pitted_surface": 96.77,
+          "rolled-in_scale": 100.0,
+          "scratches": 98.31
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            56,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            58
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 74.44,
+        "macro_f1": 70.15,
+        "macro_precision": 85.75,
+        "macro_recall": 74.44,
+        "per_class_f1": {
+          "crazing": 3.28,
+          "inclusion": 85.51,
+          "patches": 86.79,
+          "pitted_surface": 89.47,
+          "rolled-in_scale": 60.22,
+          "scratches": 95.65
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            46,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            51,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            56,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            1,
+            55
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 58.61,
+        "macro_f1": 53.11,
+        "macro_precision": 59.27,
+        "macro_recall": 58.61,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 67.84,
+          "patches": 44.16,
+          "pitted_surface": 61.26,
+          "rolled-in_scale": 52.41,
+          "scratches": 92.98
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            5,
+            55,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            17,
+            5,
+            20,
+            1
+          ],
+          [
+            0,
+            25,
+            0,
+            34,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            6,
+            49,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            1,
+            53
+          ]
+        ]
+      }
+    }
+  },
+  "t3_ca_only_ca_ms_mobilenetv2_seed42_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 49,
+    "val_macro_f1_ckpt": 97.3637,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.5688,
+    "flops_g": 0.332,
+    "file_size_mb": 10.07,
+    "gpu_latency_ms": 16.091,
+    "gpu_fps": 62.15,
+    "cpu_latency_ms": 40.259,
+    "cpu_fps": 24.84,
+    "eval_elapsed_s": 21.55,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 97.37,
+        "macro_f1": 97.36,
+        "macro_precision": 97.45,
+        "macro_recall": 97.37,
+        "per_class_f1": {
+          "crazing": 98.25,
+          "inclusion": 100.0,
+          "patches": 94.64,
+          "pitted_surface": 95.8,
+          "rolled-in_scale": 100.0,
+          "scratches": 95.5
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            53,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            1,
+            0,
+            53
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.44,
+        "macro_f1": 99.44,
+        "macro_precision": 99.45,
+        "macro_recall": 99.44,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 98.33,
+          "patches": 100.0,
+          "pitted_surface": 99.16,
+          "rolled-in_scale": 100.0,
+          "scratches": 99.17
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 85.71,
+        "macro_f1": 85.47,
+        "macro_precision": 85.66,
+        "macro_recall": 85.71,
+        "per_class_f1": {
+          "crazing": 89.47,
+          "inclusion": 97.06,
+          "patches": 80.6,
+          "pitted_surface": 76.47,
+          "rolled-in_scale": 94.59,
+          "scratches": 74.63
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            27,
+            2,
+            1,
+            4
+          ],
+          [
+            5,
+            0,
+            1,
+            26,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            5,
+            0,
+            25
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 63.19,
+        "macro_f1": 58.07,
+        "macro_precision": 60.45,
+        "macro_recall": 63.19,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 66.3,
+          "patches": 62.86,
+          "pitted_surface": 64.17,
+          "rolled-in_scale": 60.82,
+          "scratches": 94.27
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            22,
+            98,
+            0
+          ],
+          [
+            0,
+            119,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            56,
+            55,
+            7,
+            2,
+            0
+          ],
+          [
+            0,
+            42,
+            0,
+            77,
+            1,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            14,
+            97,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0,
+            0,
+            107
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.33,
+        "macro_f1": 98.33,
+        "macro_precision": 98.37,
+        "macro_recall": 98.33,
+        "per_class_f1": {
+          "crazing": 99.17,
+          "inclusion": 97.56,
+          "patches": 97.44,
+          "pitted_surface": 96.61,
+          "rolled-in_scale": 100.0,
+          "scratches": 99.17
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            57,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 71.94,
+        "macro_f1": 66.38,
+        "macro_precision": 64.58,
+        "macro_recall": 71.94,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 79.73,
+          "patches": 81.19,
+          "pitted_surface": 75.76,
+          "rolled-in_scale": 64.2,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            12,
+            48,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            15,
+            41,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            50,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            7,
+            52,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 54.44,
+        "macro_f1": 48.82,
+        "macro_precision": 57.06,
+        "macro_recall": 54.44,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 56.87,
+          "patches": 37.84,
+          "pitted_surface": 50.0,
+          "rolled-in_scale": 57.32,
+          "scratches": 90.91
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            10,
+            50,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            41,
+            14,
+            4,
+            1,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            27,
+            1,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            7,
+            45,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  "t3_stage7_ca_ms_mobilenetv2_seed42_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 14,
+    "val_macro_f1_ckpt": 96.4901,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.3276,
+    "flops_g": 0.3276,
+    "file_size_mb": 9.12,
+    "gpu_latency_ms": 8.839,
+    "gpu_fps": 113.13,
+    "cpu_latency_ms": 40.806,
+    "cpu_fps": 24.51,
+    "eval_elapsed_s": 16.17,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 96.49,
+        "macro_f1": 96.49,
+        "macro_precision": 96.63,
+        "macro_recall": 96.49,
+        "per_class_f1": {
+          "crazing": 97.39,
+          "inclusion": 98.21,
+          "patches": 95.73,
+          "pitted_surface": 94.92,
+          "rolled-in_scale": 99.12,
+          "scratches": 93.58
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            55,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            56,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            56,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            56,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            2,
+            0,
+            51
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 97.78,
+        "macro_f1": 97.78,
+        "macro_precision": 97.9,
+        "macro_recall": 97.78,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 96.0,
+          "patches": 99.17,
+          "pitted_surface": 96.55,
+          "rolled-in_scale": 97.52,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            56,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 85.24,
+        "macro_f1": 84.97,
+        "macro_precision": 85.21,
+        "macro_recall": 85.24,
+        "per_class_f1": {
+          "crazing": 89.19,
+          "inclusion": 91.67,
+          "patches": 81.08,
+          "pitted_surface": 75.76,
+          "rolled-in_scale": 97.14,
+          "scratches": 75.0
+        },
+        "confusion_matrix": [
+          [
+            33,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            33,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            30,
+            2,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            2,
+            25,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            1,
+            1,
+            6,
+            3,
+            0,
+            24
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 67.22,
+        "macro_f1": 63.16,
+        "macro_precision": 82.11,
+        "macro_recall": 67.22,
+        "per_class_f1": {
+          "crazing": 1.65,
+          "inclusion": 69.36,
+          "patches": 95.24,
+          "pitted_surface": 72.25,
+          "rolled-in_scale": 56.4,
+          "scratches": 84.06
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            119,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            110,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            50,
+            1,
+            69,
+            0,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            2,
+            97,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            0,
+            0,
+            87
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 97.22,
+        "macro_f1": 97.23,
+        "macro_precision": 97.4,
+        "macro_recall": 97.22,
+        "per_class_f1": {
+          "crazing": 97.56,
+          "inclusion": 95.24,
+          "patches": 96.55,
+          "pitted_surface": 96.61,
+          "rolled-in_scale": 100.0,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            56,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 75.28,
+        "macro_f1": 70.47,
+        "macro_precision": 86.22,
+        "macro_recall": 75.28,
+        "per_class_f1": {
+          "crazing": 3.28,
+          "inclusion": 81.08,
+          "patches": 98.31,
+          "pitted_surface": 85.71,
+          "rolled-in_scale": 65.56,
+          "scratches": 88.89
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            58,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            45,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            48
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 59.17,
+        "macro_f1": 55.6,
+        "macro_precision": 61.74,
+        "macro_recall": 59.17,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 60.61,
+          "patches": 92.04,
+          "pitted_surface": 55.81,
+          "rolled-in_scale": 46.34,
+          "scratches": 78.79
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            52,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            35,
+            1,
+            24,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            2,
+            38,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            39
+          ]
+        ]
+      }
+    }
+  },
+  "t3_stage2to7_ca_ms_mobilenetv2_seed42_best.pth": {
+    "model_name": "ca_ms_mobilenetv2",
+    "seed": 42,
+    "best_epoch": 61,
+    "val_macro_f1_ckpt": 97.0928,
+    "input_mode": "fusion_3ch",
+    "params_m": 2.7342,
+    "flops_g": 0.3514,
+    "file_size_mb": 10.75,
+    "gpu_latency_ms": 25.361,
+    "gpu_fps": 39.43,
+    "cpu_latency_ms": 73.131,
+    "cpu_fps": 13.67,
+    "eval_elapsed_s": 32.26,
+    "splits": {
+      "val": {
+        "num_samples": 342,
+        "accuracy": 97.08,
+        "macro_f1": 97.09,
+        "macro_precision": 97.16,
+        "macro_recall": 97.08,
+        "per_class_f1": {
+          "crazing": 96.49,
+          "inclusion": 97.35,
+          "patches": 97.35,
+          "pitted_surface": 94.92,
+          "rolled-in_scale": 99.12,
+          "scratches": 97.35
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            55,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            55,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            56,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            56,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            55
+          ]
+        ]
+      },
+      "test_neu_clean": {
+        "num_samples": 360,
+        "accuracy": 99.72,
+        "macro_f1": 99.72,
+        "macro_precision": 99.73,
+        "macro_recall": 99.72,
+        "per_class_f1": {
+          "crazing": 100.0,
+          "inclusion": 99.17,
+          "patches": 100.0,
+          "pitted_surface": 100.0,
+          "rolled-in_scale": 100.0,
+          "scratches": 99.16
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "test_enriched": {
+        "num_samples": 210,
+        "accuracy": 88.57,
+        "macro_f1": 88.47,
+        "macro_precision": 88.59,
+        "macro_recall": 88.57,
+        "per_class_f1": {
+          "crazing": 90.41,
+          "inclusion": 98.55,
+          "patches": 84.85,
+          "pitted_surface": 82.86,
+          "rolled-in_scale": 95.89,
+          "scratches": 78.26
+        },
+        "confusion_matrix": [
+          [
+            33,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            34,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            28,
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            0,
+            0,
+            29,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            3,
+            1,
+            27
+          ]
+        ]
+      },
+      "test_blur": {
+        "num_samples": 720,
+        "accuracy": 60.83,
+        "macro_f1": 54.2,
+        "macro_precision": 61.13,
+        "macro_recall": 60.83,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 62.99,
+          "patches": 36.73,
+          "pitted_surface": 67.84,
+          "rolled-in_scale": 62.91,
+          "scratches": 94.74
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1,
+            0,
+            13,
+            106,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            80,
+            27,
+            9,
+            4,
+            0
+          ],
+          [
+            0,
+            42,
+            0,
+            77,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            8,
+            106,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            108
+          ]
+        ]
+      },
+      "test_glare": {
+        "num_samples": 360,
+        "accuracy": 98.61,
+        "macro_f1": 98.6,
+        "macro_precision": 98.64,
+        "macro_recall": 98.61,
+        "per_class_f1": {
+          "crazing": 98.36,
+          "inclusion": 99.17,
+          "patches": 96.55,
+          "pitted_surface": 97.52,
+          "rolled-in_scale": 100.0,
+          "scratches": 100.0
+        },
+        "confusion_matrix": [
+          [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            56,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "test_blur_7px": {
+        "num_samples": 360,
+        "accuracy": 68.89,
+        "macro_f1": 62.15,
+        "macro_precision": 65.16,
+        "macro_recall": 68.89,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 73.17,
+          "patches": 51.85,
+          "pitted_surface": 82.64,
+          "rolled-in_scale": 67.8,
+          "scratches": 97.44
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            6,
+            54,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            21,
+            5,
+            3,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            50,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      },
+      "test_blur_11px": {
+        "num_samples": 360,
+        "accuracy": 52.78,
+        "macro_f1": 45.64,
+        "macro_precision": 57.15,
+        "macro_recall": 52.78,
+        "per_class_f1": {
+          "crazing": 0.0,
+          "inclusion": 55.3,
+          "patches": 18.18,
+          "pitted_surface": 50.94,
+          "rolled-in_scale": 57.5,
+          "scratches": 91.89
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1,
+            0,
+            7,
+            52,
+            0
+          ],
+          [
+            0,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            49,
+            6,
+            4,
+            1,
+            0
+          ],
+          [
+            0,
+            32,
+            0,
+            27,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            8,
+            46,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0,
+            51
+          ]
+        ]
+      }
+    }
+  }
+}
