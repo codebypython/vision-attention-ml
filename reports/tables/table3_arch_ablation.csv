@@ -1,0 +1,7 @@
+variant,checkpoint,ca_stages,use_multiscale,use_ca,params_m,flops_g,file_size_mb,gpu_latency_ms,cpu_latency_ms,val_acc,val_f1,neu_clean_acc,neu_clean_f1,enriched_acc,enriched_f1,blur_7px_f1,blur_11px_f1,blur_acc,blur_f1,glare_acc,glare_f1
+MobileNetV2 (Baseline),mobilenetv2_seed42_best.pth,-,False,False,2.2316,0.3263,8.74,8.118,30.0,96.78,96.8,99.17,99.17,84.29,84.18,59.26,40.16,57.08,50.23,97.22,97.2
++ MS-DW Only (Stage 4-6),t3_ms_only_ca_ms_mobilenetv2_seed42_best.pth,"[4, 5, 6]",True,False,2.2746,0.3318,8.93,10.547,36.367,97.66,97.66,98.89,98.89,86.67,86.37,70.15,53.11,66.53,62.07,98.06,98.05
++ Coordinate Attention Only (Stage 4-6),t3_ca_only_ca_ms_mobilenetv2_seed42_best.pth,"[4, 5, 6]",False,True,2.5688,0.332,10.07,16.091,40.259,97.37,97.36,99.44,99.44,85.71,85.47,66.38,48.82,63.19,58.07,98.33,98.33
+CA-MS-MobileNetV2 (Stage 7),t3_stage7_ca_ms_mobilenetv2_seed42_best.pth,[7],True,True,2.3276,0.3276,9.12,8.839,40.806,96.49,96.49,97.78,97.78,85.24,84.97,70.47,55.6,67.22,63.16,97.22,97.23
+CA-MS-MobileNetV2 (Stage 2-7),t3_stage2to7_ca_ms_mobilenetv2_seed42_best.pth,"[2, 3, 4, 5, 6, 7]",True,True,2.7342,0.3514,10.75,25.361,73.131,97.08,97.09,99.72,99.72,88.57,88.47,62.15,45.64,60.83,54.2,98.61,98.6
+"CA-MS-MobileNetV2 (Proposed, Stage 4-6)",ca_ms_mobilenetv2_seed42_best.pth,"[4, 5, 6]",True,True,2.6118,0.3375,10.24,17.504,45.443,96.49,96.5,98.33,98.33,81.43,80.98,74.47,63.18,73.89,68.83,97.78,97.78
