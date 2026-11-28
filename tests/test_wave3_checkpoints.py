@@ -23,7 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CHECKPOINTS_DIR = PROJECT_ROOT / "checkpoints"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "processed" / "manifests"
 STRESS_DIR = PROJECT_ROOT / "data" / "stress_test"
-FIG3_PATH = PROJECT_ROOT / "reports" / "figures" / "fig3_ca_ms_architecture.png"
+FIG3_PATH = PROJECT_ROOT / "reports" / "figures" / "fig01_architecture_overview.png"
 
 REQUIRED_CKPT_KEYS: frozenset[str] = frozenset(
     {

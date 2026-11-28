@@ -107,7 +107,7 @@ class TestWave2Gate(unittest.TestCase):
             self.assertTrue(set(sdf["origin_id"].astype(str)).issubset(test_neu_ids))
 
         # 4. Verify report figures exist and are non-empty.
-        for fig_name in ("fig1_class_distribution.png", "fig2_preprocessing_grid.png"):
+        for fig_name in ("fig03_dataset_distribution_enrichment.png", "fig02_preprocessing_fusion_grid.png"):
             fig_path = FIGURES_DIR / fig_name
             self.assertTrue(fig_path.is_file())
             self.assertGreater(fig_path.stat().st_size, 0)
