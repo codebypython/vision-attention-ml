@@ -133,8 +133,8 @@ def build_styles() -> dict[str, ParagraphStyle]:
         "cover_card_body": ParagraphStyle(
             "cover_card_body",
             fontName="Arial",
-            fontSize=9.5,
-            leading=14,
+            fontSize=9.1,
+            leading=12.6,
             textColor=SLATE_TEXT,
         ),
         "h1": ParagraphStyle(
@@ -422,7 +422,7 @@ def _build_styled_table(
         row_joined = " ".join(row)
         is_highlight = (
             "CA-MS-MobileNetV2 (Đề xuất)" in row_joined
-            or "CA-MS-MobileNetV2 (Stage 4-6)" in row_joined
+            or "CA-MS-MobileNetV2 (Stage 4-6" in row_joined
             or "Config D:" in row_joined
             or "Tổng hợp nhất" in row_joined
         )
@@ -537,7 +537,7 @@ def _build_code_block(code_lines: list[str], styles: dict[str, ParagraphStyle]) 
 def _build_cover_story(styles: dict[str, ParagraphStyle]) -> list[Any]:
     """Create a structured Swiss-academic cover page matching verified metrics."""
     story: list[Any] = [
-        Spacer(1, 14 * mm),
+        Spacer(1, 4 * mm),
         Paragraph("BÁO CÁO KHOA HỌC ĐỒ ÁN MÔN HỌC HỌC MÁY VÀ ỨNG DỤNG", styles["cover_kicker"]),
         Paragraph(
             "PHÂN LOẠI KHUYẾT TẬT VI MÔ BỀ MẶT THÉP CÁN NÓNG TRÊN BĂNG CHUYỀN BẰNG MẠNG NƠ-RON TÍCH CHẬP SIÊU NHẸ CA-MS-MOBILENETV2",
@@ -547,7 +547,7 @@ def _build_cover_story(styles: dict[str, ParagraphStyle]) -> list[Any]:
             "Hot-Rolled Steel Surface Micro-Defect Classification on High-Speed Conveyor Belts using Lightweight CA-MS-MobileNetV2",
             styles["cover_subtitle"],
         ),
-        HRFlowable(width="100%", thickness=1.8, color=BLUE_ACCENT, spaceAfter=10 * mm),
+        HRFlowable(width="100%", thickness=1.8, color=BLUE_ACCENT, spaceAfter=5 * mm),
     ]
 
     summary_rows = [
@@ -555,28 +555,28 @@ def _build_cover_story(styles: dict[str, ParagraphStyle]) -> list[Any]:
         [
             Paragraph("<b>Đóng góp Dữ liệu (Bảng 1)</b>", styles["cover_card_body"]),
             Paragraph(
-                "2,850 ảnh gốc đa nguồn (1,800 NEU-DET + 700 Severstal + 350 X-SDD) -> 6,600 mẫu Train (BORDER_REFLECT_101, 0 rò rỉ); Enriched F1 tăng từ 26.64% lên 87.06%; 3-Channel Fusion đạt Val F1 = 96.80%.",
+                "2,850 ảnh gốc đa nguồn (1,800 NEU-DET + 700 Severstal + 350 X-SDD) -> 6,600 mẫu Train (BORDER_REFLECT_101, 0 rò rỉ); 3-seed Enriched F1 tăng từ 26.42% / 29.00% lên 86.45% (Config C) và 87.50% (Config D 3-Ch Fusion); Blur F1 tăng từ 54.03% lên 58.44%.",
                 styles["cover_card_body"],
             ),
         ],
         [
             Paragraph("<b>Kiến trúc Đề xuất (Bảng 2)</b>", styles["cover_card_body"]),
             Paragraph(
-                "CA-MS-MobileNetV2 (Channel-Split DW 3x3 + 5x5 & Coordinate Attention tại Stage 4-6): 2.612M Params, 0.338G MACs, file .pth 10.25 MB, tốc độ 18.19 ms/ảnh (55.0 FPS) trên RTX 3050 GPU.",
+                "CA-MS-MobileNetV2 (Channel-Split DW 3x3 + 5x5 & Coordinate Attention tại Stage 4-6): 2.612M Params, 0.338G FLOPs/MACs, file .pth 10.25 MB, tốc độ 21.86 ms/ảnh (46.0 FPS) trên RTX 3050 GPU (nhanh hơn CBAM 26.48 ms / 37.8 FPS).",
                 styles["cover_card_body"],
             ),
         ],
         [
-            Paragraph("<b>Độ bền Băng chuyền (Bảng 4)</b>", styles["cover_card_body"]),
+            Paragraph("<b>Độ bền & Tách biệt (Bảng 2, 4)</b>", styles["cover_card_body"]),
             Paragraph(
-                "3-Seed Mean +/- Std: NEU_Clean F1 98.98 +/- 0.58%; Blur Combined F1 dẫn đầu đạt 63.72 +/- 4.48% (vs 60.26% CBAM, 54.22% MobileNetV2); Glare F1 đạt 98.06 +/- 0.48% (chỉ giảm -0.93%).",
+                "80-epoch 3-Seed Mean +/- Std: NEU_Clean F1 99.45 +/- 0.28% (đỉnh); Enriched F1 87.75 +/- 2.96% (đỉnh); Glare F1 98.52 +/- 0.70% (chỉ giảm -0.93%); Blur F1 62.01 +/- 1.18% (độ lệch chuẩn thấp gấp 9 lần CBAM +/- 10.68%); OvR ROC-AUC = 0.9534, PR-AP = 0.8767.",
                 styles["cover_card_body"],
             ),
         ],
         [
             Paragraph("<b>Thẩm định Tái lập (Ch. 5)</b>", styles["cover_card_body"]),
             Paragraph(
-                "16/16 checkpoint kiểm định FP32; 8/8 biểu đồ 300 DPI; 2 Jupyter Notebooks tự chứa 100% (0 phụ thuộc src/) vượt qua Clean-Room Run All trên môi trường cô lập (exit code 0).",
+                "22/22 checkpoint 80-epoch (FP32); 5 bảng chuẩn hóa (Tables 1-5); 12/12 biểu đồ IEEE 600 DPI (PNG + vector PDF); 2 Jupyter Notebooks tự chứa (0 phụ thuộc src/) vượt qua Clean-Room Run All (exit code 0).",
                 styles["cover_card_body"],
             ),
         ],
@@ -591,21 +591,21 @@ def _build_cover_story(styles: dict[str, ParagraphStyle]) -> list[Any]:
                 ("BOX", (0, 0), (-1, -1), 0.7, BORDER_LIGHT),
                 ("INNERGRID", (0, 1), (-1, -1), 0.4, BORDER_LIGHT),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-                ("LEFTPADDING", (0, 0), (-1, -1), 8),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
             ]
         )
     )
     story.append(summary_tbl)
-    story.append(Spacer(1, 14 * mm))
+    story.append(Spacer(1, 6 * mm))
 
     meta_rows = [
         [Paragraph("<b>Hạng mục</b>", styles["cover_card_body"]), Paragraph("<b>Đặc tả Thực nghiệm</b>", styles["cover_card_body"])],
         [Paragraph("Bài toán & Nhãn", styles["cover_card_body"]), Paragraph("Phân loại 6 lớp khuyết tật bề mặt thép cán nóng (crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches)", styles["cover_card_body"])],
         [Paragraph("Chuỗi mô hình đối chứng", styles["cover_card_body"]), Paragraph("MobileNetV2 (Baseline) -> CBAM-MobileNetV2 (Reference) -> CA-MS-MobileNetV2 (Proposed, Stage 4-6)", styles["cover_card_body"])],
-        [Paragraph("Quy chuẩn huấn luyện", styles["cover_card_body"]), Paragraph("Train from Scratch (Kaiming He), AdamW, 5-ep Warmup + CosineAnnealingLR, Label Smoothing 0.05, Seeds [42, 123, 2026]", styles["cover_card_body"])],
+        [Paragraph("Quy chuẩn huấn luyện", styles["cover_card_body"]), Paragraph("Train from Scratch (Kaiming He), 80 epochs (patience=0), AdamW (wd=5e-4), 5-ep Warmup + Cosine LR, val_loss tie-break, NCHW contiguous DataLoader, Seeds [42, 123, 2026]", styles["cover_card_body"])],
         [Paragraph("Phần cứng & Phần mềm", styles["cover_card_body"]), Paragraph("Python 3.11.9 | PyTorch 2.6.0+cu124 | NVIDIA GeForce RTX 3050 Laptop GPU | Intel64 CPU", styles["cover_card_body"])],
         [Paragraph("Thời điểm hoàn thiện", styles["cover_card_body"]), Paragraph("Tháng 11/2026", styles["cover_card_body"])],
     ]
@@ -617,10 +617,10 @@ def _build_cover_story(styles: dict[str, ParagraphStyle]) -> list[Any]:
                 ("BOX", (0, 0), (-1, -1), 0.5, BORDER_LIGHT),
                 ("INNERGRID", (0, 0), (-1, -1), 0.4, BORDER_LIGHT),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("TOPPADDING", (0, 0), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-                ("LEFTPADDING", (0, 0), (-1, -1), 8),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.8),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.8),
+                ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
             ]
         )
     )
@@ -660,7 +660,7 @@ def parse_markdown_to_flowables(md_path: Path, styles: dict[str, ParagraphStyle]
         para_buf.clear()
         if not joined:
             return
-        if joined.startswith("**Bảng") and ":" in joined[:25]:
+        if joined.startswith("**Bảng") and ":" in joined[:45]:
             _flush_pending_caption()
             pending_table_caption = Paragraph(format_inline_markup(joined), styles["table_caption"])
         elif joined.startswith("*(") and joined.endswith(")*"):
@@ -731,14 +731,20 @@ def parse_markdown_to_flowables(md_path: Path, styles: dict[str, ParagraphStyle]
             tbl = _build_styled_table(header_cells, aligns, body_rows)
             cap = pending_table_caption
             pending_table_caption = None
-            block_items: list[Any] = [Spacer(1, 1.5 * mm)]
+            block_items: list[Any] = []
             if cap is not None:
                 block_items.append(cap)
             block_items.append(tbl)
             block_items.append(Spacer(1, 3.5 * mm))
 
-            # Keep compact tables together with their captions so they never split awkwardly across pages
+            # Keep compact tables together with their captions (and immediately preceding h2/h3) so headings never orphan
             if len(body_rows) <= 10:
+                if (
+                    story
+                    and isinstance(story[-1], Paragraph)
+                    and story[-1].style.name in ("h2", "h3")
+                ):
+                    block_items.insert(0, story.pop())
                 story.append(KeepTogether(block_items))
             else:
                 story.extend(block_items)
