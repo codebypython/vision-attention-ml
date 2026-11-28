@@ -1,4 +1,4 @@
-"""Wave 3 verification tests for all 16 official checkpoints, histories, Fig 3, and seed-42 eval."""
+"""Wave 2/3 verification tests for all 22 official 80-epoch checkpoints, histories, Fig 3, and eval."""
 
 from __future__ import annotations
 
@@ -10,12 +10,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import torch
 from PIL import Image
 from torch.utils.data import DataLoader
 
 from src.datasets import CLASS_NAMES
-from src.datasets.steel_dataset import SteelDefectDataset
+from src.datasets.steel_dataset import SteelDefectDataset, _batch_collate
 from src.evaluation.metrics import evaluate_checkpoint, load_model_from_checkpoint
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +77,7 @@ EMOJI_PATTERN = re.compile(
 
 @dataclass(frozen=True)
 class OfficialRunSpec:
-    """Contract specification for one of the 16 official Wave 3 training runs."""
+    """Contract specification for one of the 22 official 80-epoch training runs."""
 
     group: str
     label: str
@@ -94,6 +95,10 @@ class OfficialRunSpec:
         return f"{prefix}{self.model_name}_seed{self.seed}"
 
     @property
+    def base_group(self) -> str:
+        return self.checkpoint_tag if self.checkpoint_tag else self.model_name
+
+    @property
     def ckpt_path(self) -> Path:
         return CHECKPOINTS_DIR / f"{self.stem}_best.pth"
 
@@ -103,10 +108,16 @@ class OfficialRunSpec:
 
 
 OFFICIAL_RUNS: tuple[OfficialRunSpec, ...] = (
-    # Table 1 Data Ablation (3 runs; Config D is mobilenetv2 seed 42 below)
-    OfficialRunSpec("table1", "t1_cfgA", "mobilenetv2", 42, "t1_cfgA", "gray_3ch", (), False, False),
-    OfficialRunSpec("table1", "t1_cfgB", "mobilenetv2", 42, "t1_cfgB", "gray_3ch", (), False, False),
-    OfficialRunSpec("table1", "t1_cfgC", "mobilenetv2", 42, "t1_cfgC", "gray_3ch", (), False, False),
+    # Table 1 Data Ablation (9 runs across 3 seeds; Config D is mobilenetv2 below)
+    OfficialRunSpec("table1", "t1_cfgA_s42", "mobilenetv2", 42, "t1_cfgA", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgA_s123", "mobilenetv2", 123, "t1_cfgA", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgA_s2026", "mobilenetv2", 2026, "t1_cfgA", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgB_s42", "mobilenetv2", 42, "t1_cfgB", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgB_s123", "mobilenetv2", 123, "t1_cfgB", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgB_s2026", "mobilenetv2", 2026, "t1_cfgB", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgC_s42", "mobilenetv2", 42, "t1_cfgC", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgC_s123", "mobilenetv2", 123, "t1_cfgC", "gray_3ch", (), False, False),
+    OfficialRunSpec("table1", "t1_cfgC_s2026", "mobilenetv2", 2026, "t1_cfgC", "gray_3ch", (), False, False),
     # Main 3-model x 3-seed runs (9 runs)
     OfficialRunSpec("main", "m1_s42", "mobilenetv2", 42, None, "fusion_3ch", (), False, False),
     OfficialRunSpec("main", "m1_s123", "mobilenetv2", 123, None, "fusion_3ch", (), False, False),
@@ -123,6 +134,7 @@ OFFICIAL_RUNS: tuple[OfficialRunSpec, ...] = (
     OfficialRunSpec("table3", "t3_stage7", "ca_ms_mobilenetv2", 42, "t3_stage7", "fusion_3ch", (7,), True, True),
     OfficialRunSpec("table3", "t3_stage2to7", "ca_ms_mobilenetv2", 42, "t3_stage2to7", "fusion_3ch", (2, 3, 4, 5, 6, 7), True, True),
 )
+EXPECTED_EPOCHS = 80
 
 
 def _build_eval_datasets(input_mode: str) -> dict[str, SteelDefectDataset]:
@@ -156,6 +168,7 @@ def _make_eval_loaders(
             batch_size=batch_size,
             shuffle=False,
             num_workers=0,
+            collate_fn=_batch_collate,
             pin_memory=pin_mem,
             drop_last=False,
         )
@@ -163,24 +176,25 @@ def _make_eval_loaders(
 
 
 class TestWave3Checkpoints(unittest.TestCase):
-    """Comprehensive verification of all 16 Wave 3 official checkpoints, histories, and Fig 3."""
+    """Comprehensive verification of all 22 official 80-epoch checkpoints, histories, and Fig 3."""
 
-    def test_exact_16_official_checkpoints_and_histories_exist(self) -> None:
-        """Verify checkpoints/ contains exactly the 16 official .pth and 16 _history.json files."""
+    def test_exact_22_official_checkpoints_and_histories_exist(self) -> None:
+        """Verify checkpoints/ contains exactly the 22 official .pth and 22 _history.json files."""
         self.assertTrue(CHECKPOINTS_DIR.is_dir(), f"Missing checkpoints dir: {CHECKPOINTS_DIR}")
         actual_files = {p.name for p in CHECKPOINTS_DIR.iterdir() if p.is_file()}
         expected_files: set[str] = set()
         for spec in OFFICIAL_RUNS:
             expected_files.add(spec.ckpt_path.name)
             expected_files.add(spec.history_path.name)
-        self.assertEqual(len(OFFICIAL_RUNS), 16)
+        self.assertEqual(len(OFFICIAL_RUNS), 22)
         self.assertEqual(actual_files, expected_files)
 
-    def test_all_16_checkpoints_schema_weights_history_and_forward(self) -> None:
-        """Verify Contract 4.3 schema, finite weights/histories, and clean batch forward pass for all 16 runs."""
+    def test_all_22_checkpoints_schema_weights_history_and_forward(self) -> None:
+        """Verify Contract 4.3 schema, 80-ep histories, finite weights, and clean batch forward pass for all 22 runs."""
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         dummy_batch = torch.randn((4, 3, 224, 224), dtype=torch.float32, device=device)
         fusion_norm_ref: tuple[list[float], list[float]] | None = None
+        gray_norm_refs: dict[str, tuple[list[float], list[float]]] = {}
 
         for spec in OFFICIAL_RUNS:
             with self.subTest(run=spec.label, stem=spec.stem):
@@ -197,28 +211,41 @@ class TestWave3Checkpoints(unittest.TestCase):
 
                 hist_best_epoch = int(history.get("best_epoch", 0))
                 hist_best_f1 = float(history.get("best_val_macro_f1", float("nan")))
+                hist_best_loss = float(history.get("best_val_loss", float("nan")))
                 hist_best_acc = float(history.get("best_val_acc", float("nan")))
                 self.assertGreater(hist_best_epoch, 0)
+                self.assertLessEqual(hist_best_epoch, EXPECTED_EPOCHS)
                 self.assertTrue(math.isfinite(hist_best_f1) and 0.0 < hist_best_f1 <= 1.0)
+                self.assertTrue(math.isfinite(hist_best_loss) and hist_best_loss > 0.0)
                 self.assertTrue(math.isfinite(hist_best_acc) and 0.0 < hist_best_acc <= 1.0)
 
                 series_lengths: set[int] = set()
                 for key in HISTORY_SERIES_KEYS:
                     series = history.get(key)
                     self.assertIsInstance(series, list)
-                    self.assertGreater(len(series), 0)
+                    self.assertEqual(
+                        len(series),
+                        EXPECTED_EPOCHS,
+                        f"{spec.stem} history['{key}'] expected {EXPECTED_EPOCHS} epochs, got {len(series)}",
+                    )
                     series_lengths.add(len(series))
                     for item in series:
                         self.assertTrue(math.isfinite(float(item)))
-                self.assertEqual(len(series_lengths), 1)
-                epochs_ran = next(iter(series_lengths))
-                self.assertLessEqual(hist_best_epoch, epochs_ran)
-                self.assertLessEqual(epochs_ran, 80)
+                self.assertEqual(series_lengths, {EXPECTED_EPOCHS})
                 self.assertAlmostEqual(
                     float(history["val_f1"][hist_best_epoch - 1]),
                     hist_best_f1,
                     places=7,
                 )
+                self.assertAlmostEqual(
+                    float(history["val_loss"][hist_best_epoch - 1]),
+                    hist_best_loss,
+                    places=7,
+                )
+
+                ckpt_weights_only = torch.load(spec.ckpt_path, map_location="cpu", weights_only=True)
+                self.assertEqual(set(ckpt_weights_only.keys()), REQUIRED_CKPT_KEYS)
+                del ckpt_weights_only
 
                 model, ckpt = load_model_from_checkpoint(spec.ckpt_path, device=device)
                 try:
@@ -253,6 +280,14 @@ class TestWave3Checkpoints(unittest.TestCase):
                             for idx in range(3):
                                 self.assertAlmostEqual(norm_mean[idx], fusion_norm_ref[0][idx], places=6)
                                 self.assertAlmostEqual(norm_std[idx], fusion_norm_ref[1][idx], places=6)
+                    elif spec.checkpoint_tag is not None:
+                        tag_ref = gray_norm_refs.get(spec.checkpoint_tag)
+                        if tag_ref is None:
+                            gray_norm_refs[spec.checkpoint_tag] = (norm_mean, norm_std)
+                        else:
+                            for idx in range(3):
+                                self.assertAlmostEqual(norm_mean[idx], tag_ref[0][idx], places=6)
+                                self.assertAlmostEqual(norm_std[idx], tag_ref[1][idx], places=6)
 
                     for tensor_name, tensor in ckpt["model_state_dict"].items():
                         self.assertTrue(
@@ -298,10 +333,9 @@ class TestWave3Checkpoints(unittest.TestCase):
                     violations.append(f"{file_path.relative_to(PROJECT_ROOT)}: {matches}")
         self.assertEqual(violations, [], f"Decorative emojis detected: {violations}")
 
-    def test_seed42_val_and_stress_evaluation(self) -> None:
-        """Evaluate all 10 seed-42 checkpoints on val, test_neu_clean, test_enriched, blur, and glare."""
-        seed42_specs = [spec for spec in OFFICIAL_RUNS if spec.seed == 42]
-        self.assertEqual(len(seed42_specs), 10)
+    def test_all_22_val_and_stress_evaluation(self) -> None:
+        """Evaluate all 22 80-epoch checkpoints on val, test_neu_clean, test_enriched, blur, and glare."""
+        self.assertEqual(len(OFFICIAL_RUNS), 22)
 
         device = "cuda" if torch.cuda.is_available() else "cpu"
         datasets_by_mode: dict[str, dict[str, SteelDefectDataset]] = {
@@ -310,8 +344,8 @@ class TestWave3Checkpoints(unittest.TestCase):
         }
 
         rows: list[dict[str, Any]] = []
-        for spec in seed42_specs:
-            ckpt = torch.load(spec.ckpt_path, map_location="cpu", weights_only=False)
+        for spec in OFFICIAL_RUNS:
+            ckpt = torch.load(spec.ckpt_path, map_location="cpu", weights_only=True)
             norm_mean = [float(x) for x in ckpt["norm_mean"]]
             norm_std = [float(x) for x in ckpt["norm_std"]]
             del ckpt
@@ -341,8 +375,11 @@ class TestWave3Checkpoints(unittest.TestCase):
 
             rows.append(
                 {
+                    "base_group": spec.base_group,
                     "label": spec.label,
+                    "seed": spec.seed,
                     "mode": spec.input_mode,
+                    "best_epoch": int(eval_res["best_epoch"]),
                     "params_m": eval_res["params_m"],
                     "flops_g": eval_res["flops_g"],
                     "val_f1": val_f1,
@@ -353,18 +390,36 @@ class TestWave3Checkpoints(unittest.TestCase):
                 }
             )
 
-        print("\n[Wave3 Seed-42 Honest Evaluation Summary (Macro-F1 %)]", flush=True)
+        print("\n[Wave2/3 All-22 80-Epoch Honest Evaluation Summary (Macro-F1 %)]", flush=True)
         print(
-            f"{'Config':<14} {'Mode':<10} {'Params':>7} {'FLOPs':>6} "
+            f"{'Config':<16} {'Seed':>4} {'Mode':<10} {'BestEp':>6} {'Params':>7} {'FLOPs':>6} "
             f"{'Val':>7} {'NEU_Clean':>9} {'Enriched':>8} {'Blur':>7} {'Glare':>7}",
             flush=True,
         )
         for row in rows:
+            best_ep_str = f"{row['best_epoch']}/{EXPECTED_EPOCHS}"
             print(
-                f"{row['label']:<14} {row['mode']:<10} "
+                f"{row['label']:<16} {row['seed']:>4} {row['mode']:<10} {best_ep_str:>6} "
                 f"{row['params_m']:>6.3f}M {row['flops_g']:>5.3f}G "
                 f"{row['val_f1']:>6.2f}% {row['neu_f1']:>8.2f}% "
                 f"{row['enr_f1']:>7.2f}% {row['blur_f1']:>6.2f}% {row['glare_f1']:>6.2f}%",
+                flush=True,
+            )
+
+        print("\n[3-Seed Mean +/- Std Summary (Macro-F1 %)]", flush=True)
+        print(
+            f"{'Group':<18} {'Val':>15} {'NEU_Clean':>15} {'Enriched':>15} {'Blur':>15} {'Glare':>15}",
+            flush=True,
+        )
+        for group_name in ("t1_cfgA", "t1_cfgB", "t1_cfgC", "mobilenetv2", "cbam_mobilenetv2", "ca_ms_mobilenetv2"):
+            group_rows = [r for r in rows if r["base_group"] == group_name]
+            self.assertEqual(len(group_rows), 3, f"Expected 3 seeds for {group_name}")
+            stats = []
+            for metric_key in ("val_f1", "neu_f1", "enr_f1", "blur_f1", "glare_f1"):
+                vals = np.asarray([float(r[metric_key]) for r in group_rows], dtype=np.float64)
+                stats.append(f"{np.mean(vals):5.2f} +/- {np.std(vals, ddof=1):4.2f}%")
+            print(
+                f"{group_name:<18} {stats[0]:>15} {stats[1]:>15} {stats[2]:>15} {stats[3]:>15} {stats[4]:>15}",
                 flush=True,
             )
 
