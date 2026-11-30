@@ -654,7 +654,7 @@ def _generate_figures_and_verify_sheet(
     }
     plot_class_distribution(
         counts_by_source=counts_by_source,
-        save_path=figures_dir / "fig1_class_distribution.png",
+        save_path=figures_dir / "fig03_dataset_distribution_enrichment.png",
         class_names=CLASS_NAMES,
         dpi=300,
     )
@@ -672,7 +672,7 @@ def _generate_figures_and_verify_sheet(
 
     plot_preprocessing_grid(
         samples=fig2_samples,
-        save_path=figures_dir / "fig2_preprocessing_grid.png",
+        save_path=figures_dir / "fig02_preprocessing_fusion_grid.png",
         angle=30.0,
         dpi=300,
     )
@@ -1016,7 +1016,7 @@ def verify_all(project_root: Path) -> dict[str, Any]:
             )
 
     # 6. Verify required report figures exist.
-    for fig_name in ("fig1_class_distribution.png", "fig2_preprocessing_grid.png"):
+    for fig_name in ("fig03_dataset_distribution_enrichment.png", "fig02_preprocessing_fusion_grid.png"):
         fig_path = project_root / "reports" / "figures" / fig_name
         if not fig_path.is_file() or fig_path.stat().st_size == 0:
             raise FileNotFoundError(f"Missing or empty figure: {fig_path}")

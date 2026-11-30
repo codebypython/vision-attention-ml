@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA-MS-MobileNetV2 — IEEE Interactive Paper & Benchmark Viewer</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg-base: #FAFAF9;
+      --bg-surface: #FFFFFF;
+      --bg-canvas: #F4F4F5;
+      --bg-accent-subtle: #EFF6FF;
+      --bg-proposed-subtle: #FEF2F2;
+      --text-primary: #18181B;
+      --text-secondary: #3F3F46;
+      --text-muted: #64748B;
+      --text-on-accent: #FFFFFF;
+      --border-subtle: #E4E4E7;
+      --border-strong: #CBD5E1;
+      --accent-primary: #1D4ED8;
+      --accent-primary-hover: #1E40AF;
+      --semantic-proposed: #B91C1C;
+      --semantic-baseline: #0072B2;
+      --semantic-cbam: #D55E00;
+      --semantic-success: #009E73;
+      --semantic-warning: #B45309;
+      --semantic-danger: #B91C1C;
+      --semantic-ink: #0F172A;
+      --backdrop-scrim: rgba(15, 23, 42, 0.72);
+      --skeleton-highlight: rgba(255, 255, 255, 0.55);
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.22);
+
+      --font-sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Times New Roman", Georgia, Cambria, serif;
+      --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --radius-full: 9999px;
+      --container-max: 1280px;
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #121214;
+      --bg-surface: #1A1A1F;
+      --bg-canvas: #16161A;
+      --bg-accent-subtle: #172554;
+      --bg-proposed-subtle: #2A1517;
+      --text-primary: #F4F4F6;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-on-accent: #0F172A;
+      --border-subtle: #2E2E38;
+      --border-strong: #3F3F46;
+      --accent-primary: #60A5FA;
+      --accent-primary-hover: #93C5FD;
+      --semantic-proposed: #F87171;
+      --semantic-baseline: #38BDF8;
+      --semantic-cbam: #FB923C;
+      --semantic-success: #34D399;
+      --semantic-warning: #FBBF24;
+      --semantic-danger: #F87171;
+      --semantic-ink: #F4F4F6;
+      --backdrop-scrim: rgba(0, 0, 0, 0.80);
+      --skeleton-highlight: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-modal: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      padding: var(--space-2) var(--space-4);
+      font-weight: 600;
+      z-index: 200;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      left: var(--space-4);
+      top: var(--space-4);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      min-width: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      overflow-wrap: anywhere;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-8) 0 var(--space-6);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      min-width: 0;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      max-width: 100%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      background-color: var(--bg-accent-subtle);
+      border: 1px solid var(--border-strong);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      line-height: 1.35;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      max-width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-canvas);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+      color: var(--text-on-accent);
+    }
+
+    .btn-sm {
+      padding: var(--space-1) var(--space-3);
+      font-size: 0.8125rem;
+    }
+
+    .paper-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-3);
+      max-width: 960px;
+    }
+
+    .paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-6);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .paper-meta strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Sticky Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      overflow-x: auto;
+      padding: var(--space-3) var(--space-6);
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-primary);
+      background-color: var(--bg-accent-subtle);
+      border-color: var(--border-subtle);
+    }
+
+    /* Main Sections */
+    main {
+      padding: var(--space-8) 0 var(--space-12);
+    }
+
+    .section-block {
+      margin-bottom: var(--space-12);
+      scroll-margin-top: 68px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-3);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Abstract & Key Findings */
+    .abstract-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .abstract-prose {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0 0 var(--space-4);
+      max-width: 75ch;
+      overflow-wrap: anywhere;
+    }
+
+    .index-terms {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: var(--space-3);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .tradeoff-list {
+      margin: 0;
+      padding-left: var(--space-4);
+      display: grid;
+      gap: var(--space-3);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .tradeoff-list li strong {
+      color: var(--text-primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .kpi-card.is-proposed {
+      border-top-color: var(--semantic-proposed);
+    }
+
+    .kpi-card.is-baseline {
+      border-top-color: var(--semantic-baseline);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 var(--space-1);
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-1);
+      line-height: 1.25;
+    }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      padding: var(--space-4);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .search-group {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: min(440px, 100%);
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-3);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      padding: var(--space-2) var(--space-8) var(--space-2) 36px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: var(--space-2);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: var(--space-1);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .pill-btn {
+      padding: var(--space-1) var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-canvas);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .pill-btn[aria-pressed="true"],
+    .pill-btn[aria-selected="true"] {
+      background-color: var(--bg-accent-subtle);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Figures Grid */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .figure-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .media-frame {
+      position: relative;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-frame.page-frame {
+      aspect-ratio: 8.5 / 11;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.2s ease;
+    }
+
+    .media-frame.is-loading img {
+      opacity: 0;
+    }
+
+    .media-frame.has-error img {
+      display: none;
+    }
+
+    .skeleton-box {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background: linear-gradient(90deg, var(--bg-canvas) 25%, var(--skeleton-highlight) 50%, var(--bg-canvas) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.4s infinite linear;
+    }
+
+    .media-frame.is-loading .skeleton-box {
+      display: block;
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .error-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-4);
+      gap: var(--space-2);
+      color: var(--semantic-danger);
+      font-size: 0.8125rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .media-frame.has-error .error-fallback {
+      display: flex;
+    }
+
+    .error-path {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .figure-body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .figure-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .figure-tag {
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .figure-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .figure-caption {
+      font-family: var(--font-serif);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      margin: 0;
+      flex: 1 1 auto;
+      overflow-wrap: anywhere;
+    }
+
+    .figure-footer {
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .empty-state {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      text-align: center;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    /* Tables */
+    .table-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .table-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .table-panel[hidden] {
+      display: none;
+    }
+
+    .table-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .table-num {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-right: var(--space-2);
+    }
+
+    .table-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    thead th {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: var(--bg-canvas);
+    }
+
+    tbody tr.row-proposed td {
+      background-color: var(--bg-proposed-subtle);
+      color: var(--text-primary);
+    }
+
+    .cell-best {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .model-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      margin-right: var(--space-2);
+    }
+
+    .dot-baseline { background-color: var(--semantic-baseline); }
+    .dot-cbam { background-color: var(--semantic-cbam); }
+    .dot-proposed { background-color: var(--semantic-proposed); }
+
+    .table-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: var(--space-3) 0 0;
+      line-height: 1.45;
+    }
+
+    /* PDF Pages Grid */
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .page-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .page-body {
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .page-num {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .page-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* Accessible Modal */
+    dialog.viewer-dialog {
+      width: min(1120px, 95vw);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-modal);
+    }
+
+    dialog.viewer-dialog::backdrop {
+      background-color: var(--backdrop-scrim);
+    }
+
+    .dialog-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dialog-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .dialog-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .dialog-viewport {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: var(--space-4);
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .dialog-viewport img {
+      max-width: 100%;
+      max-height: 68vh;
+      height: auto;
+      width: auto;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+    }
+
+    .dialog-viewport.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .dialog-viewport.is-zoomed img {
+      max-width: none;
+      max-height: none;
+      width: 140%;
+    }
+
+    .dialog-footer {
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .dialog-caption {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 78ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--space-6) 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .figure-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pages-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .abstract-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container,
+      .nav-inner {
+        padding-left: var(--space-4);
+        padding-right: var(--space-4);
+      }
+      .nav-inner {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: var(--space-1);
+      }
+      .nav-link {
+        font-size: 0.8125rem;
+        padding: var(--space-1) var(--space-2);
+      }
+      .paper-title,
+      .section-title,
+      .section-subtitle,
+      .table-name {
+        overflow-wrap: anywhere;
+      }
+      .kpi-grid,
+      .figure-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card,
+      .table-panel {
+        padding: var(--space-4);
+      }
+      .dialog-header,
+      .dialog-footer {
+        padding: var(--space-3) var(--space-4);
+        flex-wrap: wrap;
+      }
+      .dialog-controls {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <span class="eyebrow-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="16" y2="17"></line>
+          </svg>
+          IEEE Access / Transactions Preprint (November 2026)
+        </span>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="../IEEE_Paper_CA_MS_MobileNetV2.pdf" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            IEEE Paper PDF (10 Pages)
+          </a>
+          <a class="btn" href="../Bao_Cao_Do_An.pdf" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            Vietnamese Report PDF
+          </a>
+          <button type="button" class="btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle Light and Dark appearance">
+            <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="paper-title">CA-MS-MobileNetV2: Coordinate-Attentive Multi-Scale Lightweight Convolutional Network for Hot-Rolled Steel Micro-Defect Classification Under Conveyor Motion Blur and Specular Glare</h1>
+      <p class="paper-meta">
+        <span><strong>Corpus:</strong> 2,850 Unified ROIs (NEU-DET + Severstal + X-SDD) / 6,600 Reflect-101 Train</span>
+        <span><strong>Protocol:</strong> 22 Scratch Runs (80 Epochs, Patience=0, Weight Decay 5e-4, Seeds 42, 123, 2026)</span>
+        <span><strong>Hardware:</strong> RTX 3050 Laptop GPU / i5-12450H / PyTorch 2.6.0+cu124</span>
+      </p>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Manuscript sections">
+    <div class="nav-inner">
+      <a class="nav-link" href="#abstract">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        Abstract &amp; Key Findings
+      </a>
+      <a class="nav-link" href="#figures">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        Interactive Figures (Fig. 1-12)
+      </a>
+      <a class="nav-link" href="#tables">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+          <line x1="9" y1="9" x2="9" y2="21"></line>
+        </svg>
+        Benchmark Tables (I-V)
+      </a>
+      <a class="nav-link" href="#pdf-pages">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        IEEE 2-Column PDF Pages
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- SECTION 1: ABSTRACT & KEY FINDINGS -->
+    <section id="abstract" class="section-block" aria-labelledby="heading-abstract">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section I &amp; II</span>
+          <h2 class="section-title" id="heading-abstract">Abstract, Key Findings &amp; Honest Trade-Offs</h2>
+        </div>
+        <p class="section-subtitle">100% verbatim metrics synchronized with tables/table1..table5.{csv,json}</p>
+      </div>
+
+      <div class="abstract-grid">
+        <article class="card">
+          <h3 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Manuscript Abstract
+          </h3>
+          <p class="abstract-prose">
+            Automated surface inspection on high-speed hot-rolled steel conveyors requires lightweight networks capable of millisecond inference while resolving multi-scale defects under conveyor motion blur and specular glare. First, we unify NEU-DET (1,800 images), single-label Severstal ROIs (700 images across four overlapping classes), and X-SDD strips (350 images for inclusion and rolled-in scale) into 2,850 balanced source images (475/class, +58.3%), enforce a SHA256-locked stratified split prior to BORDER_REFLECT_101 augmentation (6,600 training samples, zero leakage), and construct a 3-channel fusion input [Grayscale | CLAHE | Bilateral+Sobel]. Across three seeds (42, 123, 2026) under 80-epoch scratch training, multi-source enrichment lifts cross-domain Test_Enriched Macro-F1 from 26.42 +/- 1.39% to 86.45 +/- 2.03%, while 3-channel fusion reaches 87.50 +/- 2.23% and boosts Test_Blur from 54.03 +/- 6.80% to 58.44 +/- 8.29%. Second, CA-MS-MobileNetV2 upgrades intermediate Stages 4-6 (28x28 and 14x14) with channel-split 3x3 || 5x5 depthwise convolutions and Coordinate Attention (r=32), using 2.612M parameters (+17.0%), 0.338G MACs (+3.4%), 10.25 MB, and 21.86 ms (46.0 FPS) on an RTX 3050 GPU.
+          </p>
+          <p class="index-terms">
+            <strong>Index Terms:</strong> Coordinate Attention, conveyor stress testing, depthwise separable convolution, Grad-CAM, hot-rolled steel defect classification, MobileNetV2, multi-channel feature fusion, multi-source dataset enrichment.
+          </p>
+        </article>
+
+        <aside class="card">
+          <h3 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Candid Performance &amp; Failure Audit
+          </h3>
+          <ul class="tradeoff-list">
+            <li><strong>Clean Validation Leader:</strong> Baseline MobileNetV2 still leads internal Val F1 (97.27 +/- 0.61% vs. 96.88 +/- 0.17% CA-MS) and runs fastest (12.40 ms GPU / 39.65 ms CPU).</li>
+            <li><strong>External &amp; Stress Leader:</strong> CA-MS-MobileNetV2 leads Test_NEU_Clean (99.45 +/- 0.28%), Test_Enriched (87.75 +/- 2.96%, 90.94% seed 2026), Test_Glare (98.52 +/- 0.70%), and pooled OvR ROC-AUC (0.9534) / PR-AP (0.8767).</li>
+            <li><strong>9.05x Blur Stability:</strong> While CBAM reaches 62.16% Blur F1 mean, its seed std explodes to 10.68% (71.43% to 50.48%) vs. 62.01 +/- 1.18% for CA-MS.</li>
+            <li><strong>Seed-42 +CA Only Finding:</strong> Removing MS-DW on seed 42 lifts Blur F1 to 66.51% (67.37% M1, 63.16% CA-MS) at the expense of Glare (95.03% vs. 97.77%).</li>
+            <li><strong>Honest Limits:</strong> Under 11 px blur, Crazing smears into Rolled-In Scale streaks (F1 1.63%), keeping 1280-D Silhouette near 0.4643 (0.46-0.48 across models). Vectorized NCHW batching removes a 15x channels_last slowdown (9.6x-10.06x faster).</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card is-proposed">
+          <p class="kpi-label">Test_NEU_Clean F1</p>
+          <p class="kpi-value tabular">99.45 +/- 0.28%</p>
+          <p class="kpi-note">CA-MS-MobileNetV2 (#1). vs. 98.79% CBAM, 98.44% MobileNetV2.</p>
+        </div>
+        <div class="kpi-card is-proposed">
+          <p class="kpi-label">Test_Enriched F1</p>
+          <p class="kpi-value tabular">87.75 +/- 2.96%</p>
+          <p class="kpi-note">Lifted from 26.42% NEU-only (+61.33 pp); 90.94% on seed 2026.</p>
+        </div>
+        <div class="kpi-card is-proposed">
+          <p class="kpi-label">Test_Glare F1 (0.35)</p>
+          <p class="kpi-value tabular">98.52 +/- 0.70%</p>
+          <p class="kpi-note">96.48 +/- 2.53% at 0.50 glare vs. 89.02% CBAM collapse.</p>
+        </div>
+        <div class="kpi-card is-proposed">
+          <p class="kpi-label">Test_Blur F1 (Std)</p>
+          <p class="kpi-value tabular">62.01 +/- 1.18%</p>
+          <p class="kpi-note">9.05x tighter seed stability vs. 10.68% CBAM; Acc 67.18 +/- 0.32%.</p>
+        </div>
+        <div class="kpi-card is-baseline">
+          <p class="kpi-label">OvR AUC / GPU FPS</p>
+          <p class="kpi-value tabular">0.9534 / 46.0 FPS</p>
+          <p class="kpi-note">AP 0.8767, 21.86 ms GPU (2.612M params, 0.338G MACs, 10.25 MB).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE FIGURE GALLERY -->
+    <section id="figures" class="section-block" aria-labelledby="heading-figures">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section III — Visual Evidence</span>
+          <h2 class="section-title" id="heading-figures">Interactive IEEE Figure Gallery (Fig. 1 - Fig. 12)</h2>
+        </div>
+        <p class="section-subtitle">Click any 600-DPI figure card to inspect in full-resolution lightbox with keyboard navigation</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-group">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <label for="fig-search" class="skip-link">Search figures by keyword or figure number</label>
+          <input id="fig-search" class="search-input" type="text" placeholder="Filter figures (e.g., Grad-CAM, Blur, Ablation, Fig. 6, t-SNE)..." autocomplete="off" />
+          <button type="button" id="fig-search-clear" class="search-clear" aria-label="Clear figure search" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter figures by analysis category">
+          <button type="button" class="pill-btn" data-cat="all" aria-pressed="true">All (12)</button>
+          <button type="button" class="pill-btn" data-cat="architecture" aria-pressed="false">Architecture &amp; Data</button>
+          <button type="button" class="pill-btn" data-cat="ablation" aria-pressed="false">Training &amp; Ablation</button>
+          <button type="button" class="pill-btn" data-cat="stress" aria-pressed="false">Stress &amp; Per-Class</button>
+          <button type="button" class="pill-btn" data-cat="xai" aria-pressed="false">Explainability &amp; Pareto</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="fig-count" aria-live="polite" class="tabular">Showing 12 of 12 IEEE figures</span>
+        <span class="mono">Source: reports/figures/fig01..fig12 (600 DPI PNG)</span>
+      </div>
+
+      <div id="figure-grid" class="figure-grid"></div>
+
+      <div id="fig-empty" class="empty-state" role="status" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <p id="fig-empty-text">No figures matched your active search query or category filter.</p>
+        <button type="button" class="btn btn-primary" id="fig-reset-btn">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TABLES I - V -->
+    <section id="tables" class="section-block" aria-labelledby="heading-tables">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section IV — Quantitative Benchmark</span>
+          <h2 class="section-title" id="heading-tables">Experimental Tables (TABLE I - TABLE V)</h2>
+        </div>
+        <p class="section-subtitle">Scroll horizontally inside wide tables on mobile viewports; all values in tabular numerals</p>
+      </div>
+
+      <div class="table-tabs" role="tablist" aria-label="Select benchmark table">
+        <button type="button" class="pill-btn" role="tab" aria-selected="true" data-table="all">All Tables (I-V)</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-table="t1">TABLE I: Data Ablation</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-table="t2">TABLE II: Main 3-Model</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-table="t3">TABLE III: Arch Ablation</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-table="t4">TABLE IV: Stress Curves</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-table="t5">TABLE V: Per-Class (54 rows)</button>
+      </div>
+
+      <!-- TABLE I -->
+      <article class="table-panel" data-table-id="t1">
+        <div class="table-header">
+          <h3 class="table-name"><span class="table-num">TABLE I</span>Data Enrichment and 3-Channel Feature Fusion Ablation (MobileNetV2 Baseline, 3-Seed Mean +/- Std over Seeds 42, 123, 2026; %)</h3>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table I: Data Enrichment and 3-Channel Feature Fusion Ablation">
+          <table>
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th>Mode</th>
+                <th>Train</th>
+                <th>Val F1</th>
+                <th>NEU Acc</th>
+                <th>NEU F1</th>
+                <th>Enr Acc</th>
+                <th>Enr F1</th>
+                <th>Blur 7px F1</th>
+                <th>Blur 11px F1</th>
+                <th>Blur Comb. F1</th>
+                <th>Glare F1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Config A: NEU Raw (Gray 3ch)</td>
+                <td class="mono">gray_3ch</td>
+                <td>1,224</td>
+                <td>75.87 +/- 0.68</td>
+                <td>98.98 +/- 0.70</td>
+                <td>98.98 +/- 0.70</td>
+                <td>30.79 +/- 0.73</td>
+                <td>26.42 +/- 1.39</td>
+                <td class="cell-best">66.16 +/- 0.71</td>
+                <td class="cell-best">56.48 +/- 3.94</td>
+                <td class="cell-best">61.42 +/- 2.13</td>
+                <td>97.88 +/- 1.65</td>
+              </tr>
+              <tr>
+                <td>Config B: NEU + Reflect-101 Aug</td>
+                <td class="mono">gray_3ch</td>
+                <td>4,500</td>
+                <td>74.06 +/- 0.28</td>
+                <td class="cell-best">99.72 +/- 0.28</td>
+                <td class="cell-best">99.72 +/- 0.28</td>
+                <td>33.33 +/- 2.47</td>
+                <td>29.00 +/- 2.17</td>
+                <td>59.32 +/- 9.59</td>
+                <td>42.84 +/- 5.04</td>
+                <td>51.32 +/- 7.23</td>
+                <td class="cell-best">99.16 +/- 0.56</td>
+              </tr>
+              <tr>
+                <td>Config C: NEU + Sev + X-SDD + Aug</td>
+                <td class="mono">gray_3ch</td>
+                <td>6,600</td>
+                <td class="cell-best">97.57 +/- 0.45</td>
+                <td class="cell-best">99.72 +/- 0.28</td>
+                <td class="cell-best">99.72 +/- 0.28</td>
+                <td>86.67 +/- 1.90</td>
+                <td>86.45 +/- 2.03</td>
+                <td>63.80 +/- 5.38</td>
+                <td>42.98 +/- 9.01</td>
+                <td>54.03 +/- 6.80</td>
+                <td>98.52 +/- 0.64</td>
+              </tr>
+              <tr class="row-proposed">
+                <td><strong>Config D: Config C + 3-Ch Fusion</strong></td>
+                <td class="mono">fusion_3ch</td>
+                <td>6,600</td>
+                <td>97.27 +/- 0.61</td>
+                <td>98.43 +/- 1.53</td>
+                <td>98.44 +/- 1.50</td>
+                <td class="cell-best">87.62 +/- 2.08</td>
+                <td class="cell-best">87.50 +/- 2.23</td>
+                <td>65.64 +/- 7.50</td>
+                <td>50.51 +/- 9.92</td>
+                <td>58.44 +/- 8.29</td>
+                <td>97.60 +/- 1.27</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: tables/table1_data_ablation.csv. Multi-source enrichment eliminates cross-domain collapse (26.42% to 86.45%), and 3-channel fusion raises Enriched F1 to 87.50% and Blur Combined F1 to 58.44%.</p>
+      </article>
+
+      <!-- TABLE II -->
+      <article class="table-panel" data-table-id="t2">
+        <div class="table-header">
+          <h3 class="table-name"><span class="table-num">TABLE II</span>Main 3-Model Comparison Across Complexity, Latency, Accuracy, and Macro-F1 (Mean +/- Std over Seeds 42, 123, 2026)</h3>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table II: Main 3-Model Comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Params (M)</th>
+                <th>FLOPs (G)</th>
+                <th>.pth (MB)</th>
+                <th>GPU ms (FPS)</th>
+                <th>CPU ms (FPS)</th>
+                <th>Val Acc (%)</th>
+                <th>Val F1 (%)</th>
+                <th>NEU_Clean Acc (%)</th>
+                <th>NEU_Clean F1 (%)</th>
+                <th>Enriched Acc (%)</th>
+                <th>Enriched F1 (%)</th>
+                <th>Blur Acc (%)</th>
+                <th>Blur F1 (%)</th>
+                <th>Glare Acc (%)</th>
+                <th>Glare F1 (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="model-dot dot-baseline"></span>MobileNetV2 (Baseline)</td>
+                <td class="cell-best">2.232</td>
+                <td class="cell-best">0.326</td>
+                <td class="cell-best">8.74</td>
+                <td class="cell-best">12.40 (81.1)</td>
+                <td class="cell-best">39.65 (25.3)</td>
+                <td class="cell-best">97.27 +/- 0.61</td>
+                <td class="cell-best">97.27 +/- 0.61</td>
+                <td>98.43 +/- 1.53</td>
+                <td>98.44 +/- 1.50</td>
+                <td>87.62 +/- 2.08</td>
+                <td>87.50 +/- 2.23</td>
+                <td>63.70 +/- 7.37</td>
+                <td>58.44 +/- 8.29</td>
+                <td>97.59 +/- 1.28</td>
+                <td>97.60 +/- 1.27</td>
+              </tr>
+              <tr>
+                <td><span class="model-dot dot-cbam"></span>CBAM-MobileNetV2 (Ref.)</td>
+                <td>2.261</td>
+                <td>0.327</td>
+                <td>8.87</td>
+                <td>26.48 (37.8)</td>
+                <td>49.68 (20.2)</td>
+                <td>96.00 +/- 0.17</td>
+                <td>96.00 +/- 0.17</td>
+                <td>98.80 +/- 0.64</td>
+                <td>98.79 +/- 0.65</td>
+                <td>84.60 +/- 1.53</td>
+                <td>84.57 +/- 1.38</td>
+                <td>67.08 +/- 9.77</td>
+                <td class="cell-best">62.16 +/- 10.68</td>
+                <td>95.56 +/- 2.74</td>
+                <td>95.58 +/- 2.71</td>
+              </tr>
+              <tr class="row-proposed">
+                <td><span class="model-dot dot-proposed"></span><strong>CA-MS-MobileNetV2 (Prop.)</strong></td>
+                <td>2.612</td>
+                <td>0.338</td>
+                <td>10.25</td>
+                <td>21.86 (46.0)</td>
+                <td>52.81 (19.1)</td>
+                <td>96.88 +/- 0.17</td>
+                <td>96.88 +/- 0.17</td>
+                <td class="cell-best">99.44 +/- 0.28</td>
+                <td class="cell-best">99.45 +/- 0.28</td>
+                <td class="cell-best">87.78 +/- 2.91</td>
+                <td class="cell-best">87.75 +/- 2.96</td>
+                <td class="cell-best">67.18 +/- 0.32</td>
+                <td>62.01 +/- 1.18</td>
+                <td class="cell-best">98.52 +/- 0.70</td>
+                <td class="cell-best">98.52 +/- 0.70</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: tables/table2_main_comparison.csv. Exact unrounded parameter/MAC counts: MobileNetV2 2.2316M / 0.3263G, CBAM 2.2612M / 0.3269G, CA-MS 2.6118M / 0.3375G. Notice CA-MS achieves 9.05x tighter Blur F1 seed std (1.18% vs. 10.68% CBAM).</p>
+      </article>
+
+      <!-- TABLE III -->
+      <article class="table-panel" data-table-id="t3">
+        <div class="table-header">
+          <h3 class="table-name"><span class="table-num">TABLE III</span>Architectural Component and Stage Placement Ablation (Seed 42, fusion_3ch)</h3>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table III: Architectural Component and Stage Placement Ablation">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture Variant</th>
+                <th>CA Stages</th>
+                <th>Params (M)</th>
+                <th>FLOPs (G)</th>
+                <th>GPU ms (FPS)</th>
+                <th>CPU ms (FPS)</th>
+                <th>Val F1 (%)</th>
+                <th>NEU_Clean F1 (%)</th>
+                <th>Enriched F1 (%)</th>
+                <th>Blur 7px F1 (%)</th>
+                <th>Blur 11px F1 (%)</th>
+                <th>Blur F1 (%)</th>
+                <th>Glare F1 (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MobileNetV2 (Baseline)</td>
+                <td>-</td>
+                <td class="cell-best">2.232</td>
+                <td class="cell-best">0.326</td>
+                <td>13.64 (73.3)</td>
+                <td>42.32 (23.6)</td>
+                <td class="cell-best">97.95</td>
+                <td>99.17</td>
+                <td class="cell-best">90.05</td>
+                <td>67.37</td>
+                <td>48.88</td>
+                <td>58.47</td>
+                <td class="cell-best">98.34</td>
+              </tr>
+              <tr>
+                <td>+ MS-DW Only (Stage 4-6)</td>
+                <td>[4,5,6]</td>
+                <td>2.275</td>
+                <td>0.332</td>
+                <td>11.78 (84.9)</td>
+                <td>37.79 (26.5)</td>
+                <td>96.80</td>
+                <td>98.61</td>
+                <td>85.97</td>
+                <td>59.00</td>
+                <td>36.51</td>
+                <td>48.60</td>
+                <td>97.78</td>
+              </tr>
+              <tr>
+                <td>+ Coordinate Attention Only</td>
+                <td>[4,5,6]</td>
+                <td>2.569</td>
+                <td>0.332</td>
+                <td>19.00 (52.6)</td>
+                <td>43.40 (23.0)</td>
+                <td>96.80</td>
+                <td>99.16</td>
+                <td>84.51</td>
+                <td class="cell-best">72.97</td>
+                <td class="cell-best">60.24</td>
+                <td class="cell-best">66.51</td>
+                <td>95.03</td>
+              </tr>
+              <tr>
+                <td>CA-MS-MobileNetV2 (Stage 7)</td>
+                <td>[7]</td>
+                <td>2.328</td>
+                <td>0.328</td>
+                <td class="cell-best">10.73 (93.2)</td>
+                <td class="cell-best">33.81 (29.6)</td>
+                <td>97.08</td>
+                <td>98.89</td>
+                <td>87.01</td>
+                <td>66.69</td>
+                <td>46.41</td>
+                <td>57.07</td>
+                <td>97.23</td>
+              </tr>
+              <tr>
+                <td>CA-MS-MobileNetV2 (Stage 2-7)</td>
+                <td>[2..7]</td>
+                <td>2.734</td>
+                <td>0.351</td>
+                <td>28.56 (35.0)</td>
+                <td>72.15 (13.9)</td>
+                <td class="cell-best">97.95</td>
+                <td class="cell-best">99.44</td>
+                <td>89.02</td>
+                <td>63.18</td>
+                <td>38.12</td>
+                <td>51.25</td>
+                <td>97.24</td>
+              </tr>
+              <tr class="row-proposed">
+                <td><strong>CA-MS-MobileNetV2 (Proposed)</strong></td>
+                <td>[4,5,6]</td>
+                <td>2.612</td>
+                <td>0.338</td>
+                <td>24.43 (40.9)</td>
+                <td>59.77 (16.7)</td>
+                <td>97.08</td>
+                <td>99.17</td>
+                <td>85.09</td>
+                <td>72.18</td>
+                <td>53.63</td>
+                <td>63.16</td>
+                <td>97.77</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: tables/table3_arch_ablation.csv. Candidly highlights that +CA Only peaks on seed-42 Blur (66.51%) while trading off Glare (95.03%) and Enriched (84.51%), whereas combined Stage 4-6 CA-MS balances Blur (63.16%) and Glare (97.77%).</p>
+      </article>
+
+      <!-- TABLE IV -->
+      <article class="table-panel" data-table-id="t4">
+        <div class="table-header">
+          <h3 class="table-name"><span class="table-num">TABLE IV</span>Conveyor Stress Test Summary and Progressive Degradation Curves (Macro-F1 % Mean +/- Std, Seeds 42, 123, 2026)</h3>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table IV-A: Fixed Stress Benchmarks and Relative Drop">
+          <table>
+            <thead>
+              <tr>
+                <th>Model (Part A: Fixed Benchmarks)</th>
+                <th>NEU_Clean F1</th>
+                <th>Blur 7px F1</th>
+                <th>Blur 11px F1</th>
+                <th>Blur Comb. F1</th>
+                <th>Glare F1 (0.35)</th>
+                <th>Delta_Blur (pp / rel%)</th>
+                <th>Delta_Glare (pp / rel%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="model-dot dot-baseline"></span>MobileNetV2 (Baseline)</td>
+                <td>98.44 +/- 1.50</td>
+                <td>65.64 +/- 7.50</td>
+                <td>50.51 +/- 9.92</td>
+                <td>58.44 +/- 8.29</td>
+                <td>97.60 +/- 1.27</td>
+                <td>-40.01 pp (-40.71%)</td>
+                <td class="cell-best">-0.84 pp (-0.86%)</td>
+              </tr>
+              <tr>
+                <td><span class="model-dot dot-cbam"></span>CBAM-MobileNetV2 (Ref.)</td>
+                <td>98.79 +/- 0.65</td>
+                <td class="cell-best">71.13 +/- 9.38</td>
+                <td>52.59 +/- 12.60</td>
+                <td class="cell-best">62.16 +/- 10.68</td>
+                <td>95.58 +/- 2.71</td>
+                <td class="cell-best">-36.63 pp (-37.07%)</td>
+                <td>-3.21 pp (-3.24%)</td>
+              </tr>
+              <tr class="row-proposed">
+                <td><span class="model-dot dot-proposed"></span><strong>CA-MS-MobileNetV2 (Prop.)</strong></td>
+                <td class="cell-best">99.45 +/- 0.28</td>
+                <td>70.20 +/- 3.58</td>
+                <td class="cell-best">53.37 +/- 1.97</td>
+                <td>62.01 +/- 1.18</td>
+                <td class="cell-best">98.52 +/- 0.70</td>
+                <td>-37.44 pp (-37.65%)</td>
+                <td>-0.93 pp (-0.93%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table IV-B: Progressive Blur and Glare Degradation Curves" style="margin-top: var(--space-4);">
+          <table>
+            <thead>
+              <tr>
+                <th>Model (Part B: Progressive Sweep)</th>
+                <th>Blur 0px</th>
+                <th>Blur 3px</th>
+                <th>Blur 5px</th>
+                <th>Blur 7px</th>
+                <th>Blur 9px</th>
+                <th>Blur 11px</th>
+                <th>Blur 15px</th>
+                <th>Glare 0.00</th>
+                <th>Glare 0.20</th>
+                <th>Glare 0.35</th>
+                <th>Glare 0.50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="model-dot dot-baseline"></span>MobileNetV2 (Baseline)</td>
+                <td>98.44 +/- 1.50</td>
+                <td>97.80 +/- 2.64</td>
+                <td>82.71 +/- 13.91</td>
+                <td>65.64 +/- 7.50</td>
+                <td>57.60 +/- 8.20</td>
+                <td>50.51 +/- 9.92</td>
+                <td class="cell-best">40.94 +/- 11.82</td>
+                <td>98.44 +/- 1.50</td>
+                <td>98.07 +/- 1.19</td>
+                <td>97.60 +/- 1.27</td>
+                <td>95.84 +/- 2.00</td>
+              </tr>
+              <tr>
+                <td><span class="model-dot dot-cbam"></span>CBAM-MobileNetV2 (Ref.)</td>
+                <td>98.79 +/- 0.65</td>
+                <td class="cell-best">98.89 +/- 0.28</td>
+                <td class="cell-best">90.71 +/- 2.95</td>
+                <td class="cell-best">71.13 +/- 9.38</td>
+                <td>60.38 +/- 11.66</td>
+                <td>52.59 +/- 12.60</td>
+                <td>39.12 +/- 12.86</td>
+                <td>98.79 +/- 0.65</td>
+                <td>98.52 +/- 0.89</td>
+                <td>95.58 +/- 2.71</td>
+                <td>89.02 +/- 5.47</td>
+              </tr>
+              <tr class="row-proposed">
+                <td><span class="model-dot dot-proposed"></span><strong>CA-MS-MobileNetV2 (Prop.)</strong></td>
+                <td class="cell-best">99.45 +/- 0.28</td>
+                <td class="cell-best">98.89 +/- 0.48</td>
+                <td>83.73 +/- 10.20</td>
+                <td>70.20 +/- 3.58</td>
+                <td class="cell-best">61.43 +/- 1.70</td>
+                <td class="cell-best">53.38 +/- 1.97</td>
+                <td>40.37 +/- 8.98</td>
+                <td class="cell-best">99.45 +/- 0.28</td>
+                <td class="cell-best">98.80 +/- 0.16</td>
+                <td class="cell-best">98.43 +/- 0.70</td>
+                <td class="cell-best">96.48 +/- 2.53</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: tables/table4_stress_test.csv. Progressive Glare 0.35 mean is deterministic seed-42 hotspot reset (98.43 +/- 0.70% vs. fixed test_glare 98.52 +/- 0.70%); Blur 11px difference between Part A (53.37) and Part B (53.38) reflects CSV rounding at 2 decimals.</p>
+      </article>
+
+      <!-- TABLE V -->
+      <article class="table-panel" data-table-id="t5">
+        <div class="table-header">
+          <h3 class="table-name"><span class="table-num">TABLE V</span>Per-Class Precision / Recall / F1-Score Across Test_NEU_Clean, Test_Enriched, and Test_Blur (54 Model-Class Records, 3-Seed Mean +/- Std)</h3>
+          <div class="filter-pills" role="group" aria-label="Filter Table V by test split">
+            <button type="button" class="pill-btn t5-split-btn" data-split="all" aria-pressed="true">All Splits (18x3)</button>
+            <button type="button" class="pill-btn t5-split-btn" data-split="Test_NEU_Clean" aria-pressed="false">Test_NEU_Clean</button>
+            <button type="button" class="pill-btn t5-split-btn" data-split="Test_Enriched" aria-pressed="false">Test_Enriched</button>
+            <button type="button" class="pill-btn t5-split-btn" data-split="Test_Blur" aria-pressed="false">Test_Blur</button>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table V: Per-Class Precision, Recall, F1-Score">
+          <table>
+            <thead>
+              <tr>
+                <th>Split (Support/cls)</th>
+                <th>Defect Class</th>
+                <th>M1 (MobileNetV2) P / R / F1 (%)</th>
+                <th>M2 (CBAM) P / R / F1 (%)</th>
+                <th>M3 (CA-MS) P / R / F1 (%)</th>
+              </tr>
+            </thead>
+            <tbody id="table5-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: tables/table5_per_class_metrics.csv (all 54 rows presented as 18 split-class comparisons across M1, M2, and M3). Under Test_Glare (amp=0.35), CA-MS achieves >= 96.95% F1 across all 6 classes (98.90%, 98.09%, 98.01%, 96.95%, 99.72%, 99.44%).</p>
+      </article>
+    </section>
+
+    <!-- SECTION 4: IEEE 2-COLUMN PDF PAGE PREVIEW -->
+    <section id="pdf-pages" class="section-block" aria-labelledby="heading-pages">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section V — Typeset Manuscript Verification</span>
+          <h2 class="section-title" id="heading-pages">IEEE Two-Column PDF Pages (Pages 1 - 10)</h2>
+        </div>
+        <p class="section-subtitle">165-DPI renders of IEEE_Paper_CA_MS_MobileNetV2.pdf generated with Times New Roman and Consolas TTF</p>
+      </div>
+
+      <div id="pages-grid" class="pages-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CA-MS-MobileNetV2 Academic Editorial Viewer | Driven strictly by DESIGN.md &amp; tokens.json</span>
+      <span class="mono">Offline Compatible (http:// &amp; file://) | Zero External Fetches | WCAG 2.1 AA</span>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE MODAL DIALOG FOR FIGURES AND PDF PAGES -->
+  <dialog id="viewer-dialog" class="viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-caption">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h3 id="dialog-title" class="dialog-title">Preview</h3>
+        <div class="dialog-controls">
+          <button type="button" class="btn btn-sm" id="dialog-prev" aria-label="Previous item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Prev
+          </button>
+          <button type="button" class="btn btn-sm" id="dialog-next" aria-label="Next item">
+            Next
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-sm" id="dialog-zoom" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            <span id="dialog-zoom-label">Zoom 140%</span>
+          </button>
+          <a id="dialog-raw-link" class="btn btn-sm" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+          <button type="button" class="btn btn-sm btn-primary" id="dialog-close" aria-label="Close preview dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="dialog-viewport" class="dialog-viewport">
+        <img id="dialog-img" src="" alt="" />
+      </div>
+      <div class="dialog-footer">
+        <p id="dialog-caption" class="dialog-caption"></p>
+        <span id="dialog-index" class="mono" style="font-size: 0.8125rem; color: var(--text-muted);"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var FIGURES = [
+        {
+          id: "fig01",
+          label: "Fig. 1",
+          cat: "architecture",
+          catLabel: "Architecture",
+          title: "CA-MS-MobileNetV2 Block & Stage Placement",
+          src: "../figures/fig01_architecture_overview.png",
+          caption: "(a) CA_MS_InvertedResidual block integrating channel-split 3x3 || 5x5 depthwise convolutions with Coordinate Attention (r=32) and (b) selective placement across backbone Stages 4-6 (2.612M params, 0.338G MACs)."
+        },
+        {
+          id: "fig02",
+          label: "Fig. 2",
+          cat: "architecture",
+          catLabel: "Preprocessing",
+          title: "3-Channel Feature Fusion & Reflect-101 Grid",
+          src: "../figures/fig02_preprocessing_fusion_grid.png",
+          caption: "Visual comparison of 3-channel domain feature fusion (C0 Grayscale, C1 CLAHE, C2 Bilateral+Sobel) and +30 deg rotation using BORDER_REFLECT_101 versus zero-padding border artifacts."
+        },
+        {
+          id: "fig03",
+          label: "Fig. 3",
+          cat: "architecture",
+          catLabel: "Dataset",
+          title: "Multi-Source Dataset Distribution & Leakage Lock",
+          src: "../figures/fig03_dataset_distribution_enrichment.png",
+          caption: "Multi-source dataset enrichment across NEU-DET (1,800), Severstal Steel (700), and X-SDD (350): (a) per-class balance before and after Reflect-101 augmentation (6,600 train) and (b) SHA256-locked disjoint split sizes."
+        },
+        {
+          id: "fig04",
+          label: "Fig. 4",
+          cat: "ablation",
+          catLabel: "Training",
+          title: "80-Epoch Scratch Training & Validation Dynamics",
+          src: "../figures/fig04_training_dynamics_80ep.png",
+          caption: "80-epoch training and validation convergence across 3 seeds (Mean +/- Std) under early_stopping_patience=0 and weight_decay=5e-4: (a) Cross-Entropy Loss and (b) Validation Macro-F1 trajectory."
+        },
+        {
+          id: "fig05",
+          label: "Fig. 5",
+          cat: "ablation",
+          catLabel: "Data Ablation",
+          title: "Data Enrichment & Channel Fusion Ablation (Configs A-D)",
+          src: "../figures/fig05_data_ablation_progression.png",
+          caption: "Data enrichment and 3-channel feature fusion ablation across Configs A-D (MobileNetV2, 3 seeds): (a) Clean & Cross-Domain Generalization (Test_Enriched 26.42% -> 87.50%) and (b) Conveyor Stress Robustness."
+        },
+        {
+          id: "fig06",
+          label: "Fig. 6",
+          cat: "stress",
+          catLabel: "Confusion",
+          title: "3-Model Normalized Confusion Matrices (N=4,950)",
+          src: "../figures/fig06_confusion_matrices_comparison.png",
+          caption: "Row-normalized confusion matrix comparison pooled across 3 seeds and all 4 test conditions (N = 4,950): (a) MobileNetV2, (b) CBAM-MobileNetV2, and (c) CA-MS-MobileNetV2 highlighting Crazing-to-Rolled-In-Scale blur confusion."
+        },
+        {
+          id: "fig07",
+          label: "Fig. 7",
+          cat: "stress",
+          catLabel: "Calibration",
+          title: "Macro-Averaged OvR ROC & Precision-Recall Curves",
+          src: "../figures/fig07_roc_pr_curves.png",
+          caption: "Macro-averaged One-vs-Rest (OvR) calibration across 3-seed pooled test sets: (a) ROC curves (CA-MS AUC = 0.9534 vs. 0.9475 M1, 0.9464 CBAM) and (b) Precision-Recall curves (CA-MS AP = 0.8767 vs. 0.8668 M1, 0.8370 CBAM)."
+        },
+        {
+          id: "fig08",
+          label: "Fig. 8",
+          cat: "stress",
+          catLabel: "Per-Class",
+          title: "Per-Class F1 Breakdown (Blur Radar & Enriched Bars)",
+          src: "../figures/fig08_per_class_f1_radar_bar.png",
+          caption: "Per-class F1 breakdown (3-seed mean): (a) 6-class radar under Motion Blur (Test_Blur) and (b) grouped F1 bars on external cross-domain Test_Enriched."
+        },
+        {
+          id: "fig09",
+          label: "Fig. 9",
+          cat: "stress",
+          catLabel: "Progressive Stress",
+          title: "Progressive Conveyor Blur (0-15 px) & Glare (0.00-0.50)",
+          src: "../figures/fig09_progressive_stress_degradation.png",
+          caption: "Progressive conveyor stress degradation across 3 seeds (Mean +/- Std): (a) horizontal motion blur kernel length 0 to 15 px and (b) Gaussian specular glare amplitude 0.00 to 0.50."
+        },
+        {
+          id: "fig10",
+          label: "Fig. 10",
+          cat: "xai",
+          catLabel: "Explainability",
+          title: "Grad-CAM Localization & Stage-5 CA Directional Profiles",
+          src: "../figures/fig10_gradcam_ca_directional_profiles.png",
+          caption: "Grad-CAM visual attention on conv_head across all three models (Seed 42) paired with real hooked Stage-5 Coordinate Attention directional profiles a_w(x) (top) and a_h(y) (right), exposing CBAM edge-drift."
+        },
+        {
+          id: "fig11",
+          label: "Fig. 11",
+          cat: "xai",
+          catLabel: "Embeddings",
+          title: "t-SNE Feature Separation & 1280-D Cluster Quality",
+          src: "../figures/fig11_tsne_feature_space.png",
+          caption: "t-SNE feature separation and 1280-D cluster quality metrics (Silhouette and Davies-Bouldin Index) on Seed 42 combined test splits (N = 1,650): M1 Silhouette=0.4665 / DBI=1.0362, CBAM 0.4815 / 1.0665, CA-MS 0.4643 / 1.0612."
+        },
+        {
+          id: "fig12",
+          label: "Fig. 12",
+          cat: "xai",
+          catLabel: "Pareto",
+          title: "Accuracy-Latency-Params Pareto Frontier & Stress Drop",
+          src: "../figures/fig12_pareto_accuracy_latency_params.png",
+          caption: "Engineering trade-off summary: (a) Motion-Blur Macro-F1 vs. GPU inference latency and parameter scale Pareto frontier (Seed 42) and (b) multi-condition Macro-F1 with drop relative to Clean NEU (3-seed mean)."
+        }
+      ];
+
+      var TABLE5_ROWS = [
+        { split: "Test_NEU_Clean (60)", cls: "Crazing", m1: "100.00 / 100.00 / 100.00 +/- 0.00", m2: "100.00 / 100.00 / 100.00 +/- 0.00", m3: "100.00 / 100.00 / 100.00 +/- 0.00", best: "tie" },
+        { split: "Test_NEU_Clean (60)", cls: "Inclusion", m1: "93.35 / 98.33 / 95.58 +/- 4.06", m2: "97.77 / 96.67 / 97.19 +/- 1.33", m3: "97.86 / 99.44 / 98.63 +/- 1.25", best: "m3" },
+        { split: "Test_NEU_Clean (60)", cls: "Patches", m1: "100.00 / 100.00 / 100.00 +/- 0.00", m2: "99.45 / 100.00 / 99.72 +/- 0.48", m3: "100.00 / 100.00 / 100.00 +/- 0.00", best: "m3" },
+        { split: "Test_NEU_Clean (60)", cls: "Pitted Surface", m1: "98.91 / 95.56 / 97.07 +/- 3.65", m2: "98.32 / 96.67 / 97.48 +/- 0.82", m3: "98.91 / 98.89 / 98.88 +/- 0.50", best: "m3" },
+        { split: "Test_NEU_Clean (60)", cls: "Rolled In Scale", m1: "100.00 / 100.00 / 100.00 +/- 0.00", m2: "98.41 / 100.00 / 99.19 +/- 1.41", m3: "100.00 / 100.00 / 100.00 +/- 0.00", best: "m3" },
+        { split: "Test_NEU_Clean (60)", cls: "Scratches", m1: "99.45 / 96.67 / 98.01 +/- 1.34", m2: "98.90 / 99.44 / 99.17 +/- 0.83", m3: "100.00 / 98.33 / 99.16 +/- 0.00", best: "m2" },
+        { split: "Test_Enriched (35)", cls: "Crazing", m1: "87.85 / 94.29 / 90.86 +/- 1.20", m2: "89.21 / 91.43 / 90.07 +/- 2.74", m3: "92.76 / 95.24 / 93.95 +/- 3.38", best: "m3" },
+        { split: "Test_Enriched (35)", cls: "Inclusion", m1: "96.29 / 98.10 / 97.17 +/- 0.05", m2: "97.14 / 93.33 / 95.12 +/- 1.76", m3: "100.00 / 95.24 / 97.56 +/- 0.86", best: "m3" },
+        { split: "Test_Enriched (35)", cls: "Patches", m1: "86.87 / 80.95 / 83.73 +/- 6.45", m2: "84.90 / 80.00 / 82.29 +/- 3.07", m3: "85.86 / 80.95 / 83.22 +/- 5.76", best: "m1" },
+        { split: "Test_Enriched (35)", cls: "Pitted Surface", m1: "83.52 / 77.14 / 80.13 +/- 2.99", m2: "72.67 / 76.19 / 73.80 +/- 1.73", m3: "82.01 / 80.95 / 81.27 +/- 3.22", best: "m3" },
+        { split: "Test_Enriched (35)", cls: "Rolled In Scale", m1: "94.49 / 97.14 / 95.79 +/- 1.35", m2: "95.49 / 99.05 / 97.21 +/- 1.35", m3: "93.76 / 100.00 / 96.78 +/- 0.77", best: "m2" },
+        { split: "Test_Enriched (35)", cls: "Scratches", m1: "76.62 / 78.10 / 77.32 +/- 2.82", m2: "70.39 / 67.62 / 68.91 +/- 3.11", m3: "73.36 / 74.29 / 73.73 +/- 7.51", best: "m1" },
+        { split: "Test_Blur (120)", cls: "Crazing", m1: "33.33 / 0.28 / 0.55 +/- 0.95", m2: "66.67 / 5.28 / 9.37 +/- 13.48", m3: "33.33 / 0.83 / 1.63 +/- 2.82", best: "m2" },
+        { split: "Test_Blur (120)", cls: "Inclusion", m1: "56.10 / 98.33 / 69.96 +/- 15.08", m2: "58.61 / 98.89 / 73.37 +/- 6.49", m3: "57.31 / 100.00 / 72.70 +/- 5.47", best: "m2" },
+        { split: "Test_Blur (120)", cls: "Patches", m1: "97.92 / 49.72 / 65.47 +/- 11.68", m2: "99.15 / 63.06 / 72.97 +/- 27.84", m3: "100.00 / 56.11 / 70.57 +/- 16.48", best: "m2" },
+        { split: "Test_Blur (120)", cls: "Pitted Surface", m1: "57.12 / 58.89 / 51.94 +/- 16.75", m2: "59.56 / 63.06 / 60.51 +/- 14.11", m3: "64.49 / 70.83 / 65.68 +/- 7.50", best: "m3" },
+        { split: "Test_Blur (120)", cls: "Rolled In Scale", m1: "58.42 / 83.89 / 67.67 +/- 11.13", m2: "55.32 / 82.22 / 65.61 +/- 6.35", m3: "54.54 / 83.06 / 65.67 +/- 11.67", best: "m1" },
+        { split: "Test_Blur (120)", cls: "Scratches", m1: "99.43 / 91.11 / 95.03 +/- 2.10", m2: "92.52 / 90.00 / 91.16 +/- 2.15", m3: "99.71 / 92.22 / 95.80 +/- 1.15", best: "m3" }
+      ];
+
+      var PDF_PAGES = [
+        { page: 1, src: "./paper_pages/page_01.png", desc: "Title block, Abstract, Index Terms, Section I & II-A" },
+        { page: 2, src: "./paper_pages/page_02.png", desc: "Sections II-B..D, Section III-A, Fig. 3, Section III-B" },
+        { page: 3, src: "./paper_pages/page_03.png", desc: "Fig. 2, Stress Protocol III-C, Data Ablation III-D, TABLE I, Fig. 5" },
+        { page: 4, src: "./paper_pages/page_04.png", desc: "Section IV Architecture, Fig. 1, CA_MS Design, TABLE III" },
+        { page: 5, src: "./paper_pages/page_05.png", desc: "Ablation insights, Section V Setup & NCHW Fix, Fig. 4, TABLE II" },
+        { page: 6, src: "./paper_pages/page_06.png", desc: "Section VI-A/B Analysis, Fig. 6 Confusion, Fig. 7 ROC/PR" },
+        { page: 7, src: "./paper_pages/page_07.png", desc: "Fig. 8 Per-Class, TABLE V (54 records), Stress VI-C, TABLE IV" },
+        { page: 8, src: "./paper_pages/page_08.png", desc: "Fig. 9 Progressive Curves, Explainability VI-D, Fig. 10 Grad-CAM & CA" },
+        { page: 9, src: "./paper_pages/page_09.png", desc: "Fig. 11 t-SNE, Fig. 12 Pareto, Section VII Conclusion & References" },
+        { page: 10, src: "./paper_pages/page_10.png", desc: "References [11]-[26] balanced two-column finale" }
+      ];
+
+      var state = {
+        cat: "all",
+        query: "",
+        t5Split: "all",
+        modalItems: [],
+        modalIndex: 0,
+        lastTrigger: null,
+        zoomed: false
+      };
+
+      /* Theme toggle */
+      var themeBtn = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-label");
+      var themeIcon = document.getElementById("theme-icon");
+
+      function applyTheme(mode) {
+        document.documentElement.setAttribute("data-theme", mode);
+        var isDark = mode === "dark";
+        themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+        if (isDark) {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+        try {
+          window.localStorage.setItem("ca_ms_theme", mode);
+        } catch (err) {
+          /* Ignore storage errors under strict file:// policies */
+        }
+      }
+
+      (function initTheme() {
+        var saved = "light";
+        try {
+          var v = window.localStorage.getItem("ca_ms_theme");
+          if (v === "dark" || v === "light") {
+            saved = v;
+          }
+        } catch (err) {
+          saved = "light";
+        }
+        applyTheme(saved);
+      })();
+
+      themeBtn.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* Shared resilient image helper (Skeleton + Error + Retry) */
+      function createMediaFrame(src, altText, isPage) {
+        var frame = document.createElement("div");
+        frame.className = "media-frame is-loading" + (isPage ? " page-frame" : "");
+        frame.setAttribute("aria-busy", "true");
+
+        var skeleton = document.createElement("div");
+        skeleton.className = "skeleton-box";
+        skeleton.setAttribute("aria-hidden", "true");
+
+        var img = document.createElement("img");
+        img.alt = altText;
+
+        var errBox = document.createElement("div");
+        errBox.className = "error-fallback";
+        errBox.setAttribute("role", "alert");
+
+        var errTitle = document.createElement("strong");
+        errTitle.textContent = "Failed to load asset";
+
+        var errPath = document.createElement("span");
+        errPath.className = "error-path";
+        errPath.textContent = src;
+
+        var retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "btn btn-sm";
+        retryBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg> Retry Image';
+
+        function markLoaded() {
+          frame.classList.remove("is-loading");
+          frame.classList.remove("has-error");
+          frame.setAttribute("aria-busy", "false");
+        }
+
+        function markFailed() {
+          frame.classList.remove("is-loading");
+          frame.classList.add("has-error");
+          frame.setAttribute("aria-busy", "false");
+        }
+
+        img.addEventListener("load", markLoaded);
+        img.addEventListener("error", markFailed);
+
+        retryBtn.addEventListener("click", function () {
+          frame.classList.remove("has-error");
+          frame.classList.add("is-loading");
+          frame.setAttribute("aria-busy", "true");
+          img.src = src + "?retry=" + String(Date.now());
+        });
+
+        errBox.appendChild(errTitle);
+        errBox.appendChild(errPath);
+        errBox.appendChild(retryBtn);
+
+        frame.appendChild(skeleton);
+        frame.appendChild(img);
+        frame.appendChild(errBox);
+
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        }
+        return frame;
+      }
+
+      /* Render Figures */
+      var figureGrid = document.getElementById("figure-grid");
+      var figCount = document.getElementById("fig-count");
+      var figEmpty = document.getElementById("fig-empty");
+      var figSearch = document.getElementById("fig-search");
+      var figClear = document.getElementById("fig-search-clear");
+      var figResetBtn = document.getElementById("fig-reset-btn");
+      var catButtons = document.querySelectorAll(".pill-btn[data-cat]");
+
+      function getFilteredFigures() {
+        var q = state.query.trim().toLowerCase();
+        return FIGURES.filter(function (item) {
+          var catOk = state.cat === "all" || item.cat === state.cat;
+          if (!catOk) return false;
+          if (!q) return true;
+          var hay = (item.label + " " + item.title + " " + item.caption + " " + item.catLabel).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+      }
+
+      function renderFigures() {
+        var matches = getFilteredFigures();
+        figureGrid.innerHTML = "";
+        figCount.textContent = "Showing " + String(matches.length) + " of " + String(FIGURES.length) + " IEEE figures";
+        figClear.hidden = state.query.length === 0;
+
+        if (matches.length === 0) {
+          figEmpty.hidden = false;
+          return;
+        }
+        figEmpty.hidden = true;
+
+        var modalPayload = matches.map(function (m) {
+          return {
+            title: m.label + ": " + m.title,
+            src: m.src,
+            caption: m.caption,
+            alt: m.label + " — " + m.title
+          };
+        });
+
+        matches.forEach(function (fig, idx) {
+          var card = document.createElement("article");
+          card.className = "figure-card";
+
+          var frame = createMediaFrame(fig.src, fig.label + ": " + fig.title, false);
+          card.appendChild(frame);
+
+          var body = document.createElement("div");
+          body.className = "figure-body";
+
+          var meta = document.createElement("div");
+          meta.className = "figure-meta";
+          var lbl = document.createElement("span");
+          lbl.textContent = fig.label;
+          var tag = document.createElement("span");
+          tag.className = "figure-tag";
+          tag.textContent = fig.catLabel;
+          meta.appendChild(lbl);
+          meta.appendChild(tag);
+
+          var h3 = document.createElement("h3");
+          h3.className = "figure-title";
+          h3.textContent = fig.title;
+
+          var cap = document.createElement("p");
+          cap.className = "figure-caption";
+          cap.textContent = fig.caption;
+
+          var ftr = document.createElement("div");
+          ftr.className = "figure-footer";
+
+          var inspectBtn = document.createElement("button");
+          inspectBtn.type = "button";
+          inspectBtn.className = "btn btn-sm";
+          inspectBtn.setAttribute("aria-label", "Inspect " + fig.label + " in lightbox");
+          inspectBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg> Inspect Figure';
+          inspectBtn.addEventListener("click", function () {
+            openDialog(modalPayload, idx, inspectBtn);
+          });
+
+          var rawLink = document.createElement("a");
+          rawLink.className = "mono";
+          rawLink.style.fontSize = "0.75rem";
+          rawLink.style.color = "var(--accent-primary)";
+          rawLink.href = fig.src;
+          rawLink.target = "_blank";
+          rawLink.rel = "noopener";
+          rawLink.textContent = "600-DPI PNG";
+
+          ftr.appendChild(inspectBtn);
+          ftr.appendChild(rawLink);
+
+          body.appendChild(meta);
+          body.appendChild(h3);
+          body.appendChild(cap);
+          body.appendChild(ftr);
+
+          card.appendChild(body);
+          figureGrid.appendChild(card);
+        });
+      }
+
+      figSearch.addEventListener("input", function () {
+        state.query = figSearch.value;
+        renderFigures();
+      });
+
+      figClear.addEventListener("click", function () {
+        state.query = "";
+        figSearch.value = "";
+        renderFigures();
+        figSearch.focus();
+      });
+
+      figResetBtn.addEventListener("click", function () {
+        state.cat = "all";
+        state.query = "";
+        figSearch.value = "";
+        catButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false");
+        });
+        renderFigures();
+        figSearch.focus();
+      });
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.cat = btn.getAttribute("data-cat");
+          catButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderFigures();
+        });
+      });
+
+      /* Benchmark Table Tabs */
+      var tableTabs = document.querySelectorAll(".pill-btn[data-table]");
+      var tablePanels = document.querySelectorAll(".table-panel[data-table-id]");
+
+      tableTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var target = tab.getAttribute("data-table");
+          tableTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          tablePanels.forEach(function (panel) {
+            var id = panel.getAttribute("data-table-id");
+            panel.hidden = target !== "all" && id !== target;
+          });
+        });
+      });
+
+      /* Render Table V + Split Filter */
+      var t5Body = document.getElementById("table5-body");
+      var t5Btns = document.querySelectorAll(".t5-split-btn");
+
+      function renderTable5() {
+        t5Body.innerHTML = "";
+        TABLE5_ROWS.forEach(function (r) {
+          if (state.t5Split !== "all" && r.split.indexOf(state.t5Split) !== 0) {
+            return;
+          }
+          var tr = document.createElement("tr");
+          var tdSplit = document.createElement("td");
+          tdSplit.textContent = r.split;
+          var tdCls = document.createElement("td");
+          tdCls.textContent = r.cls;
+          var tdM1 = document.createElement("td");
+          tdM1.textContent = r.m1;
+          if (r.best === "m1" || r.best === "tie") tdM1.className = "cell-best";
+          var tdM2 = document.createElement("td");
+          tdM2.textContent = r.m2;
+          if (r.best === "m2" || r.best === "tie") tdM2.className = "cell-best";
+          var tdM3 = document.createElement("td");
+          tdM3.textContent = r.m3;
+          if (r.best === "m3" || r.best === "tie") tdM3.className = "cell-best";
+
+          tr.appendChild(tdSplit);
+          tr.appendChild(tdCls);
+          tr.appendChild(tdM1);
+          tr.appendChild(tdM2);
+          tr.appendChild(tdM3);
+          t5Body.appendChild(tr);
+        });
+      }
+
+      t5Btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.t5Split = btn.getAttribute("data-split");
+          t5Btns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderTable5();
+        });
+      });
+
+      /* Render IEEE PDF Pages */
+      var pagesGrid = document.getElementById("pages-grid");
+      function renderPdfPages() {
+        pagesGrid.innerHTML = "";
+        var modalPayload = PDF_PAGES.map(function (p) {
+          return {
+            title: "IEEE Manuscript — Page " + String(p.page) + " of " + String(PDF_PAGES.length),
+            src: p.src,
+            caption: p.desc,
+            alt: "IEEE Two-Column PDF Page " + String(p.page)
+          };
+        });
+
+        PDF_PAGES.forEach(function (pg, idx) {
+          var card = document.createElement("article");
+          card.className = "page-card";
+
+          var frame = createMediaFrame(pg.src, "IEEE Manuscript Page " + String(pg.page), true);
+          card.appendChild(frame);
+
+          var body = document.createElement("div");
+          body.className = "page-body";
+
+          var num = document.createElement("div");
+          num.className = "page-num tabular";
+          num.textContent = "Page " + String(pg.page) + " / " + String(PDF_PAGES.length);
+
+          var desc = document.createElement("p");
+          desc.className = "page-desc";
+          desc.textContent = pg.desc;
+
+          var zoomBtn = document.createElement("button");
+          zoomBtn.type = "button";
+          zoomBtn.className = "btn btn-sm";
+          zoomBtn.textContent = "Inspect Page " + String(pg.page);
+          zoomBtn.addEventListener("click", function () {
+            openDialog(modalPayload, idx, zoomBtn);
+          });
+
+          body.appendChild(num);
+          body.appendChild(desc);
+          body.appendChild(zoomBtn);
+          card.appendChild(body);
+          pagesGrid.appendChild(card);
+        });
+      }
+
+      /* Accessible Lightbox Dialog with Focus Trap & Esc Support */
+      var dialog = document.getElementById("viewer-dialog");
+      var dialogTitle = document.getElementById("dialog-title");
+      var dialogViewport = document.getElementById("dialog-viewport");
+      var dialogImg = document.getElementById("dialog-img");
+      var dialogCaption = document.getElementById("dialog-caption");
+      var dialogIndex = document.getElementById("dialog-index");
+      var dialogPrev = document.getElementById("dialog-prev");
+      var dialogNext = document.getElementById("dialog-next");
+      var dialogZoom = document.getElementById("dialog-zoom");
+      var dialogZoomLabel = document.getElementById("dialog-zoom-label");
+      var dialogRawLink = document.getElementById("dialog-raw-link");
+      var dialogClose = document.getElementById("dialog-close");
+
+      function updateDialogView() {
+        var item = state.modalItems[state.modalIndex];
+        if (!item) return;
+        dialogTitle.textContent = item.title;
+        dialogImg.src = item.src;
+        dialogImg.alt = item.alt;
+        dialogCaption.textContent = item.caption;
+        dialogRawLink.href = item.src;
+        dialogIndex.textContent = String(state.modalIndex + 1) + " / " + String(state.modalItems.length);
+        dialogPrev.disabled = state.modalIndex === 0;
+        dialogNext.disabled = state.modalIndex === state.modalItems.length - 1;
+      }
+
+      function setZoom(flag) {
+        state.zoomed = flag;
+        dialogViewport.classList.toggle("is-zoomed", flag);
+        dialogZoom.setAttribute("aria-pressed", flag ? "true" : "false");
+        dialogZoomLabel.textContent = flag ? "Fit Screen" : "Zoom 140%";
+      }
+
+      function openDialog(items, startIndex, triggerEl) {
+        state.modalItems = items;
+        state.modalIndex = startIndex;
+        state.lastTrigger = triggerEl || document.activeElement;
+        setZoom(false);
+        updateDialogView();
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+        dialogClose.focus();
+      }
+
+      function closeDialog() {
+        if (typeof dialog.close === "function" && dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+        if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+          state.lastTrigger.focus();
+        }
+      }
+
+      dialogPrev.addEventListener("click", function () {
+        if (state.modalIndex > 0) {
+          state.modalIndex -= 1;
+          setZoom(false);
+          updateDialogView();
+        }
+      });
+
+      dialogNext.addEventListener("click", function () {
+        if (state.modalIndex < state.modalItems.length - 1) {
+          state.modalIndex += 1;
+          setZoom(false);
+          updateDialogView();
+        }
+      });
+
+      dialogZoom.addEventListener("click", function () {
+        setZoom(!state.zoomed);
+      });
+
+      dialogClose.addEventListener("click", closeDialog);
+
+      dialog.addEventListener("cancel", function (evt) {
+        evt.preventDefault();
+        closeDialog();
+      });
+
+      dialog.addEventListener("click", function (evt) {
+        if (evt.target === dialog) {
+          closeDialog();
+        }
+      });
+
+      dialog.addEventListener("keydown", function (evt) {
+        if (evt.key === "ArrowLeft" && !dialogPrev.disabled) {
+          dialogPrev.click();
+          return;
+        }
+        if (evt.key === "ArrowRight" && !dialogNext.disabled) {
+          dialogNext.click();
+          return;
+        }
+        if (evt.key === "Tab") {
+          var focusables = Array.prototype.slice.call(
+            dialog.querySelectorAll("button:not([disabled]), a[href]")
+          );
+          if (focusables.length === 0) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (evt.shiftKey && document.activeElement === first) {
+            evt.preventDefault();
+            last.focus();
+          } else if (!evt.shiftKey && document.activeElement === last) {
+            evt.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* Initial render */
+      renderFigures();
+      renderTable5();
+      renderPdfPages();
+    })();
+  </script>
+</body>
+</html>

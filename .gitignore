@@ -14,3 +14,8 @@ data/stress_test/
 
 # Temporary working directories
 tmp_*/
+
+# Repo governance exclusions
+checkpoints/
+data/
+docs/packages/*.zip
