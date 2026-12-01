@@ -17,5 +17,8 @@ tmp_*/
 
 # Repo governance exclusions
 checkpoints/
-data/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/manifests/
 docs/packages/*.zip
