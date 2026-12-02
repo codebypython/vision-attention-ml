@@ -1,0 +1,23 @@
+# Platform-neutral dependencies for CPU / CI / macOS / Linux environments.
+# For CUDA 12.4 GPU training, use requirements.txt instead.
+torch>=2.5.0
+torchvision>=0.20.0
+numpy>=2.0.0
+pandas>=2.2.0
+pyarrow>=18.0.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+opencv-python-headless>=4.10.0
+pyyaml>=6.0.1
+matplotlib>=3.9.0
+seaborn>=0.13.2
+Pillow>=10.4.0
+tqdm>=4.66.5
+thop>=0.1.1.post2209072238
+huggingface_hub>=0.24.0
+datasets>=3.0.0
+nbformat>=5.10.0
+nbclient>=0.10.0
+ipykernel>=6.29.0
+reportlab>=4.2.0
+pymupdf>=1.24.0

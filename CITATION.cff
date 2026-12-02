@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark manifests, or pretrained weights in your research, please cite it as below."
+title: "CA-MS-MobileNetV2: Coordinate-Attentive Multi-Scale Lightweight Convolutional Network for Hot-Rolled Steel Micro-Defect Classification Under Conveyor Motion Blur and Specular Glare"
+type: software
+authors:
+  - name: "Machine Learning and Applications Research Group"
+repository-code: "https://github.com/codebypython/vision-attention-ml"
+url: "https://github.com/codebypython/vision-attention-ml"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-30"
+keywords:
+  - coordinate-attention
+  - mobilenetv2
+  - steel-defect-classification
+  - neu-det
+  - severstal
+  - x-sdd
+  - grad-cam
+  - conveyor-stress-testing
