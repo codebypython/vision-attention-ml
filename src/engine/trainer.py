@@ -113,10 +113,10 @@ def _train_one_epoch(
         if grad_clip_norm > 0:
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
-        scale_before = scaler.get_scale() if cuda_avail else 1.0
+        step_before = int(getattr(optimizer, "_step_count", 0))
         scaler.step(optimizer)
         scaler.update()
-        if not cuda_avail or scaler.get_scale() >= scale_before:
+        if int(getattr(optimizer, "_step_count", 0)) > step_before:
             stepped_in_epoch = True
 
         batch_size = images.size(0)

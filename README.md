@@ -1,6 +1,9 @@
 # CA-MS-MobileNetV2: Coordinate-Attentive Multi-Scale Steel Micro-Defect Classification
 
 [![CI](https://github.com/codebypython/vision-attention-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/codebypython/vision-attention-ml/actions/workflows/ci.yml)
+[![Open Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/codebypython/vision-attention-ml/blob/main/notebooks/02_Demo_Upload_Inspect.ipynb)
+[![Open Train in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/codebypython/vision-attention-ml/blob/main/notebooks/01_Train_Pipeline.ipynb)
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/codebypython/vision-attention-ml/blob/main/notebooks/01_Train_Pipeline.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3119/)
 [![PyTorch 2.6](https://img.shields.io/badge/PyTorch-2.6-ee4c2c.svg)](https://pytorch.org/)
@@ -45,7 +48,13 @@ Full CSV/JSON/Markdown tables for all 5 evaluation suites (22 runs total) are av
 
 ## 3. Quickstart
 
-### 3.1 Installation
+### 3.0 Run in One Click (Google Colab / Kaggle)
+
+Both standalone notebooks are self-contained and require zero manual setup:
+- **Interactive Demo & Stress Inspection:** [Open `02_Demo_Upload_Inspect.ipynb` in Colab](https://colab.research.google.com/github/codebypython/vision-attention-ml/blob/main/notebooks/02_Demo_Upload_Inspect.ipynb) — automatically downloads `checkpoints-v1.0.0.zip` (`~185 MB`) and `sample-images-v1.0.0.zip` (6 representative defect images) from [GitHub Release v1.0.0](https://github.com/codebypython/vision-attention-ml/releases/tag/v1.0.0) when local files are absent, then runs Grad-CAM, Stage-5 CA directional profiles, and conveyor blur/glare stress tests.
+- **Full Training Pipeline:** [Open `01_Train_Pipeline.ipynb` in Colab](https://colab.research.google.com/github/codebypython/vision-attention-ml/blob/main/notebooks/01_Train_Pipeline.ipynb) | [Open in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/codebypython/vision-attention-ml/blob/main/notebooks/01_Train_Pipeline.ipynb) — automatically downloads `roi224-v1.0.0.zip` (`~75 MB`, balanced `224 x 224` ROIs from NEU-DET, Severstal Steel, and X-SDD + SHA256-locked manifests) on Colab/Kaggle runtimes so you can run full 80-epoch training immediately.
+
+### 3.1 Local Installation
 
 ```bash
 git clone https://github.com/codebypython/vision-attention-ml.git
