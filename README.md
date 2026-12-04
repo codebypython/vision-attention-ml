@@ -66,7 +66,7 @@ Activate the environment and install dependencies:
 
 ### 3.2 Download Pretrained Checkpoints
 
-Download `checkpoints-v1.0.0.zip` (`~201 MB`, containing all 22 `.pth` weights and `_history.json` logs) from [GitHub Release v1.0.0](https://github.com/codebypython/vision-attention-ml/releases/tag/v1.0.0) and extract it into `checkpoints/`:
+Download `checkpoints-v1.0.0.zip` (`~185 MB`, containing all 22 `.pth` weights and `_history.json` logs) from [GitHub Release v1.0.0](https://github.com/codebypython/vision-attention-ml/releases/tag/v1.0.0) and extract it into `checkpoints/`:
 
 ```bash
 mkdir -p checkpoints
