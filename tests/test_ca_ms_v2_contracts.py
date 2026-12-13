@@ -326,6 +326,10 @@ class TestCAMSV2Contracts(unittest.TestCase):
         self.assertIn("generate_stress_sets", full_text)
         self.assertIn("data/stress_test", full_text)
         self.assertIn("normalized_crlf", full_text)
+        self.assertIn("_AUG_SPEC_MAP", full_text)
+        self.assertIn("rotate_and_flip_reflect", full_text)
+        self.assertIn("resolve_manifest_filepath", full_text)
+        self.assertNotIn("roi_extractor", full_text)
 
     def test_v2_files_hygiene_zero_emojis_and_dollars(self) -> None:
         """Ensure new v2 source and test files contain zero decorative emojis or dollar signs."""
