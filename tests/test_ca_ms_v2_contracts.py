@@ -323,6 +323,9 @@ class TestCAMSV2Contracts(unittest.TestCase):
         self.assertIn("/tmp/vision-attention-ml", full_text)
         self.assertIn("STEEL_CACHE_DIR", full_text)
         self.assertIn('"num_workers": 0', full_text)
+        self.assertIn("generate_stress_sets", full_text)
+        self.assertIn("data/stress_test", full_text)
+        self.assertIn("normalized_crlf", full_text)
 
     def test_v2_files_hygiene_zero_emojis_and_dollars(self) -> None:
         """Ensure new v2 source and test files contain zero decorative emojis or dollar signs."""
