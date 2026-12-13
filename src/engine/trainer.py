@@ -6,6 +6,7 @@ import json
 import math
 import os
 import random
+import time
 from pathlib import Path
 from typing import Any
 
@@ -221,6 +222,7 @@ def run_experiment(
     use_enriched_train = bool(config.get("use_enriched_train", True))
     use_offline_aug = bool(config.get("use_offline_aug", True))
     checkpoint_tag = config.get("checkpoint_tag")
+    log_every = int(config.get("log_every", 0))
 
     loaders, norm_stats = build_dataloaders(
         manifest_dir=manifest_dir,
@@ -278,6 +280,7 @@ def run_experiment(
     best_val_acc = 0.0
     best_epoch = 0
     epochs_without_improve = 0
+    run_start = time.perf_counter()
 
     for epoch in range(1, epochs + 1):
         current_lr = float(optimizer.param_groups[0]["lr"])
@@ -336,6 +339,17 @@ def run_experiment(
             torch.save(checkpoint, checkpoint_path)
         else:
             epochs_without_improve += 1
+
+        if log_every > 0 and (epoch == 1 or epoch == epochs or epoch % log_every == 0 or improved):
+            elapsed_min = (time.perf_counter() - run_start) / 60.0
+            eta_min = (elapsed_min / float(epoch)) * float(epochs - epoch)
+            print(
+                f"[ep {epoch:02d}/{epochs:02d}] lr={current_lr:.6f} "
+                f"train_loss={train_loss:.4f} val_loss={val_loss:.4f} "
+                f"val_f1={val_f1 * 100.0:.2f}% best_f1={best_val_f1 * 100.0:.2f}%@ep{best_epoch} "
+                f"elapsed={elapsed_min:.1f}m eta={eta_min:.1f}m",
+                flush=True,
+            )
 
         if early_stopping_patience > 0 and epochs_without_improve >= early_stopping_patience:
             break

@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import copy
+import io
 import re
 import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import cv2
+import nbformat
 import numpy as np
 import pandas as pd
 import torch
@@ -286,8 +289,40 @@ class TestCAMSV2Contracts(unittest.TestCase):
             with torch.no_grad():
                 diff = float((reloaded(probe) - orig(probe)).abs().max().item())
             self.assertLess(diff, 1e-5)
+
+            # Verify log_every=1 prints per-epoch progress lines.
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                run_experiment(
+                    model_name="ca_ms_mobilenetv2_v2",
+                    seed=42,
+                    config={**cfg, "log_every": 1, "checkpoint_tag": "logcheck"},
+                    save_dir=str(save_dir),
+                )
+            log_text = buf.getvalue()
+            self.assertIn("[ep 01/02]", log_text)
+            self.assertIn("[ep 02/02]", log_text)
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    def test_kaggle_v2_notebook_structure_isolation_and_hygiene(self) -> None:
+        """Validate 03_Kaggle_CAMS_V2_Experiment.ipynb nbformat, /tmp isolation, num_workers=0, and hygiene."""
+        nb_path = PROJECT_ROOT / "notebooks" / "03_Kaggle_CAMS_V2_Experiment.ipynb"
+        self.assertTrue(nb_path.is_file(), f"Missing notebook: {nb_path}")
+        nb = nbformat.read(nb_path, as_version=4)
+        nbformat.validate(nb)
+
+        full_text = "\n".join(cell.source for cell in nb.cells)
+        self.assertEqual(EMOJI_PATTERN.findall(full_text), [], "Emoji found in notebook")
+        self.assertNotIn(chr(36), full_text, "Dollar sign found in notebook")
+        raw_tex = re.findall(
+            r"\\(frac|sigma|rho|beta|alpha|le|ge|times|pm|cdot|begin|end|textbf|textit)\b",
+            full_text,
+        )
+        self.assertEqual(raw_tex, [], f"Raw LaTeX tokens found in notebook: {raw_tex}")
+        self.assertIn("/tmp/vision-attention-ml", full_text)
+        self.assertIn("STEEL_CACHE_DIR", full_text)
+        self.assertIn('"num_workers": 0', full_text)
 
     def test_v2_files_hygiene_zero_emojis_and_dollars(self) -> None:
         """Ensure new v2 source and test files contain zero decorative emojis or dollar signs."""
