@@ -61,6 +61,29 @@ def _resolve_model_kwargs(model_name: str, config: dict[str, Any]) -> dict[str, 
     width_mult = float(config.get("width_mult", 1.0))
     dropout = float(config.get("dropout", 0.2))
 
+    if model_name == "ca_ms_mobilenetv2_v2":
+        raw_rep_ms_stages = config.get("rep_ms_stages")
+        rep_ms_stages = (
+            [int(s) for s in raw_rep_ms_stages] if raw_rep_ms_stages is not None else [4, 5, 6]
+        )
+        raw_ca_stages = config.get("ca_stages")
+        ca_stages = [int(s) for s in raw_ca_stages] if raw_ca_stages is not None else [4, 5, 6]
+        raw_blurpool = config.get("use_blurpool")
+        raw_rep_ms = config.get("use_rep_ms")
+        raw_ca = config.get("use_ca")
+        return {
+            "num_classes": num_classes,
+            "width_mult": width_mult,
+            "dropout": dropout,
+            "fixed_last_channel": int(config.get("fixed_last_channel", 1280)),
+            "use_blurpool": True if raw_blurpool is None else bool(raw_blurpool),
+            "use_rep_ms": True if raw_rep_ms is None else bool(raw_rep_ms),
+            "rep_ms_stages": rep_ms_stages,
+            "use_ca": True if raw_ca is None else bool(raw_ca),
+            "ca_stages": ca_stages,
+            "ca_mode": str(config.get("ca_mode", "all_blocks")),
+        }
+
     if model_name == "ca_ms_mobilenetv2":
         raw_ca_stages = config.get("ca_stages")
         ca_stages = [int(s) for s in raw_ca_stages] if raw_ca_stages is not None else [4, 5, 6]
@@ -113,10 +136,10 @@ def _train_one_epoch(
         if grad_clip_norm > 0:
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
-        step_before = int(getattr(optimizer, "_step_count", 0))
+        scale_before = float(scaler.get_scale()) if cuda_avail else 1.0
         scaler.step(optimizer)
         scaler.update()
-        if int(getattr(optimizer, "_step_count", 0)) > step_before:
+        if (not cuda_avail) or (float(scaler.get_scale()) >= scale_before):
             stepped_in_epoch = True
 
         batch_size = images.size(0)

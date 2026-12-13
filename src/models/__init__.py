@@ -19,6 +19,10 @@ __all__ = [
     "CoordinateAttention",
     "CA_MS_InvertedResidual",
     "CAMSMobileNetV2",
+    "BlurPool2d",
+    "RepMSDW",
+    "FastCoordinateAttention",
+    "CAMSMobileNetV2V2",
     "build_model",
 ]
 
@@ -37,4 +41,16 @@ def __getattr__(name: str) -> Any:
         from . import ca_ms_mobilenet_v2
 
         return getattr(ca_ms_mobilenet_v2, name)
+    if name == "BlurPool2d":
+        from .blur_pool import BlurPool2d
+
+        return BlurPool2d
+    if name == "RepMSDW":
+        from .rep_ms_dw import RepMSDW
+
+        return RepMSDW
+    if name in ("FastCoordinateAttention", "CAMSMobileNetV2V2"):
+        from . import ca_ms_mobilenet_v2_v2
+
+        return getattr(ca_ms_mobilenet_v2_v2, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -5,9 +5,15 @@ from __future__ import annotations
 import torch.nn as nn
 
 from src.models.ca_ms_mobilenet_v2 import CAMSMobileNetV2
+from src.models.ca_ms_mobilenet_v2_v2 import CAMSMobileNetV2V2
 
 
-SUPPORTED_MODELS = ("mobilenetv2", "cbam_mobilenetv2", "ca_ms_mobilenetv2")
+SUPPORTED_MODELS = (
+    "mobilenetv2",
+    "cbam_mobilenetv2",
+    "ca_ms_mobilenetv2",
+    "ca_ms_mobilenetv2_v2",
+)
 
 
 def build_model(
@@ -18,8 +24,13 @@ def build_model(
     ca_stages: tuple[int, ...] | list[int] = (4, 5, 6),
     use_multiscale: bool = True,
     use_ca: bool = True,
+    fixed_last_channel: int = 1280,
+    use_blurpool: bool = True,
+    use_rep_ms: bool = True,
+    rep_ms_stages: tuple[int, ...] | list[int] = (4, 5, 6),
+    ca_mode: str = "all_blocks",
 ) -> nn.Module:
-    """Instantiate one of the 3 benchmark architectures with train-from-scratch initialization."""
+    """Instantiate one of the benchmark architectures with train-from-scratch initialization."""
     if not isinstance(model_name, str) or not model_name.strip():
         raise ValueError(
             f"Unknown model_name {model_name!r}. Supported models: {SUPPORTED_MODELS}."
@@ -52,6 +63,20 @@ def build_model(
             ca_stages=tuple(ca_stages),
             use_multiscale=use_multiscale,
             use_ca=use_ca,
+        )
+
+    if key == "ca_ms_mobilenetv2_v2":
+        return CAMSMobileNetV2V2(
+            num_classes=num_classes,
+            width_mult=width_mult,
+            dropout=dropout,
+            fixed_last_channel=fixed_last_channel,
+            use_blurpool=use_blurpool,
+            use_rep_ms=use_rep_ms,
+            rep_ms_stages=tuple(rep_ms_stages),
+            use_ca=use_ca,
+            ca_stages=tuple(ca_stages),
+            ca_mode=ca_mode,
         )
 
     raise ValueError(
