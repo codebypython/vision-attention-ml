@@ -1,0 +1,541 @@
+[
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 98.44,
+    "f1_std": 1.5
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 97.8,
+    "f1_std": 2.64
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 82.71,
+    "f1_std": 13.91
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 65.64,
+    "f1_std": 7.5
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 57.6,
+    "f1_std": 8.2
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 50.51,
+    "f1_std": 9.92
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 40.94,
+    "f1_std": 11.82
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 98.44,
+    "f1_std": 1.5
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 98.07,
+    "f1_std": 1.19
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 97.6,
+    "f1_std": 1.27
+  },
+  {
+    "model_key": "mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 95.84,
+    "f1_std": 2.0
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 98.79,
+    "f1_std": 0.65
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 98.89,
+    "f1_std": 0.28
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 90.61,
+    "f1_std": 3.01
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 71.13,
+    "f1_std": 9.38
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 60.38,
+    "f1_std": 11.66
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 52.59,
+    "f1_std": 12.6
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 39.12,
+    "f1_std": 12.86
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 98.79,
+    "f1_std": 0.65
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 98.52,
+    "f1_std": 0.89
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 95.58,
+    "f1_std": 2.71
+  },
+  {
+    "model_key": "cbam_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 89.02,
+    "f1_std": 5.47
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 99.45,
+    "f1_std": 0.28
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 98.89,
+    "f1_std": 0.48
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 83.73,
+    "f1_std": 10.2
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 70.2,
+    "f1_std": 3.58
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 61.43,
+    "f1_std": 1.7
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 53.37,
+    "f1_std": 1.97
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 40.37,
+    "f1_std": 8.98
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 99.45,
+    "f1_std": 0.28
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 98.8,
+    "f1_std": 0.16
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 98.52,
+    "f1_std": 0.7
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 96.48,
+    "f1_std": 2.53
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 99.91,
+    "f1_std": 0.16
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 100.0,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 91.56,
+    "f1_std": 10.55
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 77.17,
+    "f1_std": 4.7
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 67.38,
+    "f1_std": 2.75
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 62.07,
+    "f1_std": 2.71
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 48.19,
+    "f1_std": 5.96
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 99.91,
+    "f1_std": 0.16
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 99.72,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 98.89,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "ca_ms_mobilenetv2_v2",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 96.68,
+    "f1_std": 1.21
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 99.17,
+    "f1_std": 0.55
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 99.26,
+    "f1_std": 0.42
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 96.19,
+    "f1_std": 1.14
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 80.86,
+    "f1_std": 2.07
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 71.52,
+    "f1_std": 3.04
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 68.85,
+    "f1_std": 3.16
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 60.43,
+    "f1_std": 3.92
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 99.17,
+    "f1_std": 0.55
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 98.7,
+    "f1_std": 1.05
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 97.5,
+    "f1_std": 1.55
+  },
+  {
+    "model_key": "resnet18",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 95.5,
+    "f1_std": 1.71
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 99.07,
+    "f1_std": 0.42
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 98.71,
+    "f1_std": 0.42
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 79.2,
+    "f1_std": 2.69
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 63.94,
+    "f1_std": 5.21
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 52.05,
+    "f1_std": 9.41
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 42.74,
+    "f1_std": 11.49
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 28.73,
+    "f1_std": 6.83
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 99.07,
+    "f1_std": 0.42
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 98.98,
+    "f1_std": 0.32
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 97.03,
+    "f1_std": 1.08
+  },
+  {
+    "model_key": "efficientnet_b0",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 85.45,
+    "f1_std": 4.78
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 0.0,
+    "f1_mean": 98.7,
+    "f1_std": 0.34
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 3.0,
+    "f1_mean": 97.97,
+    "f1_std": 1.16
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 5.0,
+    "f1_mean": 74.0,
+    "f1_std": 4.21
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 7.0,
+    "f1_mean": 60.51,
+    "f1_std": 4.76
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 9.0,
+    "f1_mean": 54.66,
+    "f1_std": 5.46
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 11.0,
+    "f1_mean": 47.19,
+    "f1_std": 6.6
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "blur",
+    "severity": 15.0,
+    "f1_mean": 36.7,
+    "f1_std": 8.28
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "glare",
+    "severity": 0.0,
+    "f1_mean": 98.7,
+    "f1_std": 0.34
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "glare",
+    "severity": 0.2,
+    "f1_mean": 97.87,
+    "f1_std": 0.7
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "glare",
+    "severity": 0.35,
+    "f1_mean": 94.81,
+    "f1_std": 0.53
+  },
+  {
+    "model_key": "mobilevit_s",
+    "stress_type": "glare",
+    "severity": 0.5,
+    "f1_mean": 88.0,
+    "f1_std": 3.72
+  }
+]

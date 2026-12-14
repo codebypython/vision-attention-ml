@@ -148,13 +148,15 @@ def align_state_dict_keys(
     candidates: list[dict[str, torch.Tensor]] = [stripped]
     # Try adding or stripping common wrapper prefixes.
     candidates.append({f"backbone.{k}": v for k, v in stripped.items()})
-    if any(k.startswith("model.") for k in stripped):
-        candidates.append(
-            {(f"backbone.{k[6:]}" if k.startswith("model.") else k): v for k, v in stripped.items()}
-        )
-        candidates.append(
-            {(k[6:] if k.startswith("model.") else k): v for k, v in stripped.items()}
-        )
+    for src_prefix in ("model.", "network."):
+        if any(k.startswith(src_prefix) for k in stripped):
+            plen = len(src_prefix)
+            candidates.append(
+                {(f"backbone.{k[plen:]}" if k.startswith(src_prefix) else k): v for k, v in stripped.items()}
+            )
+            candidates.append(
+                {(k[plen:] if k.startswith(src_prefix) else k): v for k, v in stripped.items()}
+            )
     if any(k.startswith("backbone.") for k in stripped):
         candidates.append(
             {(k[9:] if k.startswith("backbone.") else k): v for k, v in stripped.items()}

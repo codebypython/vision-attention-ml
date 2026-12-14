@@ -22,3 +22,4 @@ data/*
 data/processed/*
 !data/processed/manifests/
 docs/packages/*.zip
+submission_drive/
