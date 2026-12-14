@@ -23,6 +23,10 @@ __all__ = [
     "RepMSDW",
     "FastCoordinateAttention",
     "CAMSMobileNetV2V2",
+    "ResNet18Steel",
+    "EfficientNetB0Steel",
+    "MobileViTSSteel",
+    "align_state_dict_keys",
     "build_model",
 ]
 
@@ -53,4 +57,8 @@ def __getattr__(name: str) -> Any:
         from . import ca_ms_mobilenet_v2_v2
 
         return getattr(ca_ms_mobilenet_v2_v2, name)
+    if name in ("ResNet18Steel", "EfficientNetB0Steel", "MobileViTSSteel", "align_state_dict_keys"):
+        from . import external_backbones
+
+        return getattr(external_backbones, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

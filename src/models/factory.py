@@ -13,6 +13,9 @@ SUPPORTED_MODELS = (
     "cbam_mobilenetv2",
     "ca_ms_mobilenetv2",
     "ca_ms_mobilenetv2_v2",
+    "resnet18",
+    "efficientnet_b0",
+    "mobilevit_s",
 )
 
 
@@ -29,6 +32,7 @@ def build_model(
     use_rep_ms: bool = True,
     rep_ms_stages: tuple[int, ...] | list[int] = (4, 5, 6),
     ca_mode: str = "all_blocks",
+    stochastic_depth_prob: float = 0.2,
 ) -> nn.Module:
     """Instantiate one of the benchmark architectures with train-from-scratch initialization."""
     if not isinstance(model_name, str) or not model_name.strip():
@@ -78,6 +82,25 @@ def build_model(
             ca_stages=tuple(ca_stages),
             ca_mode=ca_mode,
         )
+
+    if key == "resnet18":
+        from src.models.external_backbones import ResNet18Steel
+
+        return ResNet18Steel(num_classes=num_classes, dropout=dropout)
+
+    if key == "efficientnet_b0":
+        from src.models.external_backbones import EfficientNetB0Steel
+
+        return EfficientNetB0Steel(
+            num_classes=num_classes,
+            dropout=dropout,
+            stochastic_depth_prob=stochastic_depth_prob,
+        )
+
+    if key == "mobilevit_s":
+        from src.models.external_backbones import MobileViTSSteel
+
+        return MobileViTSSteel(num_classes=num_classes, dropout=dropout)
 
     raise ValueError(
         f"Unknown model_name {model_name!r}. Supported models: {SUPPORTED_MODELS}."
