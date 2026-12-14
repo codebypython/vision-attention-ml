@@ -1,0 +1,56 @@
+{
+  "test_neu_clean": {
+    "resnet18": {
+      "silhouette": 0.5902864933013916,
+      "dbi": 0.624796240861435
+    },
+    "efficientnet_b0": {
+      "silhouette": 0.8417607545852661,
+      "dbi": 0.27828513633071755
+    },
+    "mobilevit_s": {
+      "silhouette": 0.6489988565444946,
+      "dbi": 0.5293165659388935
+    },
+    "ca_ms_mobilenetv2_v2": {
+      "silhouette": 0.9119977951049805,
+      "dbi": 0.1435962768648186
+    }
+  },
+  "test_enriched": {
+    "resnet18": {
+      "silhouette": 0.2829924523830414,
+      "dbi": 1.405868332236808
+    },
+    "efficientnet_b0": {
+      "silhouette": 0.5721570253372192,
+      "dbi": 0.8288859463630539
+    },
+    "mobilevit_s": {
+      "silhouette": 0.3116382658481598,
+      "dbi": 1.494133606660146
+    },
+    "ca_ms_mobilenetv2_v2": {
+      "silhouette": 0.6351783275604248,
+      "dbi": 0.7097801473781501
+    }
+  },
+  "test_blur": {
+    "resnet18": {
+      "silhouette": 0.35170313715934753,
+      "dbi": 1.0342868989114233
+    },
+    "efficientnet_b0": {
+      "silhouette": 0.16354058682918549,
+      "dbi": 1.6374380239731823
+    },
+    "mobilevit_s": {
+      "silhouette": 0.25644561648368835,
+      "dbi": 1.276226842737982
+    },
+    "ca_ms_mobilenetv2_v2": {
+      "silhouette": 0.436953067779541,
+      "dbi": 1.0399783453436795
+    }
+  }
+}

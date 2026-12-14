@@ -1,0 +1,25 @@
+split,split_label,model_a,model_b,model_a_short,model_b_short,delta_f1_pp,ci_low_pp,ci_high_pp,mcnemar_a_only,mcnemar_b_only,mcnemar_p,significant_05
+test_neu_clean,Test_NEU_Clean,ca_ms_mobilenetv2_v2,resnet18,CA-MS v2,ResNet-18,0.74,0.18,1.36,9,1,0.021484375,True
+test_neu_clean,Test_NEU_Clean,ca_ms_mobilenetv2_v2,efficientnet_b0,CA-MS v2,EfficientNet-B0,0.83,0.28,1.43,10,1,0.01171875,True
+test_neu_clean,Test_NEU_Clean,ca_ms_mobilenetv2_v2,mobilevit_s,CA-MS v2,MobileViT-S,1.2,0.56,1.95,14,1,0.0009765625,True
+test_neu_clean,Test_NEU_Clean,resnet18,efficientnet_b0,ResNet-18,EfficientNet-B0,0.09,-0.73,0.85,10,9,1.0,False
+test_neu_clean,Test_NEU_Clean,resnet18,mobilevit_s,ResNet-18,MobileViT-S,0.46,-0.38,1.36,14,9,0.4048728942871094,False
+test_neu_clean,Test_NEU_Clean,efficientnet_b0,mobilevit_s,EfficientNet-B0,MobileViT-S,0.37,-0.26,1.09,8,4,0.3876953125,False
+test_enriched,Test_Enriched,ca_ms_mobilenetv2_v2,resnet18,CA-MS v2,ResNet-18,3.39,0.83,5.77,42,21,0.011141407415305074,True
+test_enriched,Test_Enriched,ca_ms_mobilenetv2_v2,efficientnet_b0,CA-MS v2,EfficientNet-B0,-0.89,-3.11,1.37,23,28,0.5758493477318467,False
+test_enriched,Test_Enriched,ca_ms_mobilenetv2_v2,mobilevit_s,CA-MS v2,MobileViT-S,8.85,5.94,11.86,73,18,5.009491053445629e-09,True
+test_enriched,Test_Enriched,resnet18,efficientnet_b0,ResNet-18,EfficientNet-B0,-4.27,-6.62,-1.96,16,42,0.0008617822405421265,True
+test_enriched,Test_Enriched,resnet18,mobilevit_s,ResNet-18,MobileViT-S,5.47,2.49,8.58,67,33,0.0008737198369123724,True
+test_enriched,Test_Enriched,efficientnet_b0,mobilevit_s,EfficientNet-B0,MobileViT-S,9.74,6.96,12.84,76,16,1.5997152991106227e-10,True
+test_blur,Test_Blur,ca_ms_mobilenetv2_v2,resnet18,CA-MS v2,ResNet-18,-5.24,-6.81,-3.53,76,174,5.160249783572363e-10,True
+test_blur,Test_Blur,ca_ms_mobilenetv2_v2,efficientnet_b0,CA-MS v2,EfficientNet-B0,15.39,13.54,17.23,377,52,6.379275301114954e-62,True
+test_blur,Test_Blur,ca_ms_mobilenetv2_v2,mobilevit_s,CA-MS v2,MobileViT-S,15.72,13.82,17.6,365,53,2.1570016537722054e-58,True
+test_blur,Test_Blur,resnet18,efficientnet_b0,ResNet-18,EfficientNet-B0,20.63,18.73,22.45,464,41,8.063861202929167e-92,True
+test_blur,Test_Blur,resnet18,mobilevit_s,ResNet-18,MobileViT-S,20.96,19.02,22.95,448,38,5.8531569194496985e-90,True
+test_blur,Test_Blur,efficientnet_b0,mobilevit_s,EfficientNet-B0,MobileViT-S,0.33,-1.18,1.99,142,155,0.4862979394634379,False
+test_glare,Test_Glare,ca_ms_mobilenetv2_v2,resnet18,CA-MS v2,ResNet-18,1.39,0.47,2.38,21,6,0.005924612283706665,True
+test_glare,Test_Glare,ca_ms_mobilenetv2_v2,efficientnet_b0,CA-MS v2,EfficientNet-B0,1.85,0.89,2.85,27,7,0.0008213953115046024,True
+test_glare,Test_Glare,ca_ms_mobilenetv2_v2,mobilevit_s,CA-MS v2,MobileViT-S,4.06,2.75,5.47,52,8,5.205691473372798e-09,True
+test_glare,Test_Glare,resnet18,efficientnet_b0,ResNet-18,EfficientNet-B0,0.46,-0.82,1.81,28,23,0.5758493477318467,False
+test_glare,Test_Glare,resnet18,mobilevit_s,ResNet-18,MobileViT-S,2.67,1.21,4.15,46,17,0.00033670934946623826,True
+test_glare,Test_Glare,efficientnet_b0,mobilevit_s,EfficientNet-B0,MobileViT-S,2.21,0.75,3.64,43,19,0.0031560602510210594,True
