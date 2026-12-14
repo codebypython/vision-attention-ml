@@ -6,7 +6,7 @@
   "optimizer": "AdamW",
   "learning_rate": 0.001,
   "weight_decay": 0.0005,
-  "scheduler": "CosineAnnealingLR",
+  "scheduler": "LambdaLR",
   "warmup_epochs": 5,
   "eta_min": 1e-05,
   "loss": "CrossEntropyLoss",
@@ -23,13 +23,5 @@
   "num_workers": 0,
   "use_enriched_train": true,
   "use_offline_aug": true,
-  "width_mult": 1.0,
-  "dropout": 0.2,
-  "ca_stages": [
-    4,
-    5,
-    6
-  ],
-  "use_multiscale": true,
-  "use_ca": true
+  "dropout": 0.2
 }

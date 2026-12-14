@@ -20,11 +20,16 @@ __all__ = [
     "CA_MS_InvertedResidual",
     "CAMSMobileNetV2",
     "build_model",
+    "ResNet18Base",
 ]
 
 
 def __getattr__(name: str) -> Any:
     """Lazily expose CA-MS and factory symbols owned by sibling modules."""
+    if name == "ResNet18Base":
+        from .resnet18 import ResNet18Base
+
+        return ResNet18Base
     if name == "build_model":
         from .factory import build_model
 
