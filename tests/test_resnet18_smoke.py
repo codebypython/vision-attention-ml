@@ -138,3 +138,33 @@ def test_visualizations_and_html_export(tmp_path):
     assert 'data:image/png;base64,' in document
     assert (tmp_path / 'resnet18_seed42_test_neu_clean_confusion.csv').exists()
     assert np.load(tmp_path / 'resnet18_seed42_embeddings.npz')['embeddings'].shape == (6, 512)
+
+
+def test_ca_resnet18_forward_gradcam_and_checkpoint(tmp_path):
+    model = build_model('ca_resnet18', drop_path_rate=0.15).eval()
+    x = torch.randn(2, 3, 224, 224)
+    with torch.no_grad():
+        logits, features = model.forward_with_features(x)
+    assert logits.shape == (2, 6)
+    assert features.shape == (2, 512)
+    assert model.conv_head is model.ca4
+
+    single = torch.randn(1, 3, 64, 64)
+    model(single).sum().backward()
+    assert model.backbone.conv1.weight.grad is not None
+    with GradCAM(model, target_layer=model.conv_head) as cam:
+        heat, pred, probs = cam.generate(single)
+    assert heat.shape == (64, 64) and np.isfinite(heat).all()
+    assert 0 <= pred < 6 and probs.shape == (6,)
+
+    path = tmp_path / 'ca_resnet18_seed42_best.pth'
+    torch.save({
+        'model_name': 'ca_resnet18',
+        'model_kwargs': {'num_classes': 6, 'dropout': 0.2, 'drop_path_rate': 0.15},
+        'model_state_dict': model.state_dict(),
+        'norm_mean': [0.5] * 3,
+        'norm_std': [0.2] * 3,
+    }, path)
+    reloaded, _ = load_model_from_checkpoint(path)
+    with torch.no_grad():
+        assert reloaded(x).shape == (2, 6)

@@ -60,6 +60,12 @@ def _resolve_model_kwargs(model_name: str, config: dict[str, Any]) -> dict[str, 
     num_classes = int(config.get("num_classes", len(CLASS_NAMES)))
     width_mult = float(config.get("width_mult", 1.0))
     dropout = float(config.get("dropout", 0.2))
+    if model_name.strip().lower() == "ca_resnet18":
+        return {
+            "num_classes": num_classes,
+            "dropout": dropout,
+            "drop_path_rate": float(config.get("drop_path_rate", 0.15)),
+        }
     if model_name.strip().lower() == "resnet18":
         return {"num_classes": num_classes, "dropout": dropout}
 

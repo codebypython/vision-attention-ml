@@ -7,7 +7,7 @@ import torch.nn as nn
 from src.models.ca_ms_mobilenet_v2 import CAMSMobileNetV2
 
 
-SUPPORTED_MODELS = ("mobilenetv2", "cbam_mobilenetv2", "ca_ms_mobilenetv2", "resnet18")
+SUPPORTED_MODELS = ("mobilenetv2", "cbam_mobilenetv2", "ca_ms_mobilenetv2", "resnet18", "ca_resnet18")
 
 
 def build_model(
@@ -18,6 +18,7 @@ def build_model(
     ca_stages: tuple[int, ...] | list[int] = (4, 5, 6),
     use_multiscale: bool = True,
     use_ca: bool = True,
+    drop_path_rate: float = 0.15,
 ) -> nn.Module:
     """Instantiate a benchmark architecture with train-from-scratch initialization."""
     if not isinstance(model_name, str) or not model_name.strip():
@@ -26,6 +27,15 @@ def build_model(
         )
 
     key = model_name.strip().lower()
+    if key == "ca_resnet18":
+        from src.models.ca_resnet18 import CAResNet18
+
+        return CAResNet18(
+            num_classes=num_classes,
+            dropout=dropout,
+            drop_path_rate=drop_path_rate,
+        )
+
     if key == "resnet18":
         from src.models.resnet18 import ResNet18Base
 

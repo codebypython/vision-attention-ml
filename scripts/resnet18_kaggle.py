@@ -195,7 +195,7 @@ def export_figures(result, history, loaders, output):
     model, ckpt = load_model_from_checkpoint(result['checkpoint_path'])
     dataset = loaders['test_neu_clean'].dataset
     fig, axes = plt.subplots(2, 6, figsize=(18, 6))
-    with GradCAM(model, target_layer=model.layer4[-1]) as cam:
+    with GradCAM(model, target_layer=getattr(model, 'conv_head', model.layer4[-1])) as cam:
         for label, name in enumerate(CLASS_NAMES):
             idx = dataset.labels.index(label)
             tensor, _ = dataset[idx]
@@ -247,16 +247,16 @@ def write_report(output, cfg, results, summary):
     (output / 'Bao_cao_ResNet18.html').write_text(document, encoding='utf-8')
 
 
-def run_pipeline(cfg, output):
+def run_pipeline(cfg, output, model_name='resnet18'):
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
-    save_json(output / 'config.json', cfg)
+    save_json(output / 'config.json', {**cfg, 'model_name': model_name})
     save_json(output / 'environment.json', {'torch': torch.__version__,
               'gpu': torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})
     results = []
     per_class = []
     for seed in cfg['seeds']:
         save_json(output / 'run_status.json', {'state': 'RUNNING', 'seed': seed})
-        trained = run_experiment('resnet18', seed, cfg, str(output))
+        trained = run_experiment(model_name, seed, cfg, str(output))
         loaders, _ = build_dataloaders(cfg['manifest_dir'], cfg['batch_size'], cfg['num_workers'],
                                       input_mode=cfg['input_mode'], seed=seed, norm_stats=trained['norm_stats'])
         # Evaluation needs no training cache. Preserve checkpoint normalization.
@@ -275,7 +275,7 @@ def run_pipeline(cfg, output):
         # Arrays have separate NPZ/CSV artifacts; JSON remains compact and reviewable.
         compact = {**result, 'splits': {k: {m: v for m, v in val.items()
                    if m not in ('embeddings', 'logits', 'preds', 'labels')} for k, val in result['splits'].items()}}
-        save_json(output / f'resnet18_seed{seed}_metrics.json', compact)
+        save_json(output / f'{model_name}_seed{seed}_metrics.json', compact)
         results.append(compact)
         del loaders, result
     summary = {split: aggregate_seed_results(results, split) for split in results[0]['splits']}
