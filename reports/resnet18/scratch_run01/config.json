@@ -1,0 +1,27 @@
+{
+  "image_size": 224,
+  "num_classes": 6,
+  "epochs": 80,
+  "batch_size": 32,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0005,
+  "scheduler": "LambdaLR",
+  "warmup_epochs": 5,
+  "eta_min": 1e-05,
+  "loss": "CrossEntropyLoss",
+  "label_smoothing": 0.05,
+  "early_stopping_patience": 0,
+  "grad_clip_norm": 2.0,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "input_mode": "fusion_3ch",
+  "manifest_dir": "/kaggle/working/resnet18_project/data/processed/manifests",
+  "num_workers": 0,
+  "use_enriched_train": true,
+  "use_offline_aug": true,
+  "dropout": 0.2
+}

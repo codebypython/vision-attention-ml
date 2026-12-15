@@ -1,0 +1,9 @@
+{
+  "state": "COMPLETE",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 80
+}

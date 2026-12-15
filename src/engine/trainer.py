@@ -60,6 +60,14 @@ def _resolve_model_kwargs(model_name: str, config: dict[str, Any]) -> dict[str, 
     num_classes = int(config.get("num_classes", len(CLASS_NAMES)))
     width_mult = float(config.get("width_mult", 1.0))
     dropout = float(config.get("dropout", 0.2))
+    if model_name.strip().lower() == "ca_resnet18":
+        return {
+            "num_classes": num_classes,
+            "dropout": dropout,
+            "drop_path_rate": float(config.get("drop_path_rate", 0.15)),
+        }
+    if model_name.strip().lower() == "resnet18":
+        return {"num_classes": num_classes, "dropout": dropout}
 
     if model_name == "ca_ms_mobilenetv2":
         raw_ca_stages = config.get("ca_stages")
@@ -113,10 +121,12 @@ def _train_one_epoch(
         if grad_clip_norm > 0:
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
-        step_before = int(getattr(optimizer, "_step_count", 0))
+        scale_before = scaler.get_scale()
         scaler.step(optimizer)
         scaler.update()
-        if int(getattr(optimizer, "_step_count", 0)) > step_before:
+        # Scale decreases only when AMP skips a step for non-finite gradients.
+        # Disabled AMP has scale=1, so successful CPU steps also advance LR.
+        if scaler.get_scale() >= scale_before:
             stepped_in_epoch = True
 
         batch_size = images.size(0)
@@ -284,6 +294,11 @@ def run_experiment(
         history["val_acc"].append(float(val_acc))
         history["val_f1"].append(float(val_f1))
         history["lrs"].append(current_lr)
+        print(
+            f"{model_name} seed={seed} epoch={epoch}/{epochs} "
+            f"lr={current_lr:.6g} loss={train_loss:.4f} val_f1={val_f1:.4f}",
+            flush=True,
+        )
 
         # Break Macro-F1 ties (< 1e-5) using lower validation loss for better calibration.
         improved = (val_f1 > best_val_f1 + 1e-5) or (

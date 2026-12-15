@@ -174,7 +174,7 @@ def _evaluate_split(
     device: torch.device,
     class_names: list[str],
 ) -> dict[str, Any]:
-    """Run inference on one DataLoader split and compute metrics, confusion matrices, and 1280-D embeddings."""
+    """Compute metrics and native embeddings (512-D ResNet, 1280-D MobileNet)."""
     all_logits: list[np.ndarray] = []
     all_embeddings: list[np.ndarray] = []
     all_labels: list[np.ndarray] = []
@@ -189,8 +189,11 @@ def _evaluate_split(
             images = batch[0].to(device, non_blocking=non_blocking)
             targets = batch[1]
 
-            logits = model(images)
-            embeddings = model.extract_features(images)
+            if hasattr(model, "forward_with_features"):
+                logits, embeddings = model.forward_with_features(images)
+            else:
+                logits = model(images)
+                embeddings = model.extract_features(images)
 
             all_logits.append(logits.detach().cpu().numpy().astype(np.float32, copy=False))
             all_embeddings.append(embeddings.detach().cpu().numpy().astype(np.float32, copy=False))

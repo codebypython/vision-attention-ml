@@ -1,0 +1,8 @@
+Split,ResNet-18 Macro-F1 (%),EfficientNet-B0 Macro-F1 (%),Nguồn B0 / GPU
+val,96.97 ± 0.16,,
+test_neu_clean,99.17 ± 0.55,,
+test_enriched,85.63 ± 2.70,,
+test_blur,75.14 ± 1.38,,
+test_glare,97.50 ± 1.55,,
+test_blur_7px,80.86 ± 2.07,,
+test_blur_11px,68.85 ± 3.16,,
