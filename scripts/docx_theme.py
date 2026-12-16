@@ -363,35 +363,50 @@ def add_styled_table(
     sp.paragraph_format.space_after = Pt(4)
 
 
-def _prepare_docx_image(img_path: str | Path, max_px_width: int = 1850) -> Path:
-    """Downscale ultra-high-res 600-DPI PNGs to 300-DPI print width for fast Word COM export."""
+def _prepare_docx_image(img_path: str | Path, max_px_width: int = 1550) -> Path:
+    """Downscale ultra-high-res 600-DPI images for crisp, fast Word COM export."""
     src = Path(img_path)
+    is_photo_grid = any(tok in src.stem for tok in ("gcam", "fusion", "directional_profiles"))
     with Image.open(src) as im:
         w, h = im.size
-        if w <= max_px_width:
+        if w <= max_px_width and not is_photo_grid:
             return src
         cache_dir = src.resolve().parent
         while cache_dir.name != "reports" and cache_dir.parent != cache_dir:
             cache_dir = cache_dir.parent
         out_dir = (cache_dir / "assets/_docx_300dpi_cache") if cache_dir.name == "reports" else src.parent
         out_dir.mkdir(parents=True, exist_ok=True)
-        out_path = out_dir / f"{src.stem}_300dpi.png"
+        ext = ".jpg" if is_photo_grid else ".png"
+        out_path = out_dir / f"{src.stem}_300dpi{ext}"
         if not out_path.is_file() or out_path.stat().st_mtime < src.stat().st_mtime:
-            new_h = max(1, int(round(h * (max_px_width / float(w)))))
-            resized = im.convert("RGB").resize((max_px_width, new_h), Image.Resampling.LANCZOS)
-            resized.save(out_path, format="PNG", optimize=True)
+            target_w = min(w, max_px_width)
+            new_h = max(1, int(round(h * (target_w / float(w)))))
+            resized = im.convert("RGB").resize((target_w, new_h), Image.Resampling.LANCZOS)
+            if is_photo_grid:
+                resized.save(out_path, format="JPEG", quality=92, subsampling=0, optimize=True)
+            else:
+                resized.save(out_path, format="PNG", optimize=True)
         return out_path
 
 
-def add_figure(doc: Document, img_path: str | Path, caption: str, width_cm: float = 15.6) -> None:
-    """Embed a centered figure with keep_with_next and SEQ Hình caption below."""
+def add_figure(
+    doc: Document,
+    img_path: str | Path,
+    caption: str,
+    width_cm: float = 15.6,
+    max_height_cm: float = 13.5,
+) -> None:
+    """Embed a centered figure with height cap, keep_with_next, and SEQ Hình caption."""
     embed_path = _prepare_docx_image(img_path)
+    with Image.open(embed_path) as im:
+        w_px, h_px = im.size
+    eff_width = min(width_cm, max_height_cm * (w_px / float(max(1, h_px))))
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_img.paragraph_format.space_before = Pt(6)
     p_img.paragraph_format.space_after = Pt(3)
     p_img.paragraph_format.keep_with_next = True
-    p_img.add_run().add_picture(str(embed_path), width=Cm(width_cm))
+    p_img.add_run().add_picture(str(embed_path), width=Cm(eff_width))
 
     cap = doc.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER

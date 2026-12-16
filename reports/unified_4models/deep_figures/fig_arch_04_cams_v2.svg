@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790">
+<defs>
+  <style>
+    .t { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #0F172A; }
+    .sub { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #334155; }
+    .mono { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1E293B; }
+    .bold { font-weight: 700; }
+    .semi { font-weight: 600; }
+  </style>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1F5A8A"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0F766E"/>
+  </marker>
+  <marker id="arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#B45309"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#A62C5B"/>
+  </marker>
+  <marker id="arr-plum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6B4C7A"/>
+  </marker>
+</defs>
+<rect width="1280" height="790" fill="#FFFFFF"/>
+<text x="640.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#A62C5B">Kiến trúc Đề xuất CA-MS-MobileNetV2 v2 — Cấu hình Tối ưu V2-D (Nguyễn Trung Kiên)</text>
+<text x="640.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Tích hợp Anti-Aliased Wide Stem + BlurPool2d, Tái tham số hóa Đa tỷ lệ RepMSDW (5-&gt;1) và FastCoordinateAttention (width_mult = 1.10)</text>
+<rect x="18" y="64" width="1244" height="202" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="36" y="86" font-size="12.0" text-anchor="start" class="t bold" fill="#A62C5B">(a) Luồng Xử lý Vĩ mô 7 Giai đoạn (last_channel = 1280 | Khóa trần &lt;= 3.95M Params, &lt;= 0.55G MACs)</text>
+<rect x="40" y="102" width="152" height="112" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+<text x="116.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#0F172A">Đầu vào</text>
+<text x="116.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">3 x 224 x 224</text>
+<text x="116.0" y="168" font-size="10.0" text-anchor="middle" class="sub">fusion_3ch</text>
+<text x="116.0" y="190" font-size="9.6" text-anchor="middle" class="mono">(Z-score)</text>
+<path d="M 194 158.0 L 212 158.0" fill="none" stroke="#1F5A8A" stroke-width="1.7" marker-end="url(#arr-navy)"/>
+<rect x="214" y="102" width="152" height="112" rx="8" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
+<text x="290.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#1F5A8A">Wide Stem</text>
+<text x="290.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">Conv 3x3 s=1</text>
+<text x="290.0" y="168" font-size="10.0" text-anchor="middle" class="sub">BlurPool s=2</text>
+<text x="290.0" y="190" font-size="9.6" text-anchor="middle" class="mono">DW 5x5 [40x112^2]</text>
+<path d="M 368 158.0 L 386 158.0" fill="none" stroke="#1F5A8A" stroke-width="1.7" marker-end="url(#arr-navy)"/>
+<rect x="388" y="102" width="152" height="112" rx="8" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
+<text x="464.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 1-2</text>
+<text x="464.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">IR (t=1, 6)</text>
+<text x="464.0" y="168" font-size="10.0" text-anchor="middle" class="sub">BlurPool s=2</text>
+<text x="464.0" y="190" font-size="9.6" text-anchor="middle" class="mono">[24x112^2-&gt;32x56^2]</text>
+<path d="M 542 158.0 L 560 158.0" fill="none" stroke="#A62C5B" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+<rect x="562" y="102" width="152" height="112" rx="8" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.6"/>
+<text x="638.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#A62C5B">Stage 3</text>
+<text x="638.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">3x RepMSDW</text>
+<text x="638.0" y="168" font-size="10.0" text-anchor="middle" class="sub">BlurPool s=2</text>
+<text x="638.0" y="190" font-size="9.6" text-anchor="middle" class="mono">[40 x 28 x 28]</text>
+<path d="M 716 158.0 L 734 158.0" fill="none" stroke="#A62C5B" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+<rect x="736" y="102" width="152" height="112" rx="8" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.6"/>
+<text x="812.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#A62C5B">Stage 4-6</text>
+<text x="812.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">RepMSDW + BlurPool</text>
+<text x="812.0" y="168" font-size="10.0" text-anchor="middle" class="sub">+ FastCA (100%)</text>
+<text x="812.0" y="190" font-size="9.6" text-anchor="middle" class="mono">[72-&gt;104-&gt;176x7^2]</text>
+<path d="M 890 158.0 L 908 158.0" fill="none" stroke="#A62C5B" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+<rect x="910" y="102" width="152" height="112" rx="8" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
+<text x="986.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 7 + Head</text>
+<text x="986.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">IR [352 x 7 x 7]</text>
+<text x="986.0" y="168" font-size="10.0" text-anchor="middle" class="sub">Conv 1x1</text>
+<text x="986.0" y="190" font-size="9.6" text-anchor="middle" class="mono">[1280 x 7 x 7]</text>
+<path d="M 1064 158.0 L 1082 158.0" fill="none" stroke="#1F5A8A" stroke-width="1.7" marker-end="url(#arr-navy)"/>
+<rect x="1084" y="102" width="152" height="112" rx="8" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
+<text x="1160.0" y="124" font-size="11.2" text-anchor="middle" class="t bold" fill="#0F766E">Phân lớp</text>
+<text x="1160.0" y="148" font-size="10.0" text-anchor="middle" class="sub semi">GAP + Drop(0.2)</text>
+<text x="1160.0" y="168" font-size="10.0" text-anchor="middle" class="sub">Linear 1280 -&gt; 6</text>
+<text x="1160.0" y="190" font-size="9.6" text-anchor="middle" class="mono">(6 lớp khuyết tật)</text>
+<rect x="40" y="224" width="1200" height="32" rx="6" fill="#FFFFFF" stroke="#A62C5B" stroke-width="1.1"/>
+<text x="640" y="244" font-size="10.4" text-anchor="middle" class="t bold" fill="#0F172A">Train: 3.305M -&gt; Deploy: 3.125M (-5.4%)   |   0.457G MACs   |   13.19 MB   |   Kaggle T4: 10.04 ms   |   NEU: 99.91%  ·  Glare: 98.89%  ·  Blur: 69.85%</text>
+<rect x="18" y="282" width="550" height="490" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="293.0" y="308" font-size="13.0" text-anchor="middle" class="t bold" fill="#B45309">(b) Cơ chế Tái tham số hóa RepMSDW (100% Kênh -&gt; 1 Nhánh Deploy)</text>
+<path d="M 34 320 L 552 320" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="36" y="336" width="178" height="34" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+<text x="125" y="357" font-size="10.0" text-anchor="middle" class="t bold">Đầu vào [B, C_exp, H, W]</text>
+<rect x="38" y="382" width="168" height="34" rx="6" fill="#FEF6EC" stroke="#B45309" stroke-width="1.3"/>
+<text x="122" y="403" font-size="9.8" text-anchor="middle" class="t bold" fill="#B45309">DWConv 5x5 + BN</text>
+<path d="M 206 399 L 228 399 L 260 474" fill="none" stroke="#B45309" stroke-width="1.2"/>
+<rect x="38" y="427" width="168" height="34" rx="6" fill="#FEF6EC" stroke="#B45309" stroke-width="1.3"/>
+<text x="122" y="448" font-size="9.8" text-anchor="middle" class="t bold" fill="#B45309">DWConv 3x3 + BN</text>
+<path d="M 206 444 L 228 444 L 260 474" fill="none" stroke="#B45309" stroke-width="1.2"/>
+<rect x="38" y="472" width="168" height="34" rx="6" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="122" y="493" font-size="9.8" text-anchor="middle" class="t bold" fill="#1F5A8A">DWConv 1x5 + BN</text>
+<path d="M 206 489 L 245 488" fill="none" stroke="#1F5A8A" stroke-width="1.2"/>
+<rect x="38" y="517" width="168" height="34" rx="6" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="122" y="538" font-size="9.8" text-anchor="middle" class="t bold" fill="#1F5A8A">DWConv 5x1 + BN</text>
+<path d="M 206 534 L 228 534 L 260 502" fill="none" stroke="#1F5A8A" stroke-width="1.2"/>
+<rect x="38" y="562" width="168" height="34" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+<text x="122" y="583" font-size="9.8" text-anchor="middle" class="t bold" fill="#0F172A">Identity + BN (s=1)</text>
+<path d="M 206 579 L 228 579 L 260 502" fill="none" stroke="#475569" stroke-width="1.2"/>
+<path d="M 122 370 L 122 380" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+<circle cx="260" cy="488" r="14" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+<text x="260" y="492.8" font-size="14" text-anchor="middle" class="t bold" fill="#B45309">+</text>
+<path d="M 260 502 L 260 594" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-ochre)"/>
+<rect x="220" y="596" width="80" height="32" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+<text x="260" y="616" font-size="10.0" text-anchor="middle" class="t bold">ReLU6</text>
+<path d="M 288 488 L 368 488" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+<text x="328" y="466" font-size="9.8" text-anchor="middle" class="t bold" fill="#0D736D">switch_to_deploy()</text>
+<text x="328" y="510" font-size="9.0" text-anchor="middle" class="sub">Zero-pad + Hợp nhất BN</text>
+<rect x="382" y="416" width="168" height="184" rx="8" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.5"/>
+<text x="466" y="442" font-size="10.8" text-anchor="middle" class="t bold" fill="#0D736D">Suy luận Tái tham số</text>
+<rect x="396" y="460" width="140" height="56" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+<text x="466" y="483" font-size="10.8" text-anchor="middle" class="t bold" fill="#0D736D">1x DWConv 5x5</text>
+<text x="466" y="502" font-size="9.4" text-anchor="middle" class="mono">(groups=C, bias=True)</text>
+<path d="M 466 516 L 466 538" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+<rect x="416" y="540" width="100" height="32" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+<text x="466" y="560" font-size="10.0" text-anchor="middle" class="t bold">ReLU6</text>
+<rect x="36" y="650" width="514" height="102" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+<text x="293" y="675" font-size="10.8" text-anchor="middle" class="t bold" fill="#B45309">Ưu thế so với CA-MS v1 (Chia đôi 50/50 kênh)</text>
+<text x="52" y="699" font-size="9.8" text-anchor="start" class="sub">• Chạy song song 5 nhánh trên 100% số kênh mở rộng lúc huấn luyện.</text>
+<text x="52" y="718" font-size="9.8" text-anchor="start" class="sub">• Gộp đại số thành 1 lớp DW 5x5 duy nhất lúc suy luận (0 nhánh thừa).</text>
+<text x="52" y="738" font-size="9.8" text-anchor="start" class="t bold" fill="#0D736D">• Kiểm chứng toán học thực tế: sai số max |y_train - y_deploy| &lt;= 3.58e-7.</text>
+<rect x="584" y="282" width="374" height="490" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="771.0" y="308" font-size="13.0" text-anchor="middle" class="t bold" fill="#A62C5B">(c) Khối FastCoordinateAttention (FastCA)</text>
+<path d="M 600 320 L 942 320" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="682" y="336" width="178" height="34" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+<text x="771" y="357" font-size="10.0" text-anchor="middle" class="t bold">Đầu vào X [B, C, H, W]</text>
+<path d="M 730 370 L 730 388 L 692 388 L 692 406" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<path d="M 812 370 L 812 388 L 850 388 L 850 406" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<rect x="628" y="408" width="128" height="38" rx="6" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.3"/>
+<text x="692" y="425" font-size="9.8" text-anchor="middle" class="t bold" fill="#A62C5B">AvgPool (H, 1)</text>
+<text x="692" y="439" font-size="9.0" text-anchor="middle" class="mono">[C, H, 1]</text>
+<rect x="786" y="408" width="128" height="38" rx="6" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.3"/>
+<text x="850" y="425" font-size="9.8" text-anchor="middle" class="t bold" fill="#A62C5B">AvgPool (1, W)</text>
+<text x="850" y="439" font-size="9.0" text-anchor="middle" class="mono">[C, 1, W]</text>
+<path d="M 692 446 L 692 464 L 771 464 L 771 478" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<path d="M 850 446 L 850 464 L 771 464 L 771 478" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<rect x="646" y="480" width="250" height="44" rx="7" fill="#FFFFFF" stroke="#A62C5B" stroke-width="1.4"/>
+<text x="771" y="499" font-size="10.0" text-anchor="middle" class="t bold">Concat -&gt; Conv 1x1 (C -&gt; C/32)</text>
+<text x="771" y="515" font-size="9.4" text-anchor="middle" class="sub">+ BN + nn.Hardswish (Native GPU)</text>
+<path d="M 730 524 L 730 544 L 692 544 L 692 560" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<path d="M 812 524 L 812 544 L 850 544 L 850 560" fill="none" stroke="#A62C5B" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+<rect x="628" y="562" width="128" height="42" rx="6" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="692" y="580" font-size="9.8" text-anchor="middle" class="t bold" fill="#214E6E">Conv_h 1x1</text>
+<text x="692" y="596" font-size="9.1" text-anchor="middle" class="sub">+ Hardsigmoid (a_h)</text>
+<rect x="786" y="562" width="128" height="42" rx="6" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="850" y="580" font-size="9.8" text-anchor="middle" class="t bold" fill="#214E6E">Conv_w 1x1</text>
+<text x="850" y="596" font-size="9.1" text-anchor="middle" class="sub">+ Hardsigmoid (a_w)</text>
+<path d="M 692 604 L 692 628 L 756 628" fill="none" stroke="#1F5A8A" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+<path d="M 850 604 L 850 628 L 786 628" fill="none" stroke="#1F5A8A" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+<circle cx="771" cy="628" r="15" fill="#FFFFFF" stroke="#A62C5B" stroke-width="1.8"/>
+<text x="771" y="632.8" font-size="14" text-anchor="middle" class="t bold" fill="#A62C5B">x</text>
+<path d="M 682 353 L 604 353 L 604 628 L 756 628" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+<path d="M 771 643 L 771 670" fill="none" stroke="#A62C5B" stroke-width="1.5" marker-end="url(#arr-rose)"/>
+<rect x="634" y="672" width="274" height="78" rx="8" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.3"/>
+<text x="771" y="695" font-size="10.6" text-anchor="middle" class="t bold" fill="#A62C5B">Y = X * a_h * a_w  (Stage 4, 5, 6)</text>
+<text x="771" y="716" font-size="9.5" text-anchor="middle" class="sub">Giữ nguyên tọa độ trục ngang/dọc cho vết</text>
+<text x="771" y="734" font-size="9.5" text-anchor="middle" class="sub">xước dài và rạn crazing; tăng tốc T4/RTX.</text>
+<rect x="974" y="282" width="288" height="490" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1118.0" y="308" font-size="13.0" text-anchor="middle" class="t bold" fill="#214E6E">(d) Lọc BlurPool2d Khử Răng Cưa</text>
+<path d="M 990 320 L 1246 320" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="992" y="336" width="252" height="66" rx="7" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.3"/>
+<text x="1118" y="358" font-size="10.0" text-anchor="middle" class="t bold" fill="#A62C5B">Giảm mẫu cũ (stride = 2 trực tiếp)</text>
+<text x="1118" y="377" font-size="9.5" text-anchor="middle" class="sub">Vi phạm định lý Nyquist -&gt; Răng cưa</text>
+<text x="1118" y="393" font-size="9.5" text-anchor="middle" class="sub">aliasing làm gãy nứt crazing mảnh</text>
+<path d="M 1118 402 L 1118 424" fill="none" stroke="#1F5A8A" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+<rect x="992" y="426" width="252" height="68" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
+<text x="1118" y="448" font-size="10.1" text-anchor="middle" class="t bold" fill="#0D736D">V2-D: DWConv s=1 -&gt; BlurPool s=2</text>
+<text x="1118" y="467" font-size="9.5" text-anchor="middle" class="sub">Làm mượt thông thấp trước khi lấy</text>
+<text x="1118" y="483" font-size="9.5" text-anchor="middle" class="sub">mẫu tại Stem &amp; Stage 2, 3, 4, 6</text>
+<text x="1118" y="522" font-size="10.2" text-anchor="middle" class="t bold" fill="#214E6E">Bộ lọc 2D cố định K = 1/16 x</text>
+<rect x="1046" y="536" width="48" height="48" rx="4" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1070.0" y="566" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">1</text>
+<rect x="1094" y="536" width="48" height="48" rx="4" fill="#F8FAFC" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1118.0" y="566" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">2</text>
+<rect x="1142" y="536" width="48" height="48" rx="4" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1166.0" y="566" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">1</text>
+<rect x="1046" y="584" width="48" height="48" rx="4" fill="#F8FAFC" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1070.0" y="614" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">2</text>
+<rect x="1094" y="584" width="48" height="48" rx="4" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1118.0" y="614" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">4</text>
+<rect x="1142" y="584" width="48" height="48" rx="4" fill="#F8FAFC" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1166.0" y="614" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">2</text>
+<rect x="1046" y="632" width="48" height="48" rx="4" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1070.0" y="662" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">1</text>
+<rect x="1094" y="632" width="48" height="48" rx="4" fill="#F8FAFC" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1118.0" y="662" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">2</text>
+<rect x="1142" y="632" width="48" height="48" rx="4" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1166.0" y="662" font-size="12.5" text-anchor="middle" class="t bold" fill="#214E6E">1</text>
+<rect x="992" y="698" width="252" height="54" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.2"/>
+<text x="1118" y="720" font-size="9.8" text-anchor="middle" class="t bold" fill="#214E6E">0 tham số học (Registered Buffer)</text>
+<text x="1118" y="738" font-size="9.4" text-anchor="middle" class="sub">Tự cast FP16 AMP, xử lý kích thước lẻ</text>
+</svg>

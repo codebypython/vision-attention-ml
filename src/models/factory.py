@@ -32,6 +32,7 @@ def build_model(
     use_rep_ms: bool = True,
     rep_ms_stages: tuple[int, ...] | list[int] = (4, 5, 6),
     ca_mode: str = "all_blocks",
+    deploy: bool = False,
     stochastic_depth_prob: float = 0.2,
 ) -> nn.Module:
     """Instantiate one of the benchmark architectures with train-from-scratch initialization."""
@@ -81,6 +82,7 @@ def build_model(
             use_ca=use_ca,
             ca_stages=tuple(ca_stages),
             ca_mode=ca_mode,
+            deploy=deploy,
         )
 
     if key == "resnet18":

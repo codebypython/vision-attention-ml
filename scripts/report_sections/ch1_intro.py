@@ -65,17 +65,7 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
     doc.add_heading("1.3. Mục tiêu Nghiên cứu và Hợp đồng Công bằng 4 Thành viên", level=2)
     add_body_p(
         doc,
-        "Để khắc phục triệt để bốn khoảng trống trên và đảm bảo mỗi thành viên trong nhóm làm chủ hoàn toàn một họ kiến trúc độc lập, Nhóm 6 thiết lập bốn mục tiêu nghiên cứu cụ thể và khóa cứng Hợp đồng Công bằng (Fairness Contract) cho toàn bộ đề tài:",
-    )
-    add_callout_box(
-        doc,
-        "HỢP ĐỒNG CÔNG BẰNG (FAIRNESS CONTRACT) ÁP DỤNG CHO CẢ 4 THÀNH VIÊN",
-        [
-            "• Dữ liệu & Tiền xử lý thống nhất: Toàn bộ 4 mô hình dùng chung gói dữ liệu roi224-v1.0.0 (2.850 ROI gốc từ NEU-DET + Severstal + X-SDD, 6.600 ảnh train_aug), chế độ 3 kênh fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel], chuẩn hóa ImageNet mean/std và khóa SHA256 chống rò rỉ.",
-            "• Huấn luyện từ đầu đồng nhất (Scratch Training): weights=None (khởi tạo Kaiming He), không dùng trọng số pretrained ImageNet nhằm đo lường đúng thiên kiến quy nạp của từng kiến trúc trên ảnh kim loại.",
-            "• Siêu tham số cố định: 80 epoch đầy đủ (early_stopping_patience = 0), batch_size = 32, AdamW (lr = 1e-3, weight_decay = 5e-4), 5-epoch Linear Warmup + Cosine Annealing (eta_min = 1e-5), label_smoothing = 0.05, grad_clip_norm = 2.0.",
-            "• Đa hạt giống & Đo cùng phần cứng: Mọi mô hình đều chạy độc lập 3 seeds (42, 123, 2026) và được đánh giá chéo lại toàn bộ 21 checkpoint trên cùng máy NVIDIA RTX 3050 (kèm tham chiếu Tesla T4) bằng một kịch bản duy nhất.",
-        ],
+        "Để khắc phục triệt để bốn khoảng trống trên và đảm bảo mỗi thành viên trong nhóm làm chủ hoàn toàn một họ kiến trúc độc lập, Nhóm 6 thiết lập bốn mục tiêu nghiên cứu cụ thể và khóa cứng Hợp đồng Công bằng (Fairness Contract) cho toàn bộ đề tài (dùng chung gói dữ liệu roi224-v1.0.0 với 2.850 ROI gốc, chế độ fusion_3ch chuẩn hóa Z-score, huấn luyện từ đầu weights=None đủ 80 epoch, batch_size=32, AdamW lr=1e-3, wd=5e-4, 5-epoch warmup + Cosine Annealing, label_smoothing=0.05 và 3 hạt giống 42, 123, 2026 trên nền tảng Kaggle/Colab Tesla T4):",
     )
     add_body_p(
         doc,
@@ -102,8 +92,8 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
         ["Đối tượng phân loại", "6 lớp khuyết tật thép cán nóng: crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches (ROI 224 x 224 px)."],
         ["Nguồn dữ liệu", "NEU-DET (1.800 ảnh), Severstal Steel (700 ROI đơn nhãn cho 4 lớp), X-SDD (350 ROI cho 2 lớp) -> 2.850 ROI gốc (475/lớp)."],
         ["Phân chia tập mẫu", "train_aug (6.600), val (342), test_neu_clean (360), test_enriched (210), test_blur (720: 7px+11px), test_glare (360)."],
-        ["4 Mô hình chính thức", "ResNet-18 (Ngọc), EfficientNet-B0 (Huyền), MobileViT-S (Châu Anh), CA-MS-MobileNetV2 v2 V2-D (Kiên)."],
-        ["3 Baseline nội bộ", "MobileNetV2, CBAM-MobileNetV2, CA-MS-MobileNetV2 v1 (nhóm nghiên cứu nguồn để kiểm chứng chuỗi tiến hóa kiến trúc)."],
+        ["5 Mô hình đối chứng", "MobileNetV2 (Baseline gốc) + 4 mô hình chính thức: ResNet-18 (Ngọc), EfficientNet-B0 (Huyền), MobileViT-S (Châu Anh), CA-MS v2 V2-D (Kiên)."],
+        ["Ablation nội bộ CA-MS", "CBAM-MobileNetV2 & CA-MS-MobileNetV2 v1 (chỉ dùng trong Mục 3.6 để kiểm chứng tiến hóa kiến trúc lên V2-D)."],
         ["Phương pháp kiểm chứng", "Đánh giá 3 seeds (Mean +/- Std, ddof=1), OvR ROC-AUC/PR-AP, McNemar exact test, Paired Bootstrap 95% CI (B=2000), t-SNE, Grad-CAM."],
     ]
     add_styled_table(
@@ -131,5 +121,5 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
     )
     add_body_p(
         doc,
-        "Bố cục phần còn lại của báo cáo gồm 3 chương: Chương 2 trình bày cơ sở dữ liệu đa nguồn, tiền xử lý 3 kênh miền, thiết kế toán học và cấu trúc chi tiết của cả 4 họ kiến trúc cùng giao thức tối ưu hóa; Chương 3 báo cáo toàn bộ kết quả thực nghiệm đối chứng công bằng trên 21 checkpoint, phân tích sâu từng mô hình theo cấu trúc đối xứng, kiểm định thống kê bắt cặp và giải thích XAI; Chương 4 tổng kết đóng góp, phân tích hạn chế và đề xuất hướng phát triển tiếp theo.",
+        "Bố cục phần còn lại của báo cáo gồm 3 chương: Chương 2 trình bày cơ sở dữ liệu đa nguồn, tiền xử lý 3 kênh miền, thiết kế toán học và cấu trúc chi tiết của cả 4 họ kiến trúc cùng giao thức tối ưu hóa; Chương 3 báo cáo toàn bộ kết quả thực nghiệm đối chứng công bằng 5 mô hình (15 checkpoint chính thức + 6 checkpoint ablation nội bộ nhánh CA-MS ở Mục 3.6), phân tích sâu từng mô hình theo cấu trúc đối xứng, kiểm định thống kê bắt cặp và giải thích XAI; Chương 4 tổng kết đóng góp, phân tích hạn chế và đề xuất hướng phát triển tiếp theo.",
     )

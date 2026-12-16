@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660">
+<defs>
+  <style>
+    .t { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #0F172A; }
+    .sub { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #334155; }
+    .mono { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1E293B; }
+    .bold { font-weight: 700; }
+    .semi { font-weight: 600; }
+  </style>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1F5A8A"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0F766E"/>
+  </marker>
+  <marker id="arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#B45309"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#A62C5B"/>
+  </marker>
+  <marker id="arr-plum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6B4C7A"/>
+  </marker>
+</defs>
+<rect width="1240" height="660" fill="#FFFFFF"/>
+<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#B45309">Kiến trúc Họ Lai CNN-Transformer: MobileViT-S (Lê Nguyễn Châu Anh)</text>
+<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Kết hợp MobileNetV2 (MV2) trích xuất đặc trưng cục bộ với khối Unfold -&gt; MHSA -&gt; Fold học ngữ cảnh toàn cục</text>
+<rect x="18" y="66" width="420" height="576" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="228.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#B45309">(a) Luồng vĩ mô MobileViT-S</text>
+<path d="M 34 104 L 422 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="42" y="114" width="372" height="44" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+<text x="228" y="132.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F172A">Đầu vào [B, 3, 224, 224]</text>
+<text x="228" y="149.0" font-size="9.5" text-anchor="middle" class="sub">Biểu diễn fusion_3ch (Z-score)</text>
+<rect x="42" y="180" width="372" height="46" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="199.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Stem: Conv 3x3 s=2 + BN + SiLU</text>
+<text x="228" y="216.0" font-size="9.5" text-anchor="middle" class="sub">[16 x 112 x 112] | 464 tham số (0.01%)</text>
+<rect x="42" y="248" width="372" height="48" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="268.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Stage 1-2: MV2 Bottleneck (x1, x3)</text>
+<text x="228" y="285.0" font-size="9.5" text-anchor="middle" class="sub">[32 x 112^2 -&gt; 64 x 56^2] | 1.83% tham số</text>
+<rect x="42" y="318" width="372" height="52" rx="7" fill="#FFF7ED" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="340.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Stage 3: MV2 s=2 + MobileViT-1</text>
+<text x="228" y="357.0" font-size="9.5" text-anchor="middle" class="sub">[96 x 28 x 28] | d=144, L=2 | 13.29%</text>
+<rect x="42" y="392" width="372" height="52" rx="7" fill="#FFF7ED" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="414.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Stage 4: MV2 s=2 + MobileViT-2</text>
+<text x="228" y="431.0" font-size="9.5" text-anchor="middle" class="sub">[128 x 14 x 14] | d=192, L=4 | 35.86%</text>
+<rect x="42" y="466" width="372" height="52" rx="7" fill="#FFEDD5" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="488.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Stage 5: MV2 s=2 + MobileViT-3</text>
+<text x="228" y="505.0" font-size="9.5" text-anchor="middle" class="sub">[160 x 7 x 7] | d=240, L=3 | 46.83%</text>
+<rect x="42" y="540" width="372" height="50" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
+<text x="228" y="561.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Conv 1x1 [640 x 7 x 7] + GAP + Linear</text>
+<text x="228" y="578.0" font-size="9.5" text-anchor="middle" class="sub">107,526 tham số (2.18%) -&gt; 6 lớp</text>
+<path d="M 228 158 L 228 180" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<path d="M 228 226 L 228 248" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<path d="M 228 296 L 228 318" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<path d="M 228 370 L 228 392" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<path d="M 228 444 L 228 466" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<path d="M 228 518 L 228 540" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<rect x="456" y="66" width="430" height="576" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="671.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#B45309">(b) Giải phẫu khối MobileViT Block</text>
+<path d="M 472 104 L 870 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="560" y="114" width="220" height="36" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+<text x="670" y="136" font-size="10.5" text-anchor="middle" class="t bold">Đầu vào X [B, C, H, W]</text>
+<path d="M 670 150 L 670 172" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<rect x="534" y="174" width="272" height="44" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="670" y="193" font-size="10.3" text-anchor="middle" class="t bold" fill="#B45309">Biểu diễn cục bộ (Local Rep)</text>
+<text x="670" y="210" font-size="9.6" text-anchor="middle" class="sub">Conv 3x3 (C-&gt;C) -&gt; Conv 1x1 (C-&gt;d)</text>
+<path d="M 670 218 L 670 238" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<rect x="534" y="240" width="272" height="40" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="670" y="258" font-size="10.3" text-anchor="middle" class="t bold" fill="#214E6E">Unfold (Patch P = 2x2)</text>
+<text x="670" y="273" font-size="9.4" text-anchor="middle" class="mono">Biến đổi thành chuỗi [B, 4, N, d]</text>
+<path d="M 670 280 L 670 302" fill="none" stroke="#1F5A8A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+<rect x="526" y="304" width="288" height="92" rx="8" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="670" y="323" font-size="10.4" text-anchor="middle" class="t bold" fill="#214E6E">L lớp Transformer Encoder (L=2,4,3)</text>
+<rect x="542" y="333" width="256" height="24" rx="5" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.0"/>
+<text x="670" y="349" font-size="9.6" text-anchor="middle" class="sub semi">LayerNorm -&gt; MHSA (4-Head) + Skip</text>
+<rect x="542" y="363" width="256" height="24" rx="5" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.0"/>
+<text x="670" y="379" font-size="9.6" text-anchor="middle" class="sub semi">LayerNorm -&gt; FFN (SiLU) + Skip</text>
+<path d="M 670 396 L 670 416" fill="none" stroke="#1F5A8A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+<rect x="534" y="418" width="272" height="38" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="670" y="441" font-size="10.2" text-anchor="middle" class="t bold" fill="#214E6E">Fold (2x2) -&gt; Conv 1x1 (d -&gt; C)</text>
+<path d="M 670 456 L 670 480" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<circle cx="670" cy="496" r="15" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+<text x="670" y="500.8" font-size="14" text-anchor="middle" class="t bold" fill="#B45309">||</text>
+<text x="756" y="500" font-size="9.8" text-anchor="middle" class="mono">Concat [2C, H, W]</text>
+<path d="M 670 511 L 670 534" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-ochre)"/>
+<rect x="534" y="536" width="272" height="42" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
+<text x="670" y="555" font-size="10.4" text-anchor="middle" class="t bold" fill="#0D736D">Fusion Conv 3x3 (2C -&gt; C)</text>
+<text x="670" y="571" font-size="9.5" text-anchor="middle" class="sub">Đầu ra Y [B, C, H, W]</text>
+<path d="M 560 132 L 490 132 L 490 496 L 655 496" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+<text x="480" y="320" font-size="9.8" text-anchor="middle" class="sub semi" transform="rotate(-90 480 320)">Nhánh tắt đặc trưng gốc X [C,H,W]</text>
+<rect x="904" y="66" width="318" height="576" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1063.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#B45309">(c) Tài nguyên &amp; Đặc trưng quy nạp</text>
+<path d="M 920 104 L 1206 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="920" y="120" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="141" font-size="10.5" text-anchor="start" class="sub semi">Tổng số tham số</text>
+<text x="1194" y="141" font-size="10.8" text-anchor="end" class="t bold" fill="#B45309">4.929M</text>
+<rect x="920" y="162" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="183" font-size="10.5" text-anchor="start" class="sub semi">Chi phí tính toán (MACs)</text>
+<text x="1194" y="183" font-size="10.8" text-anchor="end" class="t bold" fill="#B45309">1.420G</text>
+<rect x="920" y="204" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="225" font-size="10.5" text-anchor="start" class="sub semi">Dung lượng checkpoint</text>
+<text x="1194" y="225" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">18.99 MB</text>
+<rect x="920" y="246" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="267" font-size="10.5" text-anchor="start" class="sub semi">Nền tảng huấn luyện</text>
+<text x="1194" y="267" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">Colab / Kaggle T4</text>
+<rect x="920" y="288" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="309" font-size="10.5" text-anchor="start" class="sub semi">Cấu hình Transformer</text>
+<text x="1194" y="309" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">d=[144,192,240], L=[2,4,3]</text>
+<rect x="920" y="330" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="351" font-size="10.5" text-anchor="start" class="sub semi">Test_NEU_Clean (3 seeds)</text>
+<text x="1194" y="351" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">98.70 +/- 0.34%</text>
+<rect x="920" y="372" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="393" font-size="10.5" text-anchor="start" class="sub semi">Test_Enriched (3 seeds)</text>
+<text x="1194" y="393" font-size="10.8" text-anchor="end" class="t bold" fill="#A62C5B">80.22 +/- 2.23%</text>
+<rect x="920" y="414" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="932" y="435" font-size="10.5" text-anchor="start" class="sub semi">Test_Blur (3 seeds)</text>
+<text x="1194" y="435" font-size="10.8" text-anchor="end" class="t bold" fill="#A62C5B">53.97 +/- 5.56%</text>
+<rect x="920" y="474" width="286" height="152" rx="8" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="1063" y="498" font-size="11.5" text-anchor="middle" class="t bold" fill="#B45309">Phân tích Thực nghiệm</text>
+<text x="934" y="522" font-size="10.0" text-anchor="start" class="sub">• Cơ chế tự chú ý MHSA thiếu thiên</text>
+<text x="934" y="540" font-size="10.0" text-anchor="start" class="sub">  kiến dịch bất biến của CNN.</text>
+<text x="934" y="562" font-size="10.0" text-anchor="start" class="sub">• Khi huấn luyện từ đầu (6,600 mẫu),</text>
+<text x="934" y="580" font-size="10.0" text-anchor="start" class="sub">  mô hình suy giảm mạnh nhất ngoài</text>
+<text x="934" y="598" font-size="10.0" text-anchor="start" class="t bold" fill="#A62C5B">  miền (80.22%) và dưới Blur (53.97%).</text>
+</svg>

@@ -58,6 +58,7 @@ class CA_MS_V2_InvertedResidual(nn.Module):
         use_blurpool: bool = True,
         use_rep_ms: bool = True,
         use_ca: bool = True,
+        deploy: bool = False,
     ) -> None:
         super().__init__()
         if stride not in (1, 2):
@@ -69,6 +70,7 @@ class CA_MS_V2_InvertedResidual(nn.Module):
         self.use_blurpool = bool(use_blurpool)
         self.use_rep_ms = bool(use_rep_ms)
         self.use_ca = bool(use_ca)
+        self.deploy = bool(deploy)
 
         self.expand: nn.Module = (
             ConvBNReLU(inp, self.hidden_dim, kernel_size=1)
@@ -81,7 +83,7 @@ class CA_MS_V2_InvertedResidual(nn.Module):
             dw_layer: nn.Module = RepMSDW(
                 self.hidden_dim,
                 stride=dw_stride,
-                deploy=False,
+                deploy=self.deploy,
                 use_activation=True,
             )
         else:
@@ -138,6 +140,7 @@ class CAMSMobileNetV2V2(nn.Module):
         use_ca: bool = True,
         ca_stages: tuple[int, ...] | list[int] = (4, 5, 6),
         ca_mode: str = "all_blocks",
+        deploy: bool = False,
     ) -> None:
         super().__init__()
         num_stages = len(INVERTED_RESIDUAL_SETTING)
@@ -160,6 +163,7 @@ class CAMSMobileNetV2V2(nn.Module):
         self.ca_stages = ca_tuple
         self.ca_mode = ca_mode
         self.last_channel = int(fixed_last_channel)
+        self.deploy = bool(deploy)
 
         input_channel = _make_divisible(32 * self.width_mult, 8)
         if self.use_blurpool:
@@ -198,6 +202,7 @@ class CAMSMobileNetV2V2(nn.Module):
                         use_blurpool=self.use_blurpool,
                         use_rep_ms=block_rep_ms,
                         use_ca=block_ca,
+                        deploy=self.deploy,
                     )
                 )
                 input_channel = output_channel
@@ -230,6 +235,9 @@ class CAMSMobileNetV2V2(nn.Module):
         for module in self.modules():
             if isinstance(module, RepMSDW):
                 module.switch_to_deploy()
+            elif isinstance(module, CA_MS_V2_InvertedResidual):
+                module.deploy = True
+        self.deploy = True
         return self
 
 

@@ -302,6 +302,33 @@ class TestCAMSV2Contracts(unittest.TestCase):
             log_text = buf.getvalue()
             self.assertIn("[ep 01/02]", log_text)
             self.assertIn("[ep 02/02]", log_text)
+
+            # Verify deploy=True single-branch checkpoint export and reload roundtrip.
+            import copy
+
+            deploy_model = copy.deepcopy(reloaded).eval().switch_to_deploy()
+            self.assertTrue(deploy_model.deploy)
+            deploy_ckpt_path = save_dir / "v2_deploy_roundtrip.pth"
+            torch.save(
+                {
+                    "model_name": raw_ckpt["model_name"],
+                    "model_kwargs": {**raw_ckpt["model_kwargs"], "deploy": True},
+                    "deploy": True,
+                    "norm_mean": raw_ckpt["norm_mean"],
+                    "norm_std": raw_ckpt["norm_std"],
+                    "model_state_dict": deploy_model.state_dict(),
+                },
+                deploy_ckpt_path,
+            )
+            reloaded_deploy, reloaded_deploy_ckpt = load_model_from_checkpoint(deploy_ckpt_path, device="cpu")
+            self.assertTrue(bool(reloaded_deploy_ckpt.get("deploy", False)))
+            self.assertTrue(getattr(reloaded_deploy, "deploy", False))
+            with torch.no_grad():
+                deploy_diff = float((reloaded_deploy(probe) - orig(probe)).abs().max().item())
+            self.assertLess(deploy_diff, 1e-5)
+            deploy_params = sum(p.numel() for p in reloaded_deploy.parameters())
+            train_params = sum(p.numel() for p in orig.parameters())
+            self.assertLess(deploy_params, train_params)
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 

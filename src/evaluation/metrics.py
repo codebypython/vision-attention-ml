@@ -72,6 +72,10 @@ def load_model_from_checkpoint(
     model_kwargs = dict(ckpt.get("model_kwargs") or {})
     if "ca_stages" in model_kwargs and model_kwargs["ca_stages"] is not None:
         model_kwargs["ca_stages"] = tuple(int(s) for s in model_kwargs["ca_stages"])
+    if "rep_ms_stages" in model_kwargs and model_kwargs["rep_ms_stages"] is not None:
+        model_kwargs["rep_ms_stages"] = tuple(int(s) for s in model_kwargs["rep_ms_stages"])
+    if bool(ckpt.get("deploy", False)):
+        model_kwargs["deploy"] = True
 
     model = build_model(model_name, **model_kwargs)
     model.load_state_dict(ckpt["model_state_dict"], strict=True)

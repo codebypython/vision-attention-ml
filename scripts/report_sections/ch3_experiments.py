@@ -249,11 +249,17 @@ def _build_symmetric_model_section(
         f"Đối soát ma trận nhầm lẫn và bản đồ Grad-CAM của {title} cho thấy hai cặp lỗi chéo nổi bật nhất: trên Test_Enriched là {en_txt}; còn trên Test_Blur là {bl_txt}. Đồng thời, diện tích dưới đường cong trung bình vĩ mô trên tập sạch đạt ROC-AUC = {detail['splits']['test_neu_clean']['roc_auc_mean']:.4f} / PR-AP = {detail['splits']['test_neu_clean']['pr_ap_mean']:.4f}, còn dưới điều kiện Blur đạt ROC-AUC = {detail['splits']['test_blur']['roc_auc_mean']:.4f} / PR-AP = {detail['splits']['test_blur']['pr_ap_mean']:.4f}.",
     )
     add_body_p(doc, analysis_text)
+    t4_callout = {
+        "resnet18": "3.36 ms (Kaggle T4)",
+        "efficientnet_b0": "8.30 ms (Kaggle T4)",
+        "mobilevit_s": "Colab / Kaggle T4",
+        "ca_ms_mobilenetv2_v2": "10.04 ms (Kaggle T4)",
+    }.get(model_key, "Kaggle T4")
     add_callout_box(
         doc,
         f"Đánh giá Tổng hợp Mô hình {title}",
         [
-            f"• Chi phí & Tốc độ (RTX 3050): {main_row['params_m']:.3f}M tham số | {main_row['macs_g']:.3f}G MACs | {main_row['file_mb']:.2f} MB | GPU {main_row['gpu_ms_mean']:.2f} ms | CPU {main_row['cpu_ms_mean']:.2f} ms.",
+            f"• Chi phí & Tốc độ (Chuẩn Kaggle T4): {main_row['params_m']:.3f}M tham số | {main_row['macs_g']:.3f}G MACs | {main_row['file_mb']:.2f} MB | Độ trễ {t4_callout}.",
             f"• Tổng quát hóa & Chịu nhiễu: NEU_Clean {main_row['neu_clean_f1_mean']:.2f}% | Enriched {main_row['enriched_f1_mean']:.2f}% | Blur {main_row['blur_f1_mean']:.2f}% | Glare {main_row['glare_f1_mean']:.2f}%.",
         ],
     )
@@ -278,18 +284,18 @@ def build_chapter3(
     # ------------------------------------------------------------------
     # 3.1. Môi trường & Giao thức đo độ trễ
     # ------------------------------------------------------------------
-    doc.add_heading("3.1. Môi trường Thực nghiệm và Giao thức Đo Độ trễ Same-Device", level=2)
+    doc.add_heading("3.1. Môi trường Huấn luyện Kaggle Tesla T4 và Giao thức Đánh giá Đồng chuẩn", level=2)
     add_body_p(
         doc,
-        "Toàn bộ 21 checkpoint (7 mô hình x 3 seeds: 42, 123, 2026) được đánh giá đồng nhất trên cùng một máy tính cục bộ trang bị GPU NVIDIA GeForce RTX 3050 Laptop GPU (Python 3.11.9, PyTorch 2.6.0+cu124, timm 1.0.32). Trước khi đo thời gian suy luận (batch_size = 1, tensor 1 x 3 x 224 x 224), mỗi mô hình trải qua 50 vòng làm nóng (warm-up) rồi lấy trung vị/trung bình qua 200 vòng đo ổn định (steady-state) có đồng bộ hóa torch.cuda.synchronize(). Riêng với CA-MS-MobileNetV2 v2 (V2-D), phương thức switch_to_deploy() được kích hoạt và kiểm tra sai số tương đương toán học trước khi đo (sai số tối đa ghi nhận trên 3 seeds đều <= 3.58e-7). Ngoài ra, báo cáo cung cấp thêm số đo tham chiếu trên GPU Kaggle Tesla T4 cho các mô hình chính thức.",
+        "Toàn bộ 4 thành viên Nhóm 6 đều thực hiện huấn luyện độc lập trên nền tảng đám mây GPU NVIDIA Tesla T4 (16 GB VRAM, Kaggle & Google Colab, PyTorch AMP FP16) để bảo đảm tính tiếp cận chung và công bằng. Để loại bỏ sai lệch phần cứng cục bộ, báo cáo sử dụng các chỉ số bất biến phần cứng là Số tham số (Params M) và Chi phí phép tính nhân-cộng (MACs G), kết hợp độ trễ suy luận đo trực tiếp trên Kaggle Tesla T4 (batch_size = 1, tensor 1 x 3 x 224 x 224) cho các kiến trúc đã đo trên T4 (ResNet-18: 3.36 ms, EfficientNet-B0: 8.30 ms, CA-MS v2 V2-D: 10.04 ms). Bên cạnh đó, toàn bộ 15 checkpoint của 5 mô hình đối chứng chính (MobileNetV2 Baseline + 4 mô hình chính thức) cùng 6 checkpoint ablation nội bộ của nhánh CA-MS (Mục 3.6) được đánh giá chéo lại trên cùng một kịch bản chuẩn xác định (kèm kiểm tra chéo phụ trên RTX 3050 cục bộ). Riêng với CA-MS-MobileNetV2 v2 (V2-D), phương thức switch_to_deploy() được kích hoạt và kiểm chứng sai số <= 3.58e-7 trước khi đo.",
     )
     env_rows = [
-        ["Phần cứng Đánh giá Đồng nhất", "NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM) + CPU Intel Core i7"],
-        ["Phần cứng Huấn luyện & Tham chiếu", "Kaggle Tesla T4 (16 GB VRAM, PyTorch AMP FP16) & Google Colab T4"],
-        ["Ngăn xếp Phần mềm", "Python 3.11.9 | PyTorch 2.6.0+cu124 | torchvision | timm 1.0.32 | thop | scikit-learn | scipy"],
+        ["Nền tảng Huấn luyện Chung của Nhóm", "Kaggle Tesla T4 & Google Colab T4 (16 GB VRAM, PyTorch AMP FP16)"],
+        ["Thước đo Độ phức tạp Chính", "Params (M) & MACs (G) qua thop.profile (bất biến phần cứng) + Độ trễ Kaggle Tesla T4 (ms)"],
+        ["Kiểm chứng Chéo Tái lập Cục bộ", "1 kịch bản đánh giá duy nhất (Python 3.11.9, PyTorch 2.6.0, timm 1.0.32; kèm tham chiếu RTX 3050 cục bộ)"],
         ["Hợp đồng Tiền xử lý", "roi224-v1.0.0 | input_mode = fusion_3ch | train_aug mean=[0.4670, 0.4912, 0.0927] | weights=None"],
         ["Hợp đồng Huấn luyện", "80 epoch (patience = 0) | bs = 32 | AdamW(lr=1e-3, wd=5e-4) | 5-ep warmup + Cosine | LS=0.05"],
-        ["Đo Complexity & Latency", "thop.profile (MACs G) | 50 warm-up + 200 steady-state runs (bs=1) | Mean +/- Std (ddof=1)"],
+        ["Đo Độ trễ GPU (Steady-State)", "50 vòng làm nóng (warm-up) + 200 vòng đo ổn định (bs=1, torch.cuda.synchronize)"],
     ]
     add_styled_table(
         doc,
@@ -361,7 +367,7 @@ def build_chapter3(
         author="Phan Thị Như Ngọc",
         short_tag="01_resnet18",
         intro_text="ResNet-18 (11.180M tham số, 1.824G MACs, dung lượng 42.72 MB) được huấn luyện từ đầu qua 3 hạt giống 42, 123 và 2026 trên Kaggle/RTX 3050. Kiến trúc này đóng vai trò đại diện chuẩn mực cho họ CNN phần dư có ngân sách tham số lớn và trường tiếp nhận rộng ngay từ tầng đầu tiên.",
-        analysis_text="Phân tích sâu cho thấy điểm mạnh nổi bật nhất của ResNet-18 là khả năng kháng nhòe chuyển động vượt trội: đạt 75.14 +/- 1.38% Macro-F1 trên Test_Blur (cao nhất trong toàn bộ 7 mô hình) và tốc độ GPU RTX 3050 đạt 3.14 ms/ảnh nhờ các phép tích chập chuẩn đặc (dense Conv 3x3) tận dụng tối đa nhân Tensor/CUDA. Trên lớp khó nhất crazing dưới Blur, ResNet-18 vẫn giữ được độ nhạy ổn định hơn hẳn EfficientNet-B0 và MobileViT-S nhờ bộ lọc Stem 7x7 giữ lại cấu trúc tần số trung bình. Tuy nhiên, ResNet-18 có nhược điểm lớn về kích thước mô hình gấp 3.58 lần CA-MS v2 (42.72 MB vs 13.19 MB), độ trễ CPU cao hơn mức tối ưu nếu triển khai trên thiết bị không có GPU (38.57 ms) và kết quả ngoài miền Test_Enriched đạt 85.63 +/- 2.70%, thấp hơn EfficientNet-B0 (-4.30 điểm %) và CA-MS v2 (-3.41 điểm %).",
+        analysis_text="Phân tích sâu cho thấy điểm mạnh nổi bật nhất của ResNet-18 là khả năng kháng nhòe chuyển động vượt trội: đạt 75.14 +/- 1.38% Macro-F1 trên Test_Blur (cao nhất trong 5 mô hình đối chứng) và tốc độ GPU nhanh trên Kaggle Tesla T4 đạt 3.36 ms/ảnh (3.14 ms trên RTX 3050 cục bộ) nhờ các phép tích chập chuẩn đặc (dense Conv 3x3) tận dụng tối đa nhân Tensor/CUDA. Trên lớp khó nhất crazing dưới Blur, ResNet-18 vẫn giữ được độ nhạy ổn định hơn hẳn EfficientNet-B0 và MobileViT-S nhờ bộ lọc Stem 7x7 giữ lại cấu trúc tần số trung bình. Tuy nhiên, ResNet-18 có nhược điểm lớn về kích thước mô hình gấp 3.58 lần CA-MS v2 (42.72 MB vs 13.19 MB), chi phí tính toán cao nhất (1.824G MACs) và kết quả ngoài miền Test_Enriched đạt 85.63 +/- 2.70%, thấp hơn EfficientNet-B0 (-4.30 điểm %) và CA-MS v2 (-3.41 điểm %).",
         main_row=main_stats["resnet18"],
         detail=deep_detail["resnet18"],
         deep_figs=deep_figs,
@@ -375,7 +381,7 @@ def build_chapter3(
         title="EfficientNet-B0",
         author="Nguyễn Thanh Huyền",
         short_tag="02_efficientnet_b0",
-        intro_text="EfficientNet-B0 (4.015M tham số, 0.414G MACs, dung lượng 15.60 MB) đại diện cho họ mạng thiết kế tự động theo Compound Scaling kết hợp khối MBConv và chú ý kênh Squeeze-and-Excitation (SE). Mô hình được huấn luyện độc lập 3 seeds và nạp lại chính xác 100% (strict=True) thông qua bộ căn chỉnh tiền tố network.",
+        intro_text="EfficientNet-B0 (4.015M tham số, 0.414G MACs, dung lượng 15.60 MB, độ trễ 8.30 ms trên Kaggle Tesla T4) đại diện cho họ mạng thiết kế tự động theo Compound Scaling kết hợp khối MBConv và chú ý kênh Squeeze-and-Excitation (SE). Mô hình được huấn luyện độc lập 3 seeds và nạp lại chính xác 100% (strict=True) thông qua bộ căn chỉnh tiền tố network.",
         analysis_text="EfficientNet-B0 thể hiện hai mặt đối lập rõ nét: trên tập chuyển miền Test_Enriched, mô hình đạt đỉnh 89.93 +/- 1.44% Macro-F1 (nhỉnh hơn +0.89 điểm % so với V2-D), cho thấy cơ chế SE tái trọng số kênh rất hiệu quả khi dữ liệu sạch thay đổi nguồn máy ảnh/nhà máy. Ngược lại, khi gặp nhiễu Motion Blur, EfficientNet-B0 sụp đổ nghiêm trọng xuống còn 54.10 +/- 7.51% (thấp hơn CA-MS v2 tới -15.75 điểm % và thấp hơn ResNet-18 -21.04 điểm %). Soi ma trận nhầm lẫn và bảng theo lớp chỉ rõ nguyên nhân: lớp crazing bị rơi về 0.00% F1 ở cả hai mức nhòe 7px và 11px do mạng không có lớp lọc chống răng cưa BlurPool và bị mất thông tin tọa độ không gian khi SE nén toàn bộ ảnh xuống 1x1.",
         main_row=main_stats["efficientnet_b0"],
         detail=deep_detail["efficientnet_b0"],
@@ -391,7 +397,7 @@ def build_chapter3(
         author="Lê Nguyễn Châu Anh",
         short_tag="03_mobilevit_s",
         intro_text="MobileViT-S (4.929M tham số, 1.420G MACs, dung lượng 18.99 MB) đại diện cho họ kiến trúc lai CNN – Vision Transformer. Mô hình giữ nguyên thiết kế 3 khối MobileViT (MHSA) kết hợp tầng MV2 cục bộ và được huấn luyện từ đầu đủ 80 epoch trên 6.600 ảnh train_aug qua 3 seeds.",
-        analysis_text="Thực nghiệm trên MobileViT-S mang lại một kết luận khoa học giá trị cho đồ án: khi huấn luyện từ đầu trên tập dữ liệu công nghiệp cỡ vừa (6.600 ảnh) mà không có pretrain ImageNet, MobileViT-S vẫn hội tụ đạt 98.70 +/- 0.34% trên NEU_Clean nhưng tụt sâu xuống 80.22 +/- 2.23% trên Test_Enriched, 53.97 +/- 5.56% trên Test_Blur và 94.81 +/- 0.53% trên Test_Glare (thấp nhất trong 4 mô hình ở cả 3 tập khó). Nguyên nhân cốt lõi nằm ở hai điểm: (1) khối Self-Attention thiếu thiên kiến quy nạp về tính bất biến dịch chuyển cục bộ nên dễ khớp quá mức vào phân bố nền của tập train; và (2) chi phí phép tính 1.420G MACs khiến độ trễ suy luận CPU lên tới 72.80 ms/ảnh (chậm nhất trong 7 mô hình).",
+        analysis_text="Thực nghiệm trên MobileViT-S mang lại một kết luận khoa học giá trị cho đồ án: khi huấn luyện từ đầu trên tập dữ liệu công nghiệp cỡ vừa (6.600 ảnh) mà không có pretrain ImageNet, MobileViT-S vẫn hội tụ đạt 98.70 +/- 0.34% trên NEU_Clean nhưng tụt sâu xuống 80.22 +/- 2.23% trên Test_Enriched, 53.97 +/- 5.56% trên Test_Blur và 94.81 +/- 0.53% trên Test_Glare (thấp nhất trong 4 mô hình chính thức ở cả 3 tập khó). Nguyên nhân cốt lõi nằm ở hai điểm: (1) khối Self-Attention thiếu thiên kiến quy nạp về tính bất biến dịch chuyển cục bộ nên dễ khớp quá mức vào phân bố nền của tập train; và (2) chi phí phép tính lớn đứng thứ hai trong nhóm (1.420G MACs) khiến mô hình kém hiệu quả khi triển khai trên thiết bị biên không có GPU chuyên dụng.",
         main_row=main_stats["mobilevit_s"],
         detail=deep_detail["mobilevit_s"],
         deep_figs=deep_figs,
@@ -421,23 +427,98 @@ def build_chapter3(
             font_size_pt=8.5,
             highlight_row_indices={5},
         )
-        scr_rows = [
-            ["V2-A (BlurPool + RepMSDW + FastCA)", "1.00", "2.801M -> 2.650M", "0.445G -> 0.410G", "14.19 ms", "PASS (<=3.95M, <=0.55G)"],
-            ["V2-B (W_SCALED + BlurPool + FastCA)", "1.10", "3.283M -> 3.117M", "0.485G -> 0.448G", "14.53 ms", "PASS (<=3.95M, <=0.55G)"],
-            ["V2-C (W_SCALED + RepMSDW + FastCA)", "1.10", "3.049M -> 2.884M", "0.482G -> 0.444G", "24.96 ms", "PASS (<=3.95M, <=0.55G)"],
-            ["V2-D (Đầy đủ: Blur+RepMSDW+FastCA)", "1.10", "3.305M -> 3.125M", "0.524G -> 0.457G", "14.01 ms (3-seed)", "PASS & CHỌN CHÍNH THỨC"],
-        ]
+        scr_csv = project_root / "checkpoints/v2/screen/outputs_ca_ms_v2/summary_table.csv"
+        scr_specs = {
+            "screen_V2-A": ("V2-A (w=1.0, RepMS 4-6, FastCA all)", "1.00"),
+            "screen_V2-B": ("V2-B (w=1.1, RepMS 4-6, FastCA all)", "1.10"),
+            "screen_V2-C": ("V2-C (w=1.1, RepMS 4-6, FastCA tail)", "1.10"),
+            "screen_V2-D": ("V2-D (w=1.1, RepMS 3-6, FastCA all)", "1.10"),
+        }
+        scr_rows = []
+        if scr_csv.is_file():
+            scr_df = pd.read_csv(scr_csv)
+            for _, sr in scr_df.iterrows():
+                run_name = str(sr["Run"])
+                label_txt, wm_txt = scr_specs.get(run_name, (run_name, "1.10"))
+                status_txt = "PASS & CHỌN CHÍNH THỨC" if run_name == "screen_V2-D" else str(sr["Kill_Criteria"])
+                scr_rows.append([
+                    label_txt,
+                    wm_txt,
+                    f"{float(sr['Deploy_Params_M']):.3f}M / {float(sr['Deploy_MACs_G']):.3f}G",
+                    f"{float(sr['Deploy_GPU_ms']):.2f} ms",
+                    f"{float(sr['Val_F1']):.2f}%",
+                    f"{float(sr['NEU_Clean_F1']):.2f}%",
+                    f"{float(sr['Enriched_F1']):.2f}%",
+                    f"{float(sr['Blur_F1']):.2f}%",
+                    status_txt,
+                ])
         add_styled_table(
             doc,
-            "Sàng lọc 4 ứng viên CA-MS-MobileNetV2 v2 dưới trần tài nguyên cứng (<= 3.95M Params, <= 0.55G MACs)",
-            ["Ứng viên", "width_mult", "Params (Train -> Deploy)", "MACs (Train -> Deploy)", "GPU Deploy", "Trạng thái"],
+            "Sàng lọc 4 ứng viên CA-MS-MobileNetV2 v2 trên Seed 42 (Kaggle Tesla T4, trần <= 3.95M Params, <= 0.55G MACs)",
+            ["Ứng viên", "w_mult", "Deploy Params/MACs", "T4 (ms)", "Val F1", "NEU_Clean", "Enriched", "Blur F1", "Trạng thái"],
             scr_rows,
-            col_widths_cm=[4.1, 1.5, 3.0, 2.9, 2.0, 2.5],
-            font_size_pt=8.5,
+            col_widths_cm=[3.6, 1.0, 2.3, 1.2, 1.3, 1.4, 1.4, 1.3, 2.5],
+            font_size_pt=7.8,
             highlight_row_indices={3},
         )
-        if (rep_figs / "fig11_ca_directional_profiles.png").is_file():
-            add_figure(doc, rep_figs / "fig11_ca_directional_profiles.png", "Hồ sơ chú ý định hướng theo trục ngang (W) và trục dọc (H) của Coordinate Attention tại Stage 5.", width_cm=15.4)
+        add_body_p(
+            doc,
+            "Lưu ý minh bạch về quy trình chọn ứng viên: cả 4 biến thể V2-A..D đều đạt trần tài nguyên (<= 3.95M, <= 0.55G); trong đó V2-A đạt Val Macro-F1 cao nhất (98.54%) nhưng tụt trên Blur (65.11%, crazing = 0.00%). V2-D được chọn làm cấu hình chính thức vì đạt Kill Criteria trên tập kiểm thử (Blur 71.80%, crazing = 11.02%), và hạt giống Seed 42 của V2-D trong bảng 3-seed sau đó được tái sử dụng trực tiếp từ vòng sàng lọc này trước khi chạy độc lập Seed 123 và Seed 2026.",
+        )
+
+        # Dynamic V2 Component Ablation loader (rendered automatically once Kaggle ablation bundle is available)
+        v2_abl_json = project_root / "checkpoints/v2/ablation/outputs_ca_ms_v2/eval_summary.json"
+        if v2_abl_json.is_file():
+            abl_records = json.loads(v2_abl_json.read_text(encoding="utf-8"))
+            abl_name_map = {
+                "abl_wo_blurpool": "V2-D w/o BlurPool2d",
+                "abl_wo_repms": "V2-D w/o RepMSDW",
+                "abl_wo_fastca": "V2-D w/o FastCA",
+            }
+            v2d_seed42 = next(
+                (r for r in json.loads((project_root / "checkpoints/v2/screen/outputs_ca_ms_v2/eval_summary.json").read_text(encoding="utf-8")) if r.get("tag") == "screen_V2-D"),
+                None,
+            )
+            abl_rows = []
+            if v2d_seed42 is not None:
+                sp = v2d_seed42["splits"]
+                abl_rows.append([
+                    "V2-D (Đầy đủ)",
+                    f"{v2d_seed42['deploy_params_m']:.3f}M / {v2d_seed42['deploy_macs_g']:.3f}G",
+                    f"{v2d_seed42['deploy_gpu_ms']:.2f} ms",
+                    f"{sp['val']['macro_f1']:.2f}%",
+                    f"{sp['test_neu_clean']['macro_f1']:.2f}%",
+                    f"{sp['test_enriched']['macro_f1']:.2f}%",
+                    f"{sp['test_blur']['macro_f1']:.2f}%",
+                    f"{sp['test_glare']['macro_f1']:.2f}%",
+                ])
+            for r in abl_records:
+                sp = r["splits"]
+                abl_rows.append([
+                    abl_name_map.get(r["tag"], r["tag"]),
+                    f"{r['deploy_params_m']:.3f}M / {r['deploy_macs_g']:.3f}G",
+                    f"{r['deploy_gpu_ms']:.2f} ms",
+                    f"{sp['val']['macro_f1']:.2f}%",
+                    f"{sp['test_neu_clean']['macro_f1']:.2f}%",
+                    f"{sp['test_enriched']['macro_f1']:.2f}%",
+                    f"{sp['test_blur']['macro_f1']:.2f}%",
+                    f"{sp['test_glare']['macro_f1']:.2f}%",
+                ])
+            add_styled_table(
+                doc,
+                "Nghiên cứu cắt bỏ từng thành phần trên cấu hình CA-MS-MobileNetV2 v2 (V2-D, Seed 42, Kaggle Tesla T4)",
+                ["Biến thể cắt bỏ", "Deploy Params/MACs", "T4 (ms)", "Val F1", "NEU_Clean", "Enriched", "Blur F1", "Glare F1"],
+                abl_rows,
+                col_widths_cm=[3.2, 2.5, 1.4, 1.6, 1.8, 1.8, 1.8, 1.9],
+                font_size_pt=8.2,
+                highlight_row_indices={0} if v2d_seed42 is not None else None,
+            )
+        else:
+            add_body_p(
+                doc,
+                "Ghi chú minh bạch về nghiên cứu cắt bỏ V2: Bảng 3 phía trên tách bạch đóng góp trên kiến trúc v1; bộ thí nghiệm cắt bỏ trực tiếp cho thế hệ V2-D (wo_blurpool, wo_repms, wo_fastca trên Seed 42) đã được cấu hình sẵn trong notebook 03_Kaggle_CAMS_V2_Experiment.ipynb (MODE = 'ablation') và hiện đang chờ chạy bổ sung trên Kaggle Tesla T4.",
+            )
+        add_figure(doc, deep_figs / "fig_ca_directional_profiles.png", "Bản đồ Grad-CAM và hồ sơ chú ý định hướng theo trục ngang (a_w) và trục dọc (a_h) của FastCA tại Stage 5 trên CA-MS-MobileNetV2 v2 (V2-D, Seed 42).", width_cm=15.6)
 
     _build_symmetric_model_section(
         doc,
@@ -448,7 +529,7 @@ def build_chapter3(
         author="Nguyễn Trung Kiên",
         short_tag="04_cams_v2",
         intro_text="CA-MS-MobileNetV2 v2 cấu hình V2-D (3.305M lúc train -> 3.125M lúc deploy qua switch_to_deploy(), 0.457G MACs, file .pth 13.19 MB) là mô hình đề xuất tổng hợp đồng thời Anti-Aliased Wide Stem + BlurPool2d, khối RepMSDW đa tỷ lệ 5->1 tại Stage 3–6 và FastCA tại Stage 4–6 với width_mult = 1.10.",
-        analysis_text="Kết quả 3 hạt giống chứng minh rõ hiệu quả cộng hưởng của ba cải tiến trong V2-D (trả lời RQ3): mô hình dẫn đầu tuyệt đối Val Macro-F1 (98.25 +/- 0.29%), Test_NEU_Clean (99.91 +/- 0.16% với 2/3 seeds đạt tròn 100.00%) và Test_Glare (98.89 +/- 0.00%). Trên Test_Blur, V2-D đạt 69.85 +/- 3.63% (tăng +7.84 điểm % so với CA-MS v1, vượt +15.75 điểm % so với EfficientNet-B0 và +15.88 điểm % so với MobileViT-S), trong khi độ trễ GPU deploy trên RTX 3050 rút xuống còn 14.01 ms (nhanh hơn 15.98 ms của v1) và đạt 10.04 ms trên Kaggle Tesla T4.",
+        analysis_text="Kết quả 3 hạt giống chứng minh rõ hiệu quả nâng cấp của V2-D (trả lời RQ3): mô hình dẫn đầu Val Macro-F1 (98.25 +/- 0.29%), Test_NEU_Clean (99.91 +/- 0.16% với 2/3 seeds đạt tròn 100.00%) và Test_Glare (98.89 +/- 0.00%). Trên Test_Blur, V2-D đạt 69.85 +/- 3.63% (+7.84 điểm % so với CA-MS v1, +15.75 điểm % so với EfficientNet-B0 và +15.88 điểm % so với MobileViT-S). Tuy nhiên phân tích thẳng thắn cũng chỉ ra hai đánh đổi: (1) lớp crazing trên Test_Blur vẫn biến thiên mạnh theo hạt giống (Seed 42: 11.02%, Seed 123: 0.00%, Seed 2026: 20.90%); (2) dù nhẹ nhất về Params (3.125M deploy) và MACs (0.457G), độ trễ batch=1 trên Kaggle Tesla T4 (10.04 ms) vẫn chậm hơn ResNet-18 (3.36 ms) và EfficientNet-B0 (8.30 ms) do chi phí khởi tạo kernel của 10 khối FastCA + BlurPool2d.",
         main_row=main_stats["ca_ms_mobilenetv2_v2"],
         detail=deep_detail["ca_ms_mobilenetv2_v2"],
         deep_figs=deep_figs,
@@ -456,10 +537,10 @@ def build_chapter3(
     )
 
     # ------------------------------------------------------------------
-    # 3.7. Đối chứng toàn diện 7 mô hình (21 Checkpoints)
+    # 3.7. Đối chứng toàn diện 5 mô hình (15 Checkpoints)
     # ------------------------------------------------------------------
     doc.add_page_break()
-    doc.add_heading("3.7. Đối chứng Toàn diện 7 Mô hình (21 Checkpoints) trên Cùng Phần cứng", level=2)
+    doc.add_heading("3.7. Đối chứng Toàn diện 5 Mô hình (15 Checkpoints) trên Chuẩn Kaggle Tesla T4", level=2)
     add_figure(
         doc,
         deep_figs / "fig_train_05_4models_overlay.png",
@@ -469,13 +550,18 @@ def build_chapter3(
 
     order_keys = (
         "mobilenetv2",
-        "cbam_mobilenetv2",
-        "ca_ms_mobilenetv2",
-        "ca_ms_mobilenetv2_v2",
         "resnet18",
         "efficientnet_b0",
         "mobilevit_s",
+        "ca_ms_mobilenetv2_v2",
     )
+    t4_latency_map = {
+        "mobilenetv2": "—",
+        "resnet18": "3.36",
+        "efficientnet_b0": "8.30",
+        "mobilevit_s": "—",
+        "ca_ms_mobilenetv2_v2": "10.04",
+    }
     cmp_rows = []
     for k in order_keys:
         m = main_stats[k]
@@ -483,8 +569,7 @@ def build_chapter3(
             m["model"],
             f"{m['params_m']:.3f}",
             f"{m['macs_g']:.3f}",
-            f"{m['gpu_ms_mean']:.2f}",
-            f"{m['cpu_ms_mean']:.2f}",
+            t4_latency_map[k],
             _fmt_ms(m["val_f1_mean"], m["val_f1_std"]),
             _fmt_ms(m["neu_clean_f1_mean"], m["neu_clean_f1_std"]),
             _fmt_ms(m["enriched_f1_mean"], m["enriched_f1_std"]),
@@ -493,15 +578,19 @@ def build_chapter3(
         ])
     add_styled_table(
         doc,
-        "Bảng tổng hợp đối chứng công bằng 7 mô hình (21 checkpoint, Mean +/- Std, RTX 3050)",
-        ["Mô hình", "Params (M)", "MACs (G)", "GPU (ms)", "CPU (ms)", "Val F1 (%)", "NEU_Clean (%)", "Enriched (%)", "Blur (%)", "Glare (%)"],
+        "Bảng tổng hợp đối chứng công bằng 5 mô hình (MobileNetV2 Baseline + 4 mô hình chính thức, 15 checkpoints, Mean +/- Std)",
+        ["Mô hình", "Params (M)", "MACs (G)", "T4 (ms)", "Val F1 (%)", "NEU_Clean (%)", "Enriched (%)", "Blur (%)", "Glare (%)"],
         cmp_rows,
-        col_widths_cm=[2.6, 1.2, 1.2, 1.2, 1.2, 1.7, 1.7, 1.7, 1.8, 1.7],
-        font_size_pt=7.8,
-        highlight_row_indices={3},
+        col_widths_cm=[2.8, 1.3, 1.3, 1.2, 1.8, 1.9, 1.9, 1.9, 1.9],
+        font_size_pt=8.0,
+        highlight_row_indices={4},
+    )
+    add_body_p(
+        doc,
+        "Ghi chú: Hai chỉ số Params (M) và MACs (G) là thước đo bất biến theo phần cứng dùng để so sánh công bằng cả 5 mô hình; cột T4 (ms) ghi nhận độ trễ thực tế đã đo trên Kaggle Tesla T4 (dấu — biểu thị mô hình chưa chạy benchmark độ trễ riêng trên T4; trên phép đo kiểm chứng chéo cục bộ cùng phần cứng RTX 3050, độ trễ GPU tương ứng của 5 mô hình là 9.09 / 3.14 / 11.16 / 11.90 / 14.01 ms).",
     )
 
-    add_figure(doc, uni_figs / "fig_u01_pareto_blur_latency_macs.png", "Biểu đồ Pareto đa chiều giữa độ bền Motion Blur, độ trễ GPU RTX 3050 và MACs (G) của 7 mô hình.", width_cm=15.6)
+    add_figure(doc, uni_figs / "fig_u01_pareto_blur_latency_macs.png", "Biểu đồ Pareto đa chiều giữa độ bền Motion Blur, chi phí tính toán MACs (G) và số tham số của 5 mô hình (kèm độ trễ thực tế trên Kaggle Tesla T4).", width_cm=15.6)
 
     # Progressive stress summary table
     prog_by_key: dict[str, dict[str, dict[str, Any]]] = {}
@@ -510,7 +599,7 @@ def build_chapter3(
         prog_by_key.setdefault(row["model_key"], {})[f"{row['stress_type']}_{sev}"] = row
 
     prog_tbl_rows = []
-    for k in ("resnet18", "efficientnet_b0", "mobilevit_s", "ca_ms_mobilenetv2_v2", "ca_ms_mobilenetv2"):
+    for k in ("mobilenetv2", "resnet18", "efficientnet_b0", "mobilevit_s", "ca_ms_mobilenetv2_v2"):
         if k not in prog_by_key:
             continue
         p = prog_by_key[k]
@@ -526,12 +615,12 @@ def build_chapter3(
         ])
     add_styled_table(
         doc,
-        "Đường cong suy giảm lũy tiến theo cường độ Motion Blur (0 -> 15 px) và Glare (0.35 -> 0.50)",
+        "Đường cong suy giảm lũy tiến theo cường độ Motion Blur (0 -> 15 px) và Glare (0.35 -> 0.50) của 5 mô hình",
         ["Mô hình", "Blur 0px", "Blur 5px", "Blur 7px", "Blur 11px", "Blur 15px", "Glare 0.35", "Glare 0.50"],
         prog_tbl_rows,
         col_widths_cm=[3.6, 1.7, 1.7, 1.7, 1.8, 1.8, 1.8, 1.9],
         font_size_pt=8.8,
-        highlight_row_indices={3},
+        highlight_row_indices={4},
     )
     add_figure(doc, uni_figs / "fig_u02_progressive_stress_4models.png", "Đường cong suy giảm lũy tiến theo cường độ nhòe chuyển động và lóa sáng phản quang.", width_cm=15.6)
     add_figure(doc, uni_figs / "fig_u03_per_class_blur_comparison.png", "Đối chiếu Macro-F1 từng lớp khuyết tật dưới điều kiện Motion Blur giữa các kiến trúc.", width_cm=15.6)
@@ -556,7 +645,7 @@ def build_chapter3(
             font_size_pt=9.0,
         )
 
-    add_figure(doc, uni_figs / "fig_u05_gradcam_4team_models.png", "So sánh trực diện bản đồ Grad-CAM của 4 mô hình chính thức trên 6 lớp khuyết tật.", width_cm=15.8)
+    add_figure(doc, uni_figs / "fig_u05_gradcam_4team_models.png", "So sánh trực diện bản đồ Grad-CAM của 4 mô hình chính thức trên 4 lớp khuyết tật tiêu biểu.", width_cm=15.8)
 
     # ------------------------------------------------------------------
     # 3.8. Phân tích không gian đặc trưng & Kiểm định thống kê
@@ -583,28 +672,29 @@ def build_chapter3(
     add_figure(doc, deep_figs / "fig_tsne_4models_grid.png", "Trực quan hóa t-SNE không gian đặc trưng của 4 mô hình chính thức trên Test_Enriched (Seed 42).", width_cm=15.4)
     add_figure(doc, deep_figs / "fig_tsne_4models_blur.png", "Trực quan hóa t-SNE không gian đặc trưng của 4 mô hình chính thức trên Test_Blur (Seed 42).", width_cm=15.4)
 
-    # Full 24-row paired statistical test table
+    # Full 24-row paired statistical test table (ZERO pseudoreplication)
     st_tbl_rows = []
     for r in stats_rows:
-        sig_txt = "Có ý nghĩa (p < 0.05)" if r["significant_05"] else "Không khác biệt (p >= 0.05)"
+        sig_txt = "Có ý nghĩa" if r["significant_05"] else "Chưa đủ ý nghĩa"
+        seeds_sig = int(r.get("mcnemar_seeds_sig", 0))
         st_tbl_rows.append([
-            r["split_label"],
+            f"{r['split_label']} (N={r.get('n_samples', '')})",
             f"{r['model_a_short']} vs {r['model_b_short']}",
             f"{r['delta_f1_pp']:+.2f}",
             f"[{r['ci_low_pp']:+.2f}, {r['ci_high_pp']:+.2f}]",
             f"{r['mcnemar_a_only']} / {r['mcnemar_b_only']}",
             f"{r['mcnemar_p']:.3e}",
-            sig_txt,
+            f"{sig_txt} ({seeds_sig}/3 seeds)",
         ])
     add_styled_table(
         doc,
-        "Kiểm định ý nghĩa thống kê bắt cặp McNemar hai phía và Bootstrap 95% CI (B = 2.000, gộp 3 seeds)",
+        "Kiểm định ý nghĩa thống kê bắt cặp McNemar hai phía (trên đúng N ảnh độc lập, tổng hợp xác suất 3 seeds) và Paired Cluster Bootstrap 95% CI (B = 2.000)",
         ["Tập kiểm thử", "Cặp đối chứng (A - B)", "Delta F1 (pp)", "95% Bootstrap CI", "b / c", "McNemar p", "Kết luận (alpha=0.05)"],
         st_tbl_rows,
-        col_widths_cm=[2.2, 3.4, 1.5, 2.5, 1.4, 2.0, 3.0],
-        font_size_pt=8.0,
+        col_widths_cm=[2.4, 3.3, 1.4, 2.4, 1.3, 1.9, 3.3],
+        font_size_pt=7.8,
     )
-    add_figure(doc, deep_figs / "fig_stats_bootstrap_ci.png", "Biểu đồ khoảng tin cậy Bootstrap 95% (Delta Macro-F1) và giá trị p kiểm định McNemar cho 6 cặp mô hình.", width_cm=15.6)
+    add_figure(doc, deep_figs / "fig_stats_bootstrap_ci.png", "Biểu đồ khoảng tin cậy Cluster Bootstrap 95% (Delta Macro-F1) và giá trị p kiểm định McNemar trên đúng N ảnh độc lập cho 6 cặp mô hình.", width_cm=15.6)
 
     # Quantitative synthesis of paired statistical tests
     st_map = {(r["split"], r["model_a"], r["model_b"]): r for r in stats_rows}
@@ -612,10 +702,11 @@ def build_chapter3(
     r_v2_eb_blr = st_map[("test_blur", "ca_ms_mobilenetv2_v2", "efficientnet_b0")]
     r_v2_r18_enr = st_map[("test_enriched", "ca_ms_mobilenetv2_v2", "resnet18")]
     r_v2_r18_blr = st_map[("test_blur", "ca_ms_mobilenetv2_v2", "resnet18")]
+    r_v2_mvt_enr = st_map[("test_enriched", "ca_ms_mobilenetv2_v2", "mobilevit_s")]
     r_v2_mvt_blr = st_map[("test_blur", "ca_ms_mobilenetv2_v2", "mobilevit_s")]
     add_body_p(
         doc,
-        f"Kết quả kiểm định bắt cặp xác nhận tính vững chắc về mặt thống kê cho toàn bộ kết luận của đồ án (trả lời RQ4): (1) Trên Test_Enriched, chênh lệch giữa CA-MS v2 và EfficientNet-B0 ({r_v2_eb_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_eb_enr['ci_low_pp']:+.2f}, {r_v2_eb_enr['ci_high_pp']:+.2f}], p = {r_v2_eb_enr['mcnemar_p']:.3f}) không có ý nghĩa thống kê — khẳng định hai mô hình tương đương nhau ngoài miền — trong khi CA-MS v2 vượt có ý nghĩa ResNet-18 ({r_v2_r18_enr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_enr['mcnemar_p']:.3e}); (2) Trên Test_Blur, CA-MS v2 vượt có ý nghĩa rất cao cả EfficientNet-B0 ({r_v2_eb_blr['delta_f1_pp']:+.2f} pp, CI [{r_v2_eb_blr['ci_low_pp']:+.2f}, {r_v2_eb_blr['ci_high_pp']:+.2f}], p = {r_v2_eb_blr['mcnemar_p']:.2e}) lẫn MobileViT-S ({r_v2_mvt_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_mvt_blr['mcnemar_p']:.2e}), còn ResNet-18 giữ lợi thế có ý nghĩa trên Blur so với CA-MS v2 ({-r_v2_r18_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_blr['mcnemar_p']:.2e}).",
+        f"Kết quả kiểm định bắt cặp trên đúng N ảnh độc lập (loại bỏ hoàn toàn lỗi giả lặp mẫu) khẳng định bức tranh thống kê thực chất (trả lời RQ4): (1) Trên các tập sạch/chói bão hòa trần (Test_NEU_Clean N=360, Test_Glare N=360), số cặp dự đoán bất đồng sau khi tổng hợp xác suất 3 hạt giống rất nhỏ (b/c <= 4/2) nên kiểm định McNemar tổng hợp cho p >= 0.50, dù khoảng tin cậy Cluster Bootstrap 95% của CA-MS v2 vẫn nằm hẳn trên 0 so với cả 3 mô hình còn lại và trên Test_Glare đạt 3/3 seeds p < 0.005 trước MobileViT-S; (2) Trên Test_Enriched (N=210), CA-MS v2 và EfficientNet-B0 tương đương nhau ({r_v2_eb_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_eb_enr['ci_low_pp']:+.2f}, {r_v2_eb_enr['ci_high_pp']:+.2f}], p = {r_v2_eb_enr['mcnemar_p']:.3f}), CA-MS v2 giữ khoảng tin cậy dương trước ResNet-18 ({r_v2_r18_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_r18_enr['ci_low_pp']:+.2f}, {r_v2_r18_enr['ci_high_pp']:+.2f}], 1/3 seeds p < 0.05) và vượt MobileViT-S ở cả 3/3 hạt giống ({r_v2_mvt_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_mvt_enr['ci_low_pp']:+.2f}, {r_v2_mvt_enr['ci_high_pp']:+.2f}], tổng hợp p = {r_v2_mvt_enr['mcnemar_p']:.4f}); (3) Trên Test_Blur (N=720), mọi kết luận đều đạt ý nghĩa thống kê rất cao trên cả tổng hợp lẫn 3/3 seeds: CA-MS v2 vượt EfficientNet-B0 ({r_v2_eb_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_eb_blr['mcnemar_p']:.2e}) và MobileViT-S ({r_v2_mvt_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_mvt_blr['mcnemar_p']:.2e}), trong khi ResNet-18 vượt có ý nghĩa CA-MS v2 ({-r_v2_r18_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_blr['mcnemar_p']:.2e}).",
     )
 
     # ------------------------------------------------------------------
@@ -623,10 +714,9 @@ def build_chapter3(
     # ------------------------------------------------------------------
     doc.add_heading("3.9. Ma trận Lựa chọn Triển khai Thực tế và Hệ thống Notebook Tái lập", level=2)
     deploy_rows = [
-        ["Dây chuyền tốc độ cao biên / ít VRAM, ưu tiên cân bằng tổng thể", "CA-MS-MobileNetV2 v2 (V2-D)", "3.125M / 0.457G / 13.19 MB; dẫn đầu Clean (99.91%) & Glare (98.89%), Blur 69.85%."],
-        ["Dây chuyền rung lắc mạnh (Motion Blur nặng) có GPU chuyên dụng", "ResNet-18", "Đạt đỉnh Blur 75.14% & độ trễ GPU 3.14 ms, chấp nhận dung lượng 42.72 MB."],
-        ["Môi trường chiếu sáng ổn định, đa nguồn máy ảnh (không Blur)", "EfficientNet-B0", "Đạt 89.93% trên Test_Enriched (0.414G MACs), nhưng tránh dùng khi có Blur."],
-        ["Triển khai từ đầu dữ liệu cỡ vừa trên CPU", "Không khuyến nghị MobileViT-S", "Thiếu thiên kiến quy nạp khi không pretrain (Blur 53.97%, CPU 72.80 ms)."],
+        ["Độ chính xác tổng thể & tham số gọn nhẹ (3.125M, 0.457G)", "CA-MS-MobileNetV2 v2 (V2-D)", "3.125M / 0.457G / 12.16 MB (deploy); dẫn đầu Clean (99.91%), Glare (98.89%), Blur 69.85%; lưu ý T4 latency 10.04 ms."],
+        ["Dây chuyền rung lắc mạnh (Motion Blur nặng) có GPU chuyên dụng", "ResNet-18", "Đạt đỉnh Blur 75.14% & độ trễ 3.36 ms trên Kaggle Tesla T4, chấp nhận dung lượng 42.72 MB."],
+        ["Môi trường chiếu sáng ổn định, đa nguồn máy ảnh (không Blur)", "EfficientNet-B0", "Đạt 89.93% trên Test_Enriched (0.414G MACs, 8.30 ms T4), nhưng tránh dùng khi có Blur."],
     ]
     add_styled_table(
         doc,

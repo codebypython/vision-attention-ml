@@ -77,6 +77,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         font_size_pt=9.0,
         highlight_row_indices={8},
     )
+    add_figure(doc, deep_figs / "fig_arch_00_pipeline_fusion.png", "Sơ đồ tổng quan luồng dữ liệu đa nguồn, tiền xử lý 3 kênh vật lý và Hợp đồng Công bằng cho 4 họ kiến trúc.", width_cm=16.0)
 
     # ------------------------------------------------------------------
     # 2.2. Bộ dữ liệu đa nguồn chống rò rỉ
@@ -117,8 +118,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[3.2, 1.8, 2.2, 3.6, 5.2],
         font_size_pt=9.5,
     )
-    if (rep_figs / "fig01_dataset_eda.png").is_file():
-        add_figure(doc, rep_figs / "fig01_dataset_eda.png", "Phân bố mẫu đa nguồn (NEU-DET, Severstal, X-SDD) và lưới ảnh đại diện 6 lớp khuyết tật.")
+    add_figure(doc, deep_figs / "fig_data_01_eda_splits.png", "Phân bố mẫu đa nguồn (NEU-DET, Severstal, X-SDD), tăng cường Reflect-101 và quy mô 7 tập dữ liệu chuẩn hóa.", width_cm=15.8)
 
     # ------------------------------------------------------------------
     # 2.3. Tiền xử lý 3 kênh miền & Mô hình nhiễu băng chuyền
@@ -126,7 +126,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
     doc.add_heading("2.3. Tiền xử lý 3 Kênh Miền và Mô hình Hóa Nhiễu Băng chuyền", level=2)
     add_body_p(
         doc,
-        "Thay vì nhân bản ảnh xám 1 kênh thành 3 kênh giống hệt nhau (gray_3ch) gây dư thừa thông tin, hệ thống áp dụng biểu diễn hợp nhất 3 kênh miền vật lý fusion_3ch = [Grayscale | CLAHE | Bilateral + Sobel] trên từng ROI 224 x 224 px. Kênh 1 giữ nguyên phân bố cường độ sáng gốc; Kênh 2 áp dụng cân bằng biểu đồ mức xám thích nghi giới hạn tương phản (CLAHE, clipLimit = 2.0, lưới 8 x 8) phân phối lại phần vượt ngưỡng cắt T_clip đều trên L = 256 mức xám để làm nổi các vết nứt crazing tương phản yếu mà không khuếch đại quá mức nhiễu hạt; Kênh 3 lọc song phương (Bilateral Filter: d = 5, sigma_color = 50, sigma_space = 50) nhằm bảo toàn biên khuyết tật trong khi triệt tiêu nhiễu hạt bề mặt, sau đó tính độ lớn gradient Sobel 2 chiều:",
+        "Thay vì nhân bản ảnh xám 1 kênh thành 3 kênh giống hệt nhau (gray_3ch) gây dư thừa thông tin, hệ thống áp dụng biểu diễn hợp nhất 3 kênh miền vật lý fusion_3ch = [Grayscale | CLAHE | Bilateral + Sobel] trên từng ROI 224 x 224 px. Kênh 1 giữ nguyên phân bố cường độ sáng gốc; Kênh 2 áp dụng cân bằng biểu đồ mức xám thích nghi giới hạn tương phản (CLAHE, clipLimit = 2.0, lưới 8 x 8) phân phối lại phần vượt ngưỡng cắt T_clip đều trên L = 256 mức xám để làm nổi các vết nứt crazing tương phản yếu mà không khuếch đại quá mức nhiễu hạt; Kênh 3 lọc song phương (Bilateral Filter: d = 5, sigma_color = 35, sigma_space = 35) nhằm bảo toàn biên khuyết tật trong khi triệt tiêu nhiễu hạt bề mặt, sau đó tính độ lớn gradient Sobel 2 chiều:",
     )
     add_equation(
         doc,
@@ -203,8 +203,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         "2.3b",
         note="Chuẩn hóa Z-score theo thống kê thực nghiệm của tập train_aug (fusion_3ch) đồng nhất cho cả 4 mô hình.",
     )
-    if (rep_figs / "fig02_three_channel_fusion.png").is_file():
-        add_figure(doc, rep_figs / "fig02_three_channel_fusion.png", "Minh họa biểu diễn 3 kênh miền fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel] và nhiễu Stress.")
+    add_figure(doc, deep_figs / "fig_data_02_fusion_reflect.png", "Minh họa biểu diễn 3 kênh vật lý fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel] và đối chiếu phép xoay phản chiếu Reflect-101 với Zero-Padding.", width_cm=15.8)
 
     # ------------------------------------------------------------------
     # 2.4. Thiết kế chi tiết 4 họ kiến trúc đối chứng (CÔNG BẰNG 100%)
@@ -272,7 +271,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[4.2, 2.5, 3.1, 6.2],
         font_size_pt=9.2,
     )
-    add_figure(doc, deep_figs / "fig_arch_01_resnet18.png", "Sơ đồ kiến trúc mạng phần dư cổ điển ResNet-18 (11.180M tham số, 1.824G MACs).", width_cm=15.8)
+    add_figure(doc, deep_figs / "fig_arch_01_resnet18.png", "Sơ đồ kiến trúc mạng phần dư cổ điển ResNet-18 (11.180M tham số, 1.824G MACs).", width_cm=16.0)
 
     # 2.4.2 EfficientNet-B0
     doc.add_heading("2.4.2. Họ Compound-Scaled MBConv + SE: EfficientNet-B0 (Nguyễn Thanh Huyền)", level=3)
@@ -343,7 +342,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[10.2, 3.2, 2.6],
         font_size_pt=9.5,
     )
-    add_figure(doc, deep_figs / "fig_arch_02_efficientnet_b0.png", "Sơ đồ kiến trúc EfficientNet-B0 với các tầng MBConv + Squeeze-and-Excitation (4.015M tham số, 0.414G MACs).", width_cm=15.8)
+    add_figure(doc, deep_figs / "fig_arch_02_efficientnet_b0.png", "Sơ đồ kiến trúc EfficientNet-B0 với các tầng MBConv + Squeeze-and-Excitation (4.015M tham số, 0.414G MACs).", width_cm=16.0)
 
     # 2.4.3 MobileViT-S
     doc.add_heading("2.4.3. Họ Hybrid CNN – Vision Transformer: MobileViT-S (Lê Nguyễn Châu Anh)", level=3)
@@ -407,7 +406,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[10.2, 3.2, 2.6],
         font_size_pt=9.5,
     )
-    add_figure(doc, deep_figs / "fig_arch_03_mobilevit_s.png", "Sơ đồ kiến trúc lai CNN-Transformer MobileViT-S (4.929M tham số, 1.420G MACs).", width_cm=15.8)
+    add_figure(doc, deep_figs / "fig_arch_03_mobilevit_s.png", "Sơ đồ kiến trúc lai CNN-Transformer MobileViT-S (4.929M tham số, 1.420G MACs).", width_cm=16.0)
 
     # 2.4.4 CA-MS-MobileNetV2 v1 & v2 (V2-D)
     doc.add_heading("2.4.4. Họ Lightweight Attention CNN Đề xuất: CA-MS-MobileNetV2 v1 -> v2 (Nguyễn Trung Kiên)", level=3)
@@ -451,8 +450,6 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         doc,
         "Tuy CA-MS v1 đã vượt MobileNetV2 và CBAM trên tập sạch (99.45%) và Glare (98.52%), v1 vẫn vấp phải ba điểm nghẽn: (1) giảm mẫu bằng stride=2 gây răng cưa aliasing làm vỡ các vết nứt crazing mảnh; (2) chia đôi kênh 50/50 làm giảm một nửa mật độ biểu diễn ở mỗi tỷ lệ lọc; và (3) hàm Hardswish tự viết làm chậm suy luận GPU.",
     )
-    if (rep_figs / "fig03_ca_ms_architecture.png").is_file():
-        add_figure(doc, rep_figs / "fig03_ca_ms_architecture.png", "Kiến trúc CA-MS-MobileNetV2 v1 làm tiền đề nghiên cứu nâng cấp lên thế hệ v2 (V2-D).")
 
     add_body_p(
         doc,
@@ -567,7 +564,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[10.2, 3.2, 2.6],
         font_size_pt=9.5,
     )
-    add_figure(doc, deep_figs / "fig_arch_04_cams_v2.png", "Sơ đồ kiến trúc đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp BlurPool2d, RepMSDW (5 nhánh -> 1 nhánh) và FastCA.", width_cm=15.8)
+    add_figure(doc, deep_figs / "fig_arch_04_cams_v2.png", "Sơ đồ kiến trúc đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp BlurPool2d, RepMSDW (5 nhánh -> 1 nhánh) và FastCA.", width_cm=16.0)
 
     # 2.4.5 Theoretical comparison matrix
     doc.add_heading("2.4.5. Bảng Tổng hợp So sánh Lý thuyết 4 Họ Kiến trúc", level=3)
@@ -729,7 +726,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
     )
     add_body_p(
         doc,
-        "Để khẳng định chênh lệch hiệu năng giữa các cặp mô hình không phải do ngẫu nhiên, báo cáo thực hiện kiểm định phi tham số McNemar chính xác hai phía trên các mẫu dự đoán bất đồng (b: chỉ mô hình A đúng, c: chỉ mô hình B đúng) và ước lượng khoảng tin cậy 95% (Paired Bootstrap B = 2.000 lần lấy mẫu lại) cho độ lệch Delta Macro-F1. Song song đó, bản đồ giải thích Grad-CAM sử dụng trọng số gradient dòng chảy ngược tại tầng conv_head cuối cùng (retained gradient forward hook) để trực quan hóa vùng chú ý trên cả ảnh sạch và ảnh nhòe chuyển động:",
+        "Để khẳng định chênh lệch hiệu năng giữa các cặp mô hình không phải do ngẫu nhiên và tránh lỗi giả lặp thống kê (pseudoreplication) khi gộp nhiều hạt giống, báo cáo thực hiện kiểm định phi tham số McNemar chính xác hai phía trên đúng N ảnh độc lập của từng tập kiểm thử dựa trên dự đoán tổng hợp xác suất trung bình 3 hạt giống (b: chỉ mô hình A đúng, c: chỉ mô hình B đúng), kèm tỷ lệ nhất quán k/3 hạt giống đạt p < 0.05. Song song đó, khoảng tin cậy 95% của độ lệch Delta Macro-F1 được ước lượng bằng Paired Image-Level Cluster Bootstrap (B = 2.000 lần lấy mẫu lại theo đúng chỉ số ảnh độc lập). Bản đồ giải thích Grad-CAM sử dụng trọng số gradient dòng chảy ngược tại tầng conv_head cuối cùng (retained gradient forward hook) để trực quan hóa vùng chú ý trên cả ảnh sạch và ảnh nhòe chuyển động:",
     )
     add_equation(
         doc,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from itertools import combinations
@@ -282,7 +283,7 @@ def _draw_arch_diagrams(fig_dir: Path) -> None:
     ax.text(0.5, 0.94, "Kiến trúc Đề xuất CA-MS-MobileNetV2 v2 (V2-D) — 3.125M Params (Deploy) | 0.457G MACs", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#991B1B")
     top_blocks = [
         ("Đầu vào\n3x224x224\nfusion_3ch", "#E2E8F0", "#475569"),
-        ("Wide Stem\nConv 5x5 + BN\nBlurPool s=2", "#DBEAFE", "#1F4E79"),
+        ("Wide Stem\nConv 3x3 s=1\nBlurPool s=2\nDW 5x5", "#DBEAFE", "#1F4E79"),
         ("Stage 1-2\nIR (w=1.10)\nBlurPool s=2", "#F0F5FA", "#1F4E79"),
         ("Stage 3\nRepMSDW\nBlurPool s=2", "#FEE2E2", "#B91C1C"),
         ("Stage 4-6\nRepMSDW +\nFastCA (14/7)", "#FEE2E2", "#991B1B"),
@@ -513,7 +514,15 @@ def _plot_cm_roc_tsne_stats_gcam(
         plt.close(fig)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Generate deep 4-model quantitative artifacts.")
+    parser.add_argument(
+        "--stats-only",
+        action="store_true",
+        help="Recompute statistical_tests.{json,csv} only without overwriting figures_v3 plots.",
+    )
+    args = parser.parse_args(argv)
+
     out_dir = PROJECT_ROOT / "reports/unified_4models/deep_analysis"
     fig_dir = PROJECT_ROOT / "reports/unified_4models/deep_figures"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -534,15 +543,17 @@ def main() -> None:
         split_labels_ref[sk] = np.asarray(ds.labels, dtype=np.int64)
 
     # 1. Model layer profiles
-    profiles = _inspect_model_profiles()
-    (out_dir / "model_layer_profiles.json").write_text(json.dumps(profiles, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not args.stats_only:
+        profiles = _inspect_model_profiles()
+        (out_dir / "model_layer_profiles.json").write_text(json.dumps(profiles, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # 2. Evaluate all 12 official checkpoints
     per_model_detail: dict[str, Any] = {}
     detailed_csv_rows: list[dict[str, Any]] = []
     cm_agg: dict[str, dict[str, np.ndarray]] = {k: {s: np.zeros((6, 6), dtype=np.int64) for s in SPLIT_MANIFESTS} for k in OFFICIAL_KEYS}
     roc_data: dict[str, dict[str, Any]] = {}
-    pooled_preds: dict[str, dict[str, list[np.ndarray]]] = {k: {s: [] for s in SPLIT_MANIFESTS} for k in OFFICIAL_KEYS}
+    seed_preds: dict[str, dict[str, list[np.ndarray]]] = {k: {s: [] for s in SPLIT_MANIFESTS} for k in OFFICIAL_KEYS}
+    seed_probs: dict[str, dict[str, list[np.ndarray]]] = {k: {s: [] for s in SPLIT_MANIFESTS} for k in OFFICIAL_KEYS}
     seed42_preds: dict[str, dict[str, np.ndarray]] = {k: {} for k in OFFICIAL_KEYS}
     seed42_probs: dict[str, dict[str, np.ndarray]] = {k: {} for k in OFFICIAL_KEYS}
     manifold_data: dict[str, dict[str, Any]] = {s: {} for s in ("test_neu_clean", "test_enriched", "test_blur")}
@@ -584,7 +595,8 @@ def main() -> None:
                 p_cls, r_cls, f_cls, _ = precision_recall_fscore_support(lbls, preds, labels=list(range(6)), zero_division=0)
                 cm = confusion_matrix(lbls, preds, labels=list(range(6)))
                 cm_agg[key][sk] += cm
-                pooled_preds[key][sk].append(preds)
+                seed_preds[key][sk].append(preds)
+                seed_probs[key][sk].append(probs)
                 split_seed_stats[sk].append({
                     "seed": seed,
                     "acc": acc,
@@ -599,7 +611,7 @@ def main() -> None:
                 if sk == "test_blur":
                     blur_probs_all.append(probs)
                     blur_lbls_all.append(lbls)
-                if seed == 42:
+                if (not args.stats_only) and seed == 42:
                     seed42_preds[key][sk] = preds
                     seed42_probs[key][sk] = probs
                     if sk in manifold_data:
@@ -608,7 +620,7 @@ def main() -> None:
                         tsne_2d = TSNE(n_components=2, perplexity=30, random_state=42, init="pca", learning_rate="auto").fit_transform(feats)
                         manifold_data[sk][key] = {"silhouette": sil, "dbi": dbi, "tsne": tsne_2d.tolist(), "labels": lbls.tolist()}
 
-            if seed == 42:
+            if (not args.stats_only) and seed == 42:
                 g_list = []
                 for c_idx, cp, bp in rep_pairs:
                     for cond, ipath in [("clean", cp), ("blur7", bp)]:
@@ -679,17 +691,18 @@ def main() -> None:
                     "f1_std": round(float(f_arr[:, c].std(ddof=1)), 2),
                 })
 
-    (out_dir / "per_model_detailed_metrics.json").write_text(json.dumps(per_model_detail, indent=2, ensure_ascii=False), encoding="utf-8")
-    pd.DataFrame(detailed_csv_rows).to_csv(out_dir / "per_model_detailed_metrics.csv", index=False)
+    if not args.stats_only:
+        (out_dir / "per_model_detailed_metrics.json").write_text(json.dumps(per_model_detail, indent=2, ensure_ascii=False), encoding="utf-8")
+        pd.DataFrame(detailed_csv_rows).to_csv(out_dir / "per_model_detailed_metrics.csv", index=False)
 
-    # Save manifold metrics (without bulky coords in summary, keep coords in separate json)
-    manifold_summary = {
-        sk: {mk: {"silhouette": v["silhouette"], "dbi": v["dbi"]} for mk, v in mv.items()}
-        for sk, mv in manifold_data.items()
-    }
-    (out_dir / "feature_manifold_4models.json").write_text(json.dumps(manifold_summary, indent=2, ensure_ascii=False), encoding="utf-8")
+        # Save manifold metrics (without bulky coords in summary, keep coords in separate json)
+        manifold_summary = {
+            sk: {mk: {"silhouette": v["silhouette"], "dbi": v["dbi"]} for mk, v in mv.items()}
+            for sk, mv in manifold_data.items()
+        }
+        (out_dir / "feature_manifold_4models.json").write_text(json.dumps(manifold_summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 3. Statistical tests (6 pairs x 4 splits)
+    # 3. Statistical tests (6 pairs x 4 splits) — ZERO pseudoreplication over N unique images
     def _fast_macro_f1(yt: np.ndarray, yp: np.ndarray) -> float:
         cm = np.bincount(yt * 6 + yp, minlength=36).reshape(6, 6)
         tp = np.diag(cm).astype(np.float64)
@@ -702,27 +715,41 @@ def main() -> None:
     rng = np.random.default_rng(42)
     stats_rows: list[dict[str, Any]] = []
     for sk in SPLIT_MANIFESTS:
-        y_seed42 = split_labels_ref[sk]
-        y_pool = np.concatenate([y_seed42, y_seed42, y_seed42])
-        n_pool = len(y_pool)
-        boot_idx = rng.integers(0, n_pool, size=(2000, n_pool))
+        y_true = split_labels_ref[sk]
+        n_unique = len(y_true)
+        boot_idx = rng.integers(0, n_unique, size=(2000, n_unique))
         for ma, mb in combinations(("ca_ms_mobilenetv2_v2", "resnet18", "efficientnet_b0", "mobilevit_s"), 2):
-            pa = np.concatenate(pooled_preds[ma][sk])
-            pb = np.concatenate(pooled_preds[mb][sk])
-            ca = pa == y_pool
-            cb = pb == y_pool
+            preds_a_list = seed_preds[ma][sk]
+            preds_b_list = seed_preds[mb][sk]
+            ens_pa = np.mean(seed_probs[ma][sk], axis=0).argmax(axis=1)
+            ens_pb = np.mean(seed_probs[mb][sk], axis=0).argmax(axis=1)
+
+            ca = ens_pa == y_true
+            cb = ens_pb == y_true
             b_cnt = int(np.sum(ca & (~cb)))
             c_cnt = int(np.sum((~ca) & cb))
             mcn_p = float(binomtest(min(b_cnt, c_cnt), b_cnt + c_cnt, p=0.5).pvalue) if (b_cnt + c_cnt) > 0 else 1.0
 
-            f1_a = _fast_macro_f1(y_pool, pa)
-            f1_b = _fast_macro_f1(y_pool, pb)
-            delta = f1_a - f1_b
-            deltas = []
-            for b in range(2000):
-                idx = boot_idx[b]
-                yt = y_pool[idx]
-                deltas.append(_fast_macro_f1(yt, pa[idx]) - _fast_macro_f1(yt, pb[idx]))
+            per_seed_p: list[float] = []
+            for s_idx in range(len(preds_a_list)):
+                ca_s = preds_a_list[s_idx] == y_true
+                cb_s = preds_b_list[s_idx] == y_true
+                bs = int(np.sum(ca_s & (~cb_s)))
+                cs = int(np.sum((~ca_s) & cb_s))
+                ps = float(binomtest(min(bs, cs), bs + cs, p=0.5).pvalue) if (bs + cs) > 0 else 1.0
+                per_seed_p.append(round(ps, 6))
+
+            delta = float(np.mean([
+                _fast_macro_f1(y_true, pa_s) - _fast_macro_f1(y_true, pb_s)
+                for pa_s, pb_s in zip(preds_a_list, preds_b_list)
+            ]))
+            deltas = [
+                float(np.mean([
+                    _fast_macro_f1(y_true[idx], pa_s[idx]) - _fast_macro_f1(y_true[idx], pb_s[idx])
+                    for pa_s, pb_s in zip(preds_a_list, preds_b_list)
+                ]))
+                for idx in boot_idx
+            ]
             ci_lo, ci_hi = np.percentile(deltas, [2.5, 97.5])
             stats_rows.append({
                 "split": sk,
@@ -731,6 +758,7 @@ def main() -> None:
                 "model_b": mb,
                 "model_a_short": MODEL_SHORT[ma],
                 "model_b_short": MODEL_SHORT[mb],
+                "n_samples": n_unique,
                 "delta_f1_pp": round(delta, 2),
                 "ci_low_pp": round(float(ci_lo), 2),
                 "ci_high_pp": round(float(ci_hi), 2),
@@ -738,10 +766,17 @@ def main() -> None:
                 "mcnemar_b_only": c_cnt,
                 "mcnemar_p": mcn_p,
                 "significant_05": bool(mcn_p < 0.05),
+                "mcnemar_per_seed_p": per_seed_p,
+                "mcnemar_seeds_sig": int(sum(p < 0.05 for p in per_seed_p)),
+                "method": "ensemble_mcnemar_plus_image_cluster_bootstrap",
             })
 
     (out_dir / "statistical_tests.json").write_text(json.dumps(stats_rows, indent=2, ensure_ascii=False), encoding="utf-8")
     pd.DataFrame(stats_rows).to_csv(out_dir / "statistical_tests.csv", index=False)
+
+    if args.stats_only:
+        print(f"[DEEP_EVAL] --stats-only complete: wrote {len(stats_rows)} rows to {out_dir / 'statistical_tests.json'}")
+        return
 
     # 4. Generate all 24 600-DPI figures
     print("[DEEP_EVAL] Rendering 24 600-DPI figures...")

@@ -56,14 +56,6 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
         15.0,
         bold=True,
         color=NAVY_RGB,
-        space_after=8,
-    )
-    _center_p(
-        doc,
-        "Hot-Rolled Steel Surface Micro-Defect Classification on High-Speed Conveyor Belts: A Multi-Family Comparative Study and Lightweight CA-MS-MobileNetV2 v2",
-        11.5,
-        italic=True,
-        color=MUTED_RGB,
         space_after=22,
     )
 
@@ -114,7 +106,7 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
             "Nguyễn Trung Kiên\n(Lớp: 23T_Nhat1)",
             "• Thiết kế và khóa cứng pipeline trích xuất ROI đa nguồn (NEU-DET + Severstal + X-SDD, 2.850 ảnh gốc, 6.600 ảnh huấn luyện tăng cường BORDER_REFLECT_101) với MANIFEST_LOCK SHA256 chống rò rỉ.\n"
             "• Xây dựng chuỗi đối chứng nội bộ (MobileNetV2 Baseline, CBAM-MobileNetV2, CA-MS-MobileNetV2 v1) và đề xuất kiến trúc CA-MS-MobileNetV2 v2 (V2-D: BlurPool2d + RepMSDW + FastCA).\n"
-            "• Chịu trách nhiệm tích hợp Unified Same-Device Benchmark (21 checkpoint), kiểm định thống kê McNemar/Bootstrap, XAI Grad-CAM & đóng gói hồ sơ nộp bài.",
+            "• Chịu trách nhiệm tích hợp Benchmark 5 mô hình đối chứng (15 checkpoint chính thức + 6 checkpoint ablation nội bộ CA-MS), kiểm định thống kê McNemar/Bootstrap, XAI Grad-CAM & đóng gói hồ sơ nộp bài.",
             "https://github.com/codebypython/vision-attention-ml (nhánh feat/ca-ms-v2)",
         ],
         [
@@ -146,20 +138,7 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
     )
 
     # ------------------------------------------------------------------
-    # 3. LỜI CẢM ƠN
-    # ------------------------------------------------------------------
-    doc.add_heading("LỜI CẢM ƠN", level=1)
-    add_body_p(
-        doc,
-        "Nhóm 6 xin bày tỏ lòng biết ơn sâu sắc tới PGS.TS. Phạm Công Thắng, giảng viên hướng dẫn học phần Học máy và Ứng dụng tại Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng, đã tận tình định hướng phương pháp luận nghiên cứu khoa học chặt chẽ, yêu cầu tính minh bạch thực nghiệm và công bằng giữa các mô hình đối chứng.",
-    )
-    add_body_p(
-        doc,
-        "Nhóm cũng trân trọng cảm ơn cộng đồng nghiên cứu mã nguồn mở đã công bố các bộ dữ liệu chuẩn công nghiệp NEU-DET, Severstal Steel Defect Detection và X-SDD, cùng nền tảng tính toán GPU Kaggle Tesla T4 giúp nhóm hoàn tất quá trình huấn luyện độc lập 3 hạt giống cho toàn bộ các họ kiến trúc và đối chuẩn đồng nhất trên phần cứng cục bộ NVIDIA GeForce RTX 3050.",
-    )
-
-    # ------------------------------------------------------------------
-    # 4. TÓM TẮT ĐỀ TÀI
+    # 3. TÓM TẮT ĐỀ TÀI
     # ------------------------------------------------------------------
     doc.add_heading("TÓM TẮT ĐỀ TÀI", level=1)
     v2d = main_stats["ca_ms_mobilenetv2_v2"]
@@ -173,11 +152,11 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
     )
     add_body_p(
         doc,
-        "Đồ án giải quyết bài toán trên qua ba trụ cột: (1) Mở rộng dữ liệu đa nguồn chống rò rỉ từ NEU-DET, Severstal và X-SDD lên 2.850 ROI gốc (475 ảnh/lớp) và 6.600 ảnh huấn luyện tăng cường đệm phản chiếu gương, kết hợp biểu diễn 3 kênh miền fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel]; (2) Tổ chức nghiên cứu đối chứng công bằng 4 họ kiến trúc độc lập do 4 thành viên phụ trách (ResNet-18, EfficientNet-B0, MobileViT-S, CA-MS-MobileNetV2 v2) cùng 3 mốc nội bộ (tổng 21 checkpoint, 3 seeds 42, 123, 2026) trên cùng phần cứng; và (3) Đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp Anti-Aliased Wide Stem + BlurPool2d, tích chập sâu đa tỷ lệ tái tham số hóa RepMSDW (gộp đại số 5 nhánh thành 1 lớp DWConv 5x5 khi suy luận với sai số <= 3.58e-7) và FastCoordinateAttention.",
+        "Đồ án giải quyết bài toán trên qua ba trụ cột: (1) Mở rộng dữ liệu đa nguồn chống rò rỉ từ NEU-DET, Severstal và X-SDD lên 2.850 ROI gốc (475 ảnh/lớp) và 6.600 ảnh huấn luyện tăng cường đệm phản chiếu gương, kết hợp biểu diễn 3 kênh miền fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel]; (2) Tổ chức nghiên cứu đối chứng công bằng 5 mô hình (MobileNetV2 Baseline làm gốc + 4 họ kiến trúc độc lập do 4 thành viên phụ trách: ResNet-18, EfficientNet-B0, MobileViT-S, CA-MS-MobileNetV2 v2; tổng 15 checkpoint chính thức, kèm 6 checkpoint ablation nội bộ nhánh CA-MS) trên nền tảng Kaggle/Colab Tesla T4; và (3) Đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp Anti-Aliased Wide Stem + BlurPool2d, tích chập sâu đa tỷ lệ tái tham số hóa RepMSDW (gộp đại số 5 nhánh thành 1 lớp DWConv 5x5 khi suy luận với sai số <= 3.58e-7) và FastCoordinateAttention.",
     )
     add_body_p(
         doc,
-        f"Kết quả đánh giá đồng nhất trên RTX 3050 cho thấy cấu trúc đánh đổi Pareto rõ nét: CA-MS-MobileNetV2 v2 (V2-D, 3.125M tham số, 0.457G MACs, 14.01 ms GPU) dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%) và Test_Glare ({v2d['glare_f1_mean']:.2f}%), đồng thời đạt Test_Blur {v2d['blur_f1_mean']:.2f}% (tăng +7.84 điểm phần trăm so với CA-MS v1 và vượt +15.75 đến +15.88 điểm phần trăm so với EfficientNet-B0 và MobileViT-S). ResNet-18 (11.180M, 1.824G MACs, 3.14 ms) dẫn đầu khả năng kháng nhòe ({r18['blur_f1_mean']:.2f}%) nhưng đánh đổi kích thước gấp 3.58 lần; EfficientNet-B0 (4.015M, 0.414G MACs) dẫn đầu sát nút trên Test_Enriched ({eb0['enriched_f1_mean']:.2f}% so với {v2d['enriched_f1_mean']:.2f}% của V2-D) nhưng sụp đổ trên lớp crazing khi nhòe; còn MobileViT-S (4.929M, 1.420G MACs) đạt {mvt['neu_clean_f1_mean']:.2f}% trên tập sạch nhưng giảm xuống {mvt['enriched_f1_mean']:.2f}% (Enriched) và {mvt['blur_f1_mean']:.2f}% (Blur) do thiếu thiên kiến quy nạp không gian khi huấn luyện từ đầu.",
+        f"Kết quả đánh giá đồng chuẩn cho thấy cấu trúc đánh đổi Pareto rõ nét: CA-MS-MobileNetV2 v2 (V2-D, 3.125M tham số, 0.457G MACs, 10.04 ms Kaggle Tesla T4) dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%) và Test_Glare ({v2d['glare_f1_mean']:.2f}%), đồng thời đạt Test_Blur {v2d['blur_f1_mean']:.2f}% (tăng +7.84 điểm phần trăm so với CA-MS v1 và vượt +15.75 đến +15.88 điểm phần trăm so với EfficientNet-B0 và MobileViT-S). ResNet-18 (11.180M, 1.824G MACs, 3.36 ms T4) dẫn đầu khả năng kháng nhòe ({r18['blur_f1_mean']:.2f}%) nhưng đánh đổi kích thước gấp 3.58 lần; EfficientNet-B0 (4.015M, 0.414G MACs, 8.30 ms T4) dẫn đầu sát nút trên Test_Enriched ({eb0['enriched_f1_mean']:.2f}% so với {v2d['enriched_f1_mean']:.2f}% của V2-D) nhưng sụp đổ trên lớp crazing khi nhòe; còn MobileViT-S (4.929M, 1.420G MACs) đạt {mvt['neu_clean_f1_mean']:.2f}% trên tập sạch nhưng giảm xuống {mvt['enriched_f1_mean']:.2f}% (Enriched) và {mvt['blur_f1_mean']:.2f}% (Blur) do thiếu thiên kiến quy nạp không gian khi huấn luyện từ đầu.",
     )
 
     # ------------------------------------------------------------------

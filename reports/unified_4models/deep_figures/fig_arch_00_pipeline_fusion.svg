@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470">
+<defs>
+  <style>
+    .t { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #0F172A; }
+    .sub { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #334155; }
+    .mono { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #1E293B; }
+    .bold { font-weight: 700; }
+    .semi { font-weight: 600; }
+  </style>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1F5A8A"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0F766E"/>
+  </marker>
+  <marker id="arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#B45309"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#A62C5B"/>
+  </marker>
+  <marker id="arr-plum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6B4C7A"/>
+  </marker>
+</defs>
+<rect width="1240" height="470" fill="#FFFFFF"/>
+<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold">Tổng quan Luồng Dữ liệu Đa nguồn, Tiền xử lý 3 Kênh và Hợp đồng Công bằng</text>
+<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Chuẩn hóa đồng nhất roi224-v1.0.0 — Huấn luyện từ đầu (weights=None) qua 3 hạt giống (42, 123, 2026)</text>
+<rect x="18" y="66" width="240" height="386" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="138.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#1F5A8A">(1) Dữ liệu &amp; Chống rò rỉ</text>
+<path d="M 34 104 L 242 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="34" y="118" width="208" height="56" rx="7" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="138" y="141" font-size="11.0" text-anchor="middle" class="t bold" fill="#1F5A8A">NEU-DET (Chuẩn)</text>
+<text x="138" y="160" font-size="9.8" text-anchor="middle" class="sub">1,800 ảnh | 6 lớp (300/lớp)</text>
+<rect x="34" y="192" width="208" height="56" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.3"/>
+<text x="138" y="215" font-size="11.0" text-anchor="middle" class="t bold" fill="#0F766E">Severstal (+Làm giàu)</text>
+<text x="138" y="234" font-size="9.8" text-anchor="middle" class="sub">4 lớp: Craz, Pat, Pit, Scr</text>
+<rect x="34" y="266" width="208" height="56" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.3"/>
+<text x="138" y="289" font-size="11.0" text-anchor="middle" class="t bold" fill="#B45309">X-SDD (+Làm giàu)</text>
+<text x="138" y="308" font-size="9.8" text-anchor="middle" class="sub">2 lớp: Incl, Rolled-in Scale</text>
+<rect x="34" y="348" width="208" height="86" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<text x="138" y="371" font-size="11.0" text-anchor="middle" class="t bold">Group-Disjoint Split</text>
+<text x="138" y="390" font-size="9.6" text-anchor="middle" class="sub">Khóa SHA256 (MANIFEST_LOCK)</text>
+<text x="138" y="408" font-size="9.6" text-anchor="middle" class="mono">Train Raw: 1,938 | Val: 342</text>
+<text x="138" y="424" font-size="9.6" text-anchor="middle" class="t bold" fill="#0D736D">0 rò rỉ origin_id giữa các tập</text>
+<path d="M 258 256 L 284 256" fill="none" stroke="#1F5A8A" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+<rect x="286" y="66" width="260" height="386" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="416.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#0F766E">(2) Biểu diễn fusion_3ch</text>
+<path d="M 302 104 L 530 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="302" y="118" width="228" height="52" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+<text x="416" y="139" font-size="10.6" text-anchor="middle" class="t bold" fill="#475569">Kênh 0: Grayscale Gốc</text>
+<text x="416" y="157" font-size="9.5" text-anchor="middle" class="sub">Bảo toàn cường độ sáng bề mặt</text>
+<rect x="302" y="184" width="228" height="52" rx="7" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="416" y="205" font-size="10.6" text-anchor="middle" class="t bold" fill="#1F5A8A">Kênh 1: CLAHE (2.0, 8x8)</text>
+<text x="416" y="223" font-size="9.5" text-anchor="middle" class="sub">Nổi bật rạn mảnh tương phản yếu</text>
+<rect x="302" y="250" width="228" height="52" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.3"/>
+<text x="416" y="271" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Kênh 2: Bilateral + Sobel</text>
+<text x="416" y="289" font-size="9.5" text-anchor="middle" class="sub">Lọc hạt (d=5) + trích xuất biên</text>
+<rect x="302" y="322" width="228" height="52" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+<text x="416" y="342" font-size="10.4" text-anchor="middle" class="t bold">Chuẩn hóa Z-score (train_aug)</text>
+<text x="416" y="360" font-size="9.4" text-anchor="middle" class="mono">mu=[0.467, 0.491, 0.093]</text>
+<rect x="302" y="384" width="228" height="52" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.3"/>
+<text x="416" y="405" font-size="10.5" text-anchor="middle" class="t bold" fill="#B45309">Tăng cường Reflect-101 (Offline)</text>
+<text x="416" y="423" font-size="9.6" text-anchor="middle" class="sub">1,938 -&gt; 6,600 ảnh (1,100/lớp)</text>
+<path d="M 546 256 L 572 256" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="574" y="66" width="370" height="386" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="759.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#A62C5B">(3) Hợp đồng Công bằng (4 Họ Mô hình)</text>
+<path d="M 590 104 L 928 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="590" y="114" width="338" height="66" rx="8" fill="#FFFFFF" stroke="#A62C5B" stroke-width="1.3" stroke-dasharray="5,3"/>
+<text x="759" y="134" font-size="10.8" text-anchor="middle" class="t bold" fill="#A62C5B">Khóa cứng Siêu tham số Dùng chung</text>
+<text x="759" y="152" font-size="9.4" text-anchor="middle" class="mono">weights=None | 80 Epoch | bs=32 | AdamW(1e-3, wd=5e-4)</text>
+<text x="759" y="168" font-size="9.4" text-anchor="middle" class="mono">Warmup 5 ep + Cosine (1e-5) | LS=0.05 | 3 Seeds</text>
+<rect x="590" y="194" width="338" height="50" rx="7" fill="#EEF5FB" stroke="#214E6E" stroke-width="1.4"/>
+<text x="759" y="214" font-size="10.6" text-anchor="middle" class="t bold" fill="#214E6E">ResNet-18 (Phan Thị Như Ngọc)</text>
+<text x="759" y="232" font-size="9.5" text-anchor="middle" class="sub">11.180M | 1.824G | Classic Residual CNN</text>
+<rect x="590" y="256" width="338" height="50" rx="7" fill="#ECF8F6" stroke="#0D736D" stroke-width="1.4"/>
+<text x="759" y="276" font-size="10.6" text-anchor="middle" class="t bold" fill="#0D736D">EfficientNet-B0 (Nguyễn Thanh Huyền)</text>
+<text x="759" y="294" font-size="9.5" text-anchor="middle" class="sub">4.015M | 0.414G | Compound MBConv + SE</text>
+<rect x="590" y="318" width="338" height="50" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="759" y="338" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">MobileViT-S (Lê Nguyễn Châu Anh)</text>
+<text x="759" y="356" font-size="9.5" text-anchor="middle" class="sub">4.929M | 1.420G | Hybrid CNN-Transformer</text>
+<rect x="590" y="380" width="338" height="50" rx="7" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.4"/>
+<text x="759" y="400" font-size="10.6" text-anchor="middle" class="t bold" fill="#A62C5B">CA-MS-MobileNetV2 v2 (Nguyễn Trung Kiên)</text>
+<text x="759" y="418" font-size="9.5" text-anchor="middle" class="sub">3.125M (Deploy) | 0.457G | BlurPool+RepMSDW+FastCA</text>
+<path d="M 944 256 L 970 256" fill="none" stroke="#A62C5B" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+<rect x="972" y="66" width="250" height="386" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1097.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#6B4C7A">(4) Đánh giá &amp; Kiểm định</text>
+<path d="M 988 104 L 1206 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+<rect x="988" y="118" width="218" height="50" rx="7" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.3"/>
+<text x="1097" y="139" font-size="10.5" text-anchor="middle" class="t bold" fill="#1F5A8A">Test_NEU_Clean (360)</text>
+<text x="1097" y="156" font-size="9.5" text-anchor="middle" class="sub">Trong miền chuẩn sạch</text>
+<rect x="988" y="180" width="218" height="50" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.3"/>
+<text x="1097" y="201" font-size="10.5" text-anchor="middle" class="t bold" fill="#0F766E">Test_Enriched (210)</text>
+<text x="1097" y="218" font-size="9.5" text-anchor="middle" class="sub">Ngoài miền Severstal + X-SDD</text>
+<rect x="988" y="242" width="218" height="50" rx="7" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.3"/>
+<text x="1097" y="263" font-size="10.5" text-anchor="middle" class="t bold" fill="#A62C5B">Test_Blur 7px+11px (720)</text>
+<text x="1097" y="280" font-size="9.5" text-anchor="middle" class="sub">Stress nhòe băng chuyền</text>
+<rect x="988" y="304" width="218" height="50" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.3"/>
+<text x="1097" y="325" font-size="10.5" text-anchor="middle" class="t bold" fill="#B45309">Test_Glare Amp=0.35 (360)</text>
+<text x="1097" y="342" font-size="9.5" text-anchor="middle" class="sub">Stress phản quang cục bộ</text>
+<rect x="988" y="372" width="218" height="64" rx="8" fill="#FFFFFF" stroke="#6B4C7A" stroke-width="1.4"/>
+<text x="1097" y="393" font-size="10.6" text-anchor="middle" class="t bold" fill="#6B4C7A">Chuẩn Kaggle Tesla T4</text>
+<text x="1097" y="411" font-size="9.6" text-anchor="middle" class="sub">Đánh giá đồng chuẩn 3 seeds</text>
+<text x="1097" y="427" font-size="9.5" text-anchor="middle" class="sub">McNemar + Bootstrap 95% CI</text>
+</svg>

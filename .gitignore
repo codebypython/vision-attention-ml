@@ -25,3 +25,4 @@ docs/packages/*.zip
 submission_drive/
 Nop_Bai_Final/
 reports/assets/_docx_300dpi_cache/
+reports/assets/_plot_cache.npz
