@@ -214,11 +214,11 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         "Điểm cốt lõi của đồ án là nghiên cứu đối chứng bốn họ kiến trúc mang bốn triết lý thiết kế hoàn toàn khác nhau dưới cùng một Hợp đồng Công bằng. Toàn bộ thông số tầng và số tham số thực tế trong các bảng dưới đây được trích xuất trực tiếp từ các thực thể PyTorch đã khởi tạo và đối soát với file checkpoint.",
     )
 
-    # 2.4.1 ResNet-18
-    doc.add_heading("2.4.1. Họ Classic Residual CNN: ResNet-18 (Phan Thị Như Ngọc)", level=3)
+    # 2.4.1 CA-ResNet-18
+    doc.add_heading("2.4.1. Họ Residual CNN Nâng cấp: CA-ResNet-18 (Phan Thị Như Ngọc)", level=3)
     add_body_p(
         doc,
-        "ResNet-18 đại diện cho họ mạng tích chập sâu cổ điển với kết nối tắt đồng nhất (Identity Skip Connection) giúp dòng gradient truyền ngược trực tiếp qua các khối tích chập 3 x 3 mà không bị triệt tiêu. Đặc biệt, tầng đầu vào (Stem) của ResNet-18 sử dụng bộ lọc Conv 7 x 7 bước nhảy 2 kết hợp MaxPool 3 x 3 bước nhảy 2 (giảm ngay kích thước 224 x 224 xuống 56 x 56 với trường tiếp nhận rộng), giúp giữ lại cấu trúc hình học thô ngay cả khi các chi tiết cạnh mảnh bị làm nhòe bởi Motion Blur.",
+        "Xuất phát từ xương sống ResNet-18 cổ điển (Stem Conv 7 x 7 s=2 + MaxPool 3 x 3 s=2 kết hợp kết nối tắt đồng nhất bảo toàn biên thô), phiên bản nâng cấp CA-ResNet-18 (11.606M tham số, 1.824G MACs) bổ sung ba cải tiến: (1) Stochastic Depth (DropPath tuyến tính tới 0.15) trên Stage 2–4 để chống quá khớp khi train từ đầu; (2) Hai khối Coordinate Attention (CA3 tỷ lệ nén 32:1 tại Stage 3 14 x 14, CA4 tại Stage 4 7 x 7); và (3) Hợp nhất đa tầng Stage 3 (256-D) + Stage 4 (512-D) qua Linear(768 -> 512) + BN + ReLU trước bộ phân lớp:",
     )
     add_equation(
         doc,
@@ -271,13 +271,13 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[4.2, 2.5, 3.1, 6.2],
         font_size_pt=9.2,
     )
-    add_figure(doc, deep_figs / "fig_arch_01_resnet18.png", "Sơ đồ kiến trúc mạng phần dư cổ điển ResNet-18 (11.180M tham số, 1.824G MACs).", width_cm=16.0)
+    add_figure(doc, deep_figs / "fig_arch_01_resnet18.png", "Sơ đồ kiến trúc nâng cấp CA-ResNet-18 (11.606M tham số, 1.824G MACs, DropPath 0.15 + CA3/CA4 + hợp nhất Stage 3–4).", width_cm=16.0)
 
-    # 2.4.2 EfficientNet-B0
-    doc.add_heading("2.4.2. Họ Compound-Scaled MBConv + SE: EfficientNet-B0 (Nguyễn Thanh Huyền)", level=3)
+    # 2.4.2 MSF-EfficientNet-B0 V5
+    doc.add_heading("2.4.2. Họ Compound-Scaled CNN Nâng cấp: MSF-EfficientNet-B0 V5 (Nguyễn Thanh Huyền)", level=3)
     add_body_p(
         doc,
-        "EfficientNet-B0 được thiết kế dựa trên nguyên lý mở rộng đồng đều (Compound Scaling) cân bằng chiều sâu d, độ rộng kênh w và độ phân giải đầu vào r thông qua hệ số phi:",
+        "Để khắc phục điểm yếu của EfficientNet-B0 gốc (GAP trong SE làm mất tọa độ không gian khi nhòe chuyển động), phiên bản MSF-EfficientNet-B0 V5 (4.263M tham số, 0.444G MACs) trích xuất đặc trưng tại ba độ phân giải (Stage 3: 40 x 28 x 28, Stage 5 + CA5: 112 x 14 x 14, Stage 8: 1280 x 7 x 7), chiếu đồng bộ về 96 x 14 x 14 rồi trộn qua khối _MultiScaleFuse (chia đôi 144 | 144 qua DWConv 3 x 3 và DWConv 5 x 5) kèm Coordinate Attention (r = 8) trước đầu phân loại 256-D (giữ nguyên Single Cross-Entropy Loss, không EMA):",
     )
     add_equation(
         doc,
@@ -342,13 +342,13 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[10.2, 3.2, 2.6],
         font_size_pt=9.5,
     )
-    add_figure(doc, deep_figs / "fig_arch_02_efficientnet_b0.png", "Sơ đồ kiến trúc EfficientNet-B0 với các tầng MBConv + Squeeze-and-Excitation (4.015M tham số, 0.414G MACs).", width_cm=16.0)
+    add_figure(doc, deep_figs / "fig_arch_02_efficientnet_b0.png", "Sơ đồ kiến trúc nâng cấp MSF-EfficientNet-B0 V5 với hợp nhất đa tỷ lệ 14 x 14 và Coordinate Attention (4.263M tham số, 0.444G MACs).", width_cm=16.0)
 
-    # 2.4.3 MobileViT-S
-    doc.add_heading("2.4.3. Họ Hybrid CNN – Vision Transformer: MobileViT-S (Lê Nguyễn Châu Anh)", level=3)
+    # 2.4.3 MobileViT-S V9 Clean
+    doc.add_heading("2.4.3. Họ Hybrid CNN – Vision Transformer Nâng cấp: MobileViT-S V9 Clean (Lê Nguyễn Châu Anh)", level=3)
     add_body_p(
         doc,
-        "MobileViT-S kết hợp ưu thế học đặc trưng cục bộ của khối Inverted Residual (MV2) ở các tầng nông với khả năng mô hình hóa phụ thuộc tầm xa toàn cục của Multi-Head Self-Attention (MHSA) ở các tầng sâu (28 x 28, 14 x 14, 7 x 7). Tại mỗi khối MobileViT, tensor đặc trưng được trích cục bộ bằng tích chập n x n rồi trải phẳng (Unfold) thành N = HW / P^2 token theo kích thước mảnh P = 2 x 2 để đưa qua L lớp Transformer Encoder:",
+        "Để giải quyết hạn chế thiếu thiên kiến quy nạp không gian của MobileViT-S V1 khi huấn luyện từ đầu trên 6.600 ảnh, phiên bản MobileViT-S V9 Clean (5.511M deploy, 1.472G MACs) tích hợp đồng thời: (1) BlurPool chống aliasing (nhân 5-tap tại Stem và 3-tap tại Stages 1–4); (2) RepMSDW (5 nhánh -> 1 nhánh deploy) + DropPath(0.05) + Squeeze-and-Excitation + Residual Coordinate Attention tại Stages 2–4; và (3) Hợp nhất thống kê Mean + Std liên tầng (deep + 0.35 * fusion):",
     )
     add_equation(
         doc,
@@ -406,7 +406,7 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
         col_widths_cm=[10.2, 3.2, 2.6],
         font_size_pt=9.5,
     )
-    add_figure(doc, deep_figs / "fig_arch_03_mobilevit_s.png", "Sơ đồ kiến trúc lai CNN-Transformer MobileViT-S (4.929M tham số, 1.420G MACs).", width_cm=16.0)
+    add_figure(doc, deep_figs / "fig_arch_03_mobilevit_s.png", "Sơ đồ kiến trúc nâng cấp MobileViT-S V9 Clean tích hợp BlurPool, RepMSDW, DropPath(0.05) và hợp nhất đa tầng (5.511M deploy, 1.472G MACs).", width_cm=16.0)
 
     # 2.4.4 CA-MS-MobileNetV2 v1 & v2 (V2-D)
     doc.add_heading("2.4.4. Họ Lightweight Attention CNN Đề xuất: CA-MS-MobileNetV2 v1 -> v2 (Nguyễn Trung Kiên)", level=3)
@@ -569,10 +569,10 @@ def build_chapter2(doc: Document, project_root: Path, layer_profiles: dict) -> N
     # 2.4.5 Theoretical comparison matrix
     doc.add_heading("2.4.5. Bảng Tổng hợp So sánh Lý thuyết 4 Họ Kiến trúc", level=3)
     theo_rows = [
-        ["ResNet-18", "Classic Residual CNN", "11.180M / 1.824G", "Conv 7x7 + MaxPool", "Không", "Rất mạnh (biên thô lớn)", "Cao (nặng bộ nhớ)"],
-        ["EfficientNet-B0", "Compound MBConv+SE", "4.015M / 0.414G", "Conv 3x3 s=2", "SE (kênh toàn cục)", "Trung bình (mất vị trí khi GAP)", "Thấp-TB"],
-        ["MobileViT-S", "Hybrid CNN-ViT", "4.929M / 1.420G", "Conv 3x3 s=2", "MHSA (toàn cục 2D)", "Yếu khi train từ đầu", "Cao trên CPU"],
-        ["CA-MS v2 (V2-D)", "Lightweight Attn CNN", "3.125M / 0.457G", "Wide 3x3+BlurPool+5x5", "FastCA (tọa độ 1D)", "Mạnh + chống aliasing", "Thấp (deploy 1 nhánh)"],
+        ["CA-ResNet-18", "Residual + CA Fusion", "11.606M / 1.824G", "Conv 7x7 + MaxPool", "CA3/CA4 (r=32)", "Mạnh (DropPath 0.15)", "Thấp GPU (3.79 ms T4)"],
+        ["MSF-EffNet-B0 V5", "Compound + MSF 14^2", "4.263M / 0.444G", "Conv 3x3 s=2 + MSF", "SE + CA5 + Head CA", "Tốt (DW 3x3 + 5x5)", "Trung bình (9.74 ms T4)"],
+        ["MobileViT-S V9", "Hybrid CNN-ViT + RepMS", "5.511M / 1.472G", "BlurPool 5-tap/3-tap", "MHSA + SE + ResCA", "Mạnh (Mean+Std 0.35)", "Cao MACs (12.05 ms T4)"],
+        ["CA-MS v2 (V2-D)", "Lightweight Attn CNN", "3.125M / 0.457G", "Wide 3x3+BlurPool+5x5", "FastCA (tọa độ 1D)", "Mạnh + chống aliasing", "Nhẹ nhất (10.04 ms T4)"],
     ]
     add_styled_table(
         doc,

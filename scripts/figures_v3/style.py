@@ -52,9 +52,9 @@ MODEL_COLORS_V3: dict[str, str] = {
 
 MODEL_LABELS_V3: dict[str, str] = {
     "ca_ms_mobilenetv2_v2": "CA-MS v2 (V2-D)",
-    "resnet18": "ResNet-18",
-    "efficientnet_b0": "EfficientNet-B0",
-    "mobilevit_s": "MobileViT-S",
+    "resnet18": "CA-ResNet-18",
+    "efficientnet_b0": "MSF-EffNet-B0 V5",
+    "mobilevit_s": "MobileViT-S V9",
     "mobilenetv2": "MobileNetV2 (Baseline)",
     "cbam_mobilenetv2": "CBAM-MV2",
     "ca_ms_mobilenetv2": "CA-MS v1",

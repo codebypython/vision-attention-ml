@@ -124,52 +124,100 @@
   "resnet18": [
     {
       "seed": 42,
-      "path": "checkpoints/team/resnet18/resnet18_seed42_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/ca_resnet18/ca_resnet18_seed42_best.pth",
+      "arch_key": "ca_resnet18",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "drop_path_rate": 0.15
+      }
     },
     {
       "seed": 123,
-      "path": "checkpoints/team/resnet18/resnet18_seed123_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/ca_resnet18/ca_resnet18_seed123_best.pth",
+      "arch_key": "ca_resnet18",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "drop_path_rate": 0.15
+      }
     },
     {
       "seed": 2026,
-      "path": "checkpoints/team/resnet18/resnet18_seed2026_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/ca_resnet18/ca_resnet18_seed2026_best.pth",
+      "arch_key": "ca_resnet18",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "drop_path_rate": 0.15
+      }
     }
   ],
   "efficientnet_b0": [
     {
       "seed": 42,
-      "path": "checkpoints/team/efficientnet_b0/efficientnet_b0_seed42_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/msf_efficientnet_b0_v5/msf_efficientnet_b0_seed42_best.pth",
+      "arch_key": "msf_efficientnet_b0_v5",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "stochastic_depth_prob": 0.2,
+        "fusion_resolution": 14
+      }
     },
     {
       "seed": 123,
-      "path": "checkpoints/team/efficientnet_b0/efficientnet_b0_seed123_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/msf_efficientnet_b0_v5/msf_efficientnet_b0_seed123_best.pth",
+      "arch_key": "msf_efficientnet_b0_v5",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "stochastic_depth_prob": 0.2,
+        "fusion_resolution": 14
+      }
     },
     {
       "seed": 2026,
-      "path": "checkpoints/team/efficientnet_b0/efficientnet_b0_seed2026_best.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/msf_efficientnet_b0_v5/msf_efficientnet_b0_seed2026_best.pth",
+      "arch_key": "msf_efficientnet_b0_v5",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "stochastic_depth_prob": 0.2,
+        "fusion_resolution": 14
+      }
     }
   ],
   "mobilevit_s": [
     {
       "seed": 42,
-      "path": "checkpoints/team/mobilevit_s/mobilevit_s_seed42.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/mobilevit_s_v9/mobilevit_s_v9_seed42_deploy.pth",
+      "arch_key": "mobilevit_s_v9",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "deploy": true
+      }
     },
     {
       "seed": 123,
-      "path": "checkpoints/team/mobilevit_s/mobilevit_s_seed123.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/mobilevit_s_v9/mobilevit_s_v9_seed123_deploy.pth",
+      "arch_key": "mobilevit_s_v9",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "deploy": true
+      }
     },
     {
       "seed": 2026,
-      "path": "checkpoints/team/mobilevit_s/mobilevit_s_seed2026.pth",
-      "model_kwargs": {}
+      "path": "checkpoints/team/mobilevit_s_v9/mobilevit_s_v9_seed2026_deploy.pth",
+      "arch_key": "mobilevit_s_v9",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2,
+        "deploy": true
+      }
     }
   ]
 }

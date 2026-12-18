@@ -250,9 +250,9 @@ def _build_symmetric_model_section(
     )
     add_body_p(doc, analysis_text)
     t4_callout = {
-        "resnet18": "3.36 ms (Kaggle T4)",
-        "efficientnet_b0": "8.30 ms (Kaggle T4)",
-        "mobilevit_s": "Colab / Kaggle T4",
+        "resnet18": "3.79 ms (Kaggle T4)",
+        "efficientnet_b0": "9.74 ms (Kaggle T4)",
+        "mobilevit_s": "12.05 ms (Kaggle T4)",
         "ca_ms_mobilenetv2_v2": "10.04 ms (Kaggle T4)",
     }.get(model_key, "Kaggle T4")
     add_callout_box(
@@ -363,11 +363,11 @@ def build_chapter3(
         project_root,
         sec_num="3.3",
         model_key="resnet18",
-        title="ResNet-18",
+        title="CA-ResNet-18",
         author="Phan Thị Như Ngọc",
         short_tag="01_resnet18",
-        intro_text="ResNet-18 (11.180M tham số, 1.824G MACs, dung lượng 42.72 MB) được huấn luyện từ đầu qua 3 hạt giống 42, 123 và 2026 trên Kaggle/RTX 3050. Kiến trúc này đóng vai trò đại diện chuẩn mực cho họ CNN phần dư có ngân sách tham số lớn và trường tiếp nhận rộng ngay từ tầng đầu tiên.",
-        analysis_text="Phân tích sâu cho thấy điểm mạnh nổi bật nhất của ResNet-18 là khả năng kháng nhòe chuyển động vượt trội: đạt 75.14 +/- 1.38% Macro-F1 trên Test_Blur (cao nhất trong 5 mô hình đối chứng) và tốc độ GPU nhanh trên Kaggle Tesla T4 đạt 3.36 ms/ảnh (3.14 ms trên RTX 3050 cục bộ) nhờ các phép tích chập chuẩn đặc (dense Conv 3x3) tận dụng tối đa nhân Tensor/CUDA. Trên lớp khó nhất crazing dưới Blur, ResNet-18 vẫn giữ được độ nhạy ổn định hơn hẳn EfficientNet-B0 và MobileViT-S nhờ bộ lọc Stem 7x7 giữ lại cấu trúc tần số trung bình. Tuy nhiên, ResNet-18 có nhược điểm lớn về kích thước mô hình gấp 3.58 lần CA-MS v2 (42.72 MB vs 13.19 MB), chi phí tính toán cao nhất (1.824G MACs) và kết quả ngoài miền Test_Enriched đạt 85.63 +/- 2.70%, thấp hơn EfficientNet-B0 (-4.30 điểm %) và CA-MS v2 (-3.41 điểm %).",
+        intro_text="CA-ResNet-18 (11.606M tham số, 1.824G MACs, dung lượng 44.36 MB, độ trễ 3.79 ms trên Kaggle Tesla T4) là phiên bản nâng cấp từ ResNet-18 với Stochastic Depth (DropPath 0.15), hai khối Coordinate Attention (CA3/CA4, tỷ lệ nén 32:1) và hợp nhất đặc trưng Stage 3 + Stage 4 (768 -> 512).",
+        analysis_text="Đối chiếu với ResNet-18 gốc (75.14% Blur, 85.63% Enriched, 97.50% Glare), CA-ResNet-18 cải thiện rõ rệt Test_NEU_Clean (99.81 +/- 0.16%), Test_Enriched (88.14 +/- 2.65%, +2.51 pp) và xác lập kỷ lục toàn nhóm trên Test_Glare (99.54 +/- 0.32%, +2.04 pp) cùng độ trễ GPU nhanh nhất (3.79 ms T4). Tuy nhiên, việc đặt CA3 nén 32:1 (mip = 8) nối tiếp ngay trước layer4 làm suy giảm tổng Test_Blur xuống 68.64 +/- 3.24% (-6.50 pp so với ResNet-18 gốc), dù lớp crazing trên Blur giữ mức cao nhất nhóm (18.41% ở 7px+11px, nhưng 11px vẫn về 0.00%).",
         main_row=main_stats["resnet18"],
         detail=deep_detail["resnet18"],
         deep_figs=deep_figs,
@@ -378,11 +378,11 @@ def build_chapter3(
         project_root,
         sec_num="3.4",
         model_key="efficientnet_b0",
-        title="EfficientNet-B0",
+        title="MSF-EfficientNet-B0 V5",
         author="Nguyễn Thanh Huyền",
         short_tag="02_efficientnet_b0",
-        intro_text="EfficientNet-B0 (4.015M tham số, 0.414G MACs, dung lượng 15.60 MB, độ trễ 8.30 ms trên Kaggle Tesla T4) đại diện cho họ mạng thiết kế tự động theo Compound Scaling kết hợp khối MBConv và chú ý kênh Squeeze-and-Excitation (SE). Mô hình được huấn luyện độc lập 3 seeds và nạp lại chính xác 100% (strict=True) thông qua bộ căn chỉnh tiền tố network.",
-        analysis_text="EfficientNet-B0 thể hiện hai mặt đối lập rõ nét: trên tập chuyển miền Test_Enriched, mô hình đạt đỉnh 89.93 +/- 1.44% Macro-F1 (nhỉnh hơn +0.89 điểm % so với V2-D), cho thấy cơ chế SE tái trọng số kênh rất hiệu quả khi dữ liệu sạch thay đổi nguồn máy ảnh/nhà máy. Ngược lại, khi gặp nhiễu Motion Blur, EfficientNet-B0 sụp đổ nghiêm trọng xuống còn 54.10 +/- 7.51% (thấp hơn CA-MS v2 tới -15.75 điểm % và thấp hơn ResNet-18 -21.04 điểm %). Soi ma trận nhầm lẫn và bảng theo lớp chỉ rõ nguyên nhân: lớp crazing bị rơi về 0.00% F1 ở cả hai mức nhòe 7px và 11px do mạng không có lớp lọc chống răng cưa BlurPool và bị mất thông tin tọa độ không gian khi SE nén toàn bộ ảnh xuống 1x1.",
+        intro_text="MSF-EfficientNet-B0 V5 (4.263M tham số, 0.444G MACs, dung lượng 16.57 MB, độ trễ 9.74 ms trên Kaggle Tesla T4) nâng cấp từ EfficientNet-B0 bằng cách hợp nhất đa tỷ lệ tại độ phân giải 14 x 14 (Stages 3, 5, 8) qua khối _MultiScaleFuse (DWConv 3 x 3 + 5 x 5) và Coordinate Attention (r = 8), tuân thủ 100% Hợp đồng Công bằng (Single Cross-Entropy Loss, không EMA).",
+        analysis_text="So với EfficientNet-B0 gốc (54.10% Blur, 97.03% Glare), phiên bản V5 khắc phục thành công điểm gãy mất tọa độ không gian: Test_Blur tăng mạnh +9.40 pp lên 63.50 +/- 3.52% (crazing Blur nhích từ 0.00% lên 8.70%, riêng Seed 42 đạt 26.09%), Test_NEU_Clean đạt 99.81 +/- 0.16%, Test_Glare ổn định ở 98.89 +/- 0.55% (+1.86 pp) và Test_Enriched đạt 89.76 +/- 1.08%. Dù vậy, crazing trên Seed 123 và Seed 2026 dưới Blur vẫn tụt về 0.00%, cho thấy hợp nhất 14 x 14 chưa đủ bù hoàn toàn cho thiếu lớp lọc chống răng cưa BlurPool.",
         main_row=main_stats["efficientnet_b0"],
         detail=deep_detail["efficientnet_b0"],
         deep_figs=deep_figs,
@@ -393,11 +393,11 @@ def build_chapter3(
         project_root,
         sec_num="3.5",
         model_key="mobilevit_s",
-        title="MobileViT-S",
+        title="MobileViT-S V9 Clean",
         author="Lê Nguyễn Châu Anh",
         short_tag="03_mobilevit_s",
-        intro_text="MobileViT-S (4.929M tham số, 1.420G MACs, dung lượng 18.99 MB) đại diện cho họ kiến trúc lai CNN – Vision Transformer. Mô hình giữ nguyên thiết kế 3 khối MobileViT (MHSA) kết hợp tầng MV2 cục bộ và được huấn luyện từ đầu đủ 80 epoch trên 6.600 ảnh train_aug qua 3 seeds.",
-        analysis_text="Thực nghiệm trên MobileViT-S mang lại một kết luận khoa học giá trị cho đồ án: khi huấn luyện từ đầu trên tập dữ liệu công nghiệp cỡ vừa (6.600 ảnh) mà không có pretrain ImageNet, MobileViT-S vẫn hội tụ đạt 98.70 +/- 0.34% trên NEU_Clean nhưng tụt sâu xuống 80.22 +/- 2.23% trên Test_Enriched, 53.97 +/- 5.56% trên Test_Blur và 94.81 +/- 0.53% trên Test_Glare (thấp nhất trong 4 mô hình chính thức ở cả 3 tập khó). Nguyên nhân cốt lõi nằm ở hai điểm: (1) khối Self-Attention thiếu thiên kiến quy nạp về tính bất biến dịch chuyển cục bộ nên dễ khớp quá mức vào phân bố nền của tập train; và (2) chi phí phép tính lớn đứng thứ hai trong nhóm (1.420G MACs) khiến mô hình kém hiệu quả khi triển khai trên thiết bị biên không có GPU chuyên dụng.",
+        intro_text="MobileViT-S V9 Clean (5.511M tham số deploy, 1.472G MACs, dung lượng 21.32 MB, độ trễ 12.05 ms deploy trên Kaggle Tesla T4) là thế hệ nâng cấp toàn diện từ MobileViT-S V1, tích hợp BlurPool (5-tap/3-tap), khối RepMSDW (tái tham số hóa đã gộp deploy với sai số < 1e-5), DropPath(0.05), SE, Residual CA và hợp nhất thống kê Mean + Std liên tầng (hệ số 0.35).",
+        analysis_text="MobileViT-S V9 Clean chứng minh khả năng khắc phục triệt để điểm yếu dữ liệu cỡ vừa của họ Transformer lai: so với V1 gốc (80.22% Enriched, 53.97% Blur, 94.81% Glare), V9 bứt phá +11.83 pp trên Test_Enriched để dẫn đầu toàn nhóm ở mức 92.05 +/- 1.11%, tăng +9.68 pp trên Test_Blur (63.65 +/- 4.13%) và đạt 98.70 +/- 0.32% trên Test_Glare (+3.89 pp). Hạn chế còn lại của V9 là chi phí MACs lớn nhất nhánh nhẹ-trung bình (1.472G, gấp 3.22x V2-D), độ trễ T4 cao nhất nhóm (12.05 ms) và độ nhạy crazing dưới Blur còn thấp (1.63%).",
         main_row=main_stats["mobilevit_s"],
         detail=deep_detail["mobilevit_s"],
         deep_figs=deep_figs,
@@ -513,6 +513,10 @@ def build_chapter3(
                 font_size_pt=8.2,
                 highlight_row_indices={0} if v2d_seed42 is not None else None,
             )
+            add_body_p(
+                doc,
+                "Kết quả cắt bỏ thành phần trên V2-D (Seed 42, Kaggle T4) tách bạch định lượng vai trò của từng mô-đun: (1) RepMSDW (5->1) là trụ cột quyết định độ bền nhòe, khi gỡ bỏ khiến Test_Blur sụp -19.86 điểm % (71.80% -> 51.94%, crazing = 0.00%) trong khi bản đầy đủ sau switch_to_deploy() thậm chí chạy nhanh hơn (10.34 ms vs 10.73 ms); (2) BlurPool2d + Wide Stem đóng góp +15.78 điểm % trên Test_Blur (56.02% -> 71.80%) và +3.63 điểm % trên Test_Enriched (86.64% -> 90.27%) với 0 tham số học (+0.50 ms T4); (3) FastCA đóng góp +12.47 điểm % trên Test_Blur (59.33% -> 71.80%), đồng thời giải thích trực tiếp chi phí độ trễ batch=1 của V2-D vì khi gỡ 10 khối FastCA độ trễ T4 giảm gần một nửa từ 10.34 ms xuống 5.47 ms.",
+            )
         else:
             add_body_p(
                 doc,
@@ -557,9 +561,9 @@ def build_chapter3(
     )
     t4_latency_map = {
         "mobilenetv2": "—",
-        "resnet18": "3.36",
-        "efficientnet_b0": "8.30",
-        "mobilevit_s": "—",
+        "resnet18": "3.79",
+        "efficientnet_b0": "9.74",
+        "mobilevit_s": "12.05",
         "ca_ms_mobilenetv2_v2": "10.04",
     }
     cmp_rows = []
@@ -578,13 +582,46 @@ def build_chapter3(
         ])
     add_styled_table(
         doc,
-        "Bảng tổng hợp đối chứng công bằng 5 mô hình (MobileNetV2 Baseline + 4 mô hình chính thức, 15 checkpoints, Mean +/- Std)",
+        "Bảng tổng hợp đối chứng công bằng 5 mô hình (MobileNetV2 Baseline + 4 kiến trúc nâng cấp, 15 checkpoints, Mean +/- Std)",
         ["Mô hình", "Params (M)", "MACs (G)", "T4 (ms)", "Val F1 (%)", "NEU_Clean (%)", "Enriched (%)", "Blur (%)", "Glare (%)"],
         cmp_rows,
         col_widths_cm=[2.8, 1.3, 1.3, 1.2, 1.8, 1.9, 1.9, 1.9, 1.9],
         font_size_pt=8.0,
         highlight_row_indices={4},
     )
+    evo_path = project_root / "reports/unified_4models/evolution_before_after.json"
+    if evo_path.is_file():
+        evo = json.loads(evo_path.read_text(encoding="utf-8"))
+        evo_specs = [
+            ("Phan Thị Như Ngọc", "ResNet-18 -> CA-ResNet-18", "resnet18", "resnet18"),
+            ("Nguyễn Thanh Huyền", "EfficientNet-B0 -> MSF-V5", "efficientnet_b0", "efficientnet_b0"),
+            ("Lê Nguyễn Châu Anh", "MobileViT-S V1 -> V9 Clean", "mobilevit_s", "mobilevit_s"),
+            ("Nguyễn Trung Kiên", "CA-MS v1 -> CA-MS v2 (V2-D)", "ca_ms_mobilenetv2", "ca_ms_mobilenetv2_v2"),
+        ]
+        evo_rows = []
+        for author_name, label_pair, bk, ak in evo_specs:
+            b = evo["before"][bk]
+            a = evo["after"][ak]
+            evo_rows.append([
+                f"{label_pair}\n({author_name})",
+                f"{b['neu_clean_f1_mean']:.2f}% -> {a['neu_clean_f1_mean']:.2f}% ({a['neu_clean_f1_mean']-b['neu_clean_f1_mean']:+.2f})",
+                f"{b['enriched_f1_mean']:.2f}% -> {a['enriched_f1_mean']:.2f}% ({a['enriched_f1_mean']-b['enriched_f1_mean']:+.2f})",
+                f"{b['blur_f1_mean']:.2f}% -> {a['blur_f1_mean']:.2f}% ({a['blur_f1_mean']-b['blur_f1_mean']:+.2f})",
+                f"{b['glare_f1_mean']:.2f}% -> {a['glare_f1_mean']:.2f}% ({a['glare_f1_mean']-b['glare_f1_mean']:+.2f})",
+            ])
+        add_styled_table(
+            doc,
+            "Đối chiếu tiến hóa kiến trúc của cả 4 thành viên: Phiên bản Gốc -> Phiên bản Nâng cấp (3 seeds Mean, đơn vị % & pp)",
+            ["Thành viên & Tiến hóa", "NEU_Clean", "Test_Enriched", "Test_Blur", "Test_Glare"],
+            evo_rows,
+            col_widths_cm=[4.2, 2.9, 3.0, 3.0, 2.9],
+            font_size_pt=8.2,
+            highlight_row_indices={3},
+        )
+        add_body_p(
+            doc,
+            "Bảng tiến hóa cho thấy bức tranh cải tiến rất thực chất và không tô hồng: cả 4 thành viên đều nâng độ chính xác sạch lên 99.72% – 99.91% và lóa sáng lên 98.70% – 99.54%. Bước nhảy mạnh nhất thuộc về MobileViT-S V9 (+11.83 pp Enriched, +9.68 pp Blur), MSF-EfficientNet-B0 V5 (+9.40 pp Blur) và CA-MS v2 V2-D (+7.84 pp Blur). Riêng CA-ResNet-18 tăng Glare (+2.04 pp lên đỉnh 99.54%) và Enriched (+2.51 pp) nhưng đánh đổi giảm Blur -6.50 pp so với ResNet-18 gốc do nút thắt CA3 (32:1) đặt trước layer4.",
+        )
     add_body_p(
         doc,
         "Ghi chú: Hai chỉ số Params (M) và MACs (G) là thước đo bất biến theo phần cứng dùng để so sánh công bằng cả 5 mô hình; cột T4 (ms) ghi nhận độ trễ thực tế đã đo trên Kaggle Tesla T4 (dấu — biểu thị mô hình chưa chạy benchmark độ trễ riêng trên T4; trên phép đo kiểm chứng chéo cục bộ cùng phần cứng RTX 3050, độ trễ GPU tương ứng của 5 mô hình là 9.09 / 3.14 / 11.16 / 11.90 / 14.01 ms).",
@@ -704,9 +741,10 @@ def build_chapter3(
     r_v2_r18_blr = st_map[("test_blur", "ca_ms_mobilenetv2_v2", "resnet18")]
     r_v2_mvt_enr = st_map[("test_enriched", "ca_ms_mobilenetv2_v2", "mobilevit_s")]
     r_v2_mvt_blr = st_map[("test_blur", "ca_ms_mobilenetv2_v2", "mobilevit_s")]
+    r_r18_eb_blr = st_map[("test_blur", "resnet18", "efficientnet_b0")]
     add_body_p(
         doc,
-        f"Kết quả kiểm định bắt cặp trên đúng N ảnh độc lập (loại bỏ hoàn toàn lỗi giả lặp mẫu) khẳng định bức tranh thống kê thực chất (trả lời RQ4): (1) Trên các tập sạch/chói bão hòa trần (Test_NEU_Clean N=360, Test_Glare N=360), số cặp dự đoán bất đồng sau khi tổng hợp xác suất 3 hạt giống rất nhỏ (b/c <= 4/2) nên kiểm định McNemar tổng hợp cho p >= 0.50, dù khoảng tin cậy Cluster Bootstrap 95% của CA-MS v2 vẫn nằm hẳn trên 0 so với cả 3 mô hình còn lại và trên Test_Glare đạt 3/3 seeds p < 0.005 trước MobileViT-S; (2) Trên Test_Enriched (N=210), CA-MS v2 và EfficientNet-B0 tương đương nhau ({r_v2_eb_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_eb_enr['ci_low_pp']:+.2f}, {r_v2_eb_enr['ci_high_pp']:+.2f}], p = {r_v2_eb_enr['mcnemar_p']:.3f}), CA-MS v2 giữ khoảng tin cậy dương trước ResNet-18 ({r_v2_r18_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_r18_enr['ci_low_pp']:+.2f}, {r_v2_r18_enr['ci_high_pp']:+.2f}], 1/3 seeds p < 0.05) và vượt MobileViT-S ở cả 3/3 hạt giống ({r_v2_mvt_enr['delta_f1_pp']:+.2f} pp, CI [{r_v2_mvt_enr['ci_low_pp']:+.2f}, {r_v2_mvt_enr['ci_high_pp']:+.2f}], tổng hợp p = {r_v2_mvt_enr['mcnemar_p']:.4f}); (3) Trên Test_Blur (N=720), mọi kết luận đều đạt ý nghĩa thống kê rất cao trên cả tổng hợp lẫn 3/3 seeds: CA-MS v2 vượt EfficientNet-B0 ({r_v2_eb_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_eb_blr['mcnemar_p']:.2e}) và MobileViT-S ({r_v2_mvt_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_mvt_blr['mcnemar_p']:.2e}), trong khi ResNet-18 vượt có ý nghĩa CA-MS v2 ({-r_v2_r18_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_blr['mcnemar_p']:.2e}).",
+        f"Kết quả kiểm định bắt cặp trên đúng N ảnh độc lập (loại bỏ hoàn toàn lỗi giả lặp mẫu) khẳng định bức tranh thống kê thực chất của đội hình nâng cấp (trả lời RQ4): (1) Trên hai tập đạt trần bão hòa (Test_NEU_Clean N=360 và Test_Glare N=360), cả bốn mô hình đều đạt >98.7% nên số cặp bất đồng tổng hợp rất nhỏ (b/c <= 2/3, p >= 0.250), khẳng định cả bốn phiên bản cải tiến đã giải quyết đồng đều điều kiện sạch và lóa sáng; (2) Trên Test_Enriched (N=210), MobileViT-S V9 vươn lên vượt có ý nghĩa CA-MS v2 ({-r_v2_mvt_enr['delta_f1_pp']:+.2f} pp, CI [{-r_v2_mvt_enr['ci_high_pp']:+.2f}, {-r_v2_mvt_enr['ci_low_pp']:+.2f}], tổng hợp p = {r_v2_mvt_enr['mcnemar_p']:.4f}), trong khi chênh lệch giữa CA-MS v2 với MSF-EffNet-B0 V5 ({r_v2_eb_enr['delta_f1_pp']:+.2f} pp, p = {r_v2_eb_enr['mcnemar_p']:.3f}) và CA-ResNet-18 ({r_v2_r18_enr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_enr['mcnemar_p']:.3f}) chưa có ý nghĩa thống kê; (3) Trên Test_Blur (N=720), CA-MS v2 vượt có ý nghĩa rất cao trên cả tổng hợp lẫn 3/3 hạt giống trước MSF-EffNet-B0 V5 ({r_v2_eb_blr['delta_f1_pp']:+.2f} pp, CI [{r_v2_eb_blr['ci_low_pp']:+.2f}, {r_v2_eb_blr['ci_high_pp']:+.2f}], p = {r_v2_eb_blr['mcnemar_p']:.2e}) và MobileViT-S V9 ({r_v2_mvt_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_mvt_blr['mcnemar_p']:.2e}), còn giữa CA-MS v2 và CA-ResNet-18 tương đương nhau về mặt thống kê ({r_v2_r18_blr['delta_f1_pp']:+.2f} pp, p = {r_v2_r18_blr['mcnemar_p']:.3f}), trong khi CA-ResNet-18 cũng vượt có ý nghĩa MSF-EffNet-B0 V5 ({r_r18_eb_blr['delta_f1_pp']:+.2f} pp, p = {r_r18_eb_blr['mcnemar_p']:.4f}).",
     )
 
     # ------------------------------------------------------------------
@@ -714,9 +752,10 @@ def build_chapter3(
     # ------------------------------------------------------------------
     doc.add_heading("3.9. Ma trận Lựa chọn Triển khai Thực tế và Hệ thống Notebook Tái lập", level=2)
     deploy_rows = [
-        ["Độ chính xác tổng thể & tham số gọn nhẹ (3.125M, 0.457G)", "CA-MS-MobileNetV2 v2 (V2-D)", "3.125M / 0.457G / 12.16 MB (deploy); dẫn đầu Clean (99.91%), Glare (98.89%), Blur 69.85%; lưu ý T4 latency 10.04 ms."],
-        ["Dây chuyền rung lắc mạnh (Motion Blur nặng) có GPU chuyên dụng", "ResNet-18", "Đạt đỉnh Blur 75.14% & độ trễ 3.36 ms trên Kaggle Tesla T4, chấp nhận dung lượng 42.72 MB."],
-        ["Môi trường chiếu sáng ổn định, đa nguồn máy ảnh (không Blur)", "EfficientNet-B0", "Đạt 89.93% trên Test_Enriched (0.414G MACs, 8.30 ms T4), nhưng tránh dùng khi có Blur."],
+        ["Thiết bị biên nhẹ nhất, ưu tiên cân bằng & kháng Motion Blur", "CA-MS-MobileNetV2 v2 (V2-D)", "3.125M / 0.457G / 12.16 MB (deploy); dẫn đầu Clean (99.91%) & Blur (69.85%), Glare 98.89%, T4 10.04 ms."],
+        ["Dây chuyền tốc độ GPU tối đa & lóa sáng mạnh (Specular Glare)", "CA-ResNet-18", "Độ trễ nhanh nhất 3.79 ms T4 & dẫn đầu Glare 99.54% (Blur 68.64%), chấp nhận dung lượng 44.36 MB (11.606M)."],
+        ["Dây chuyền đa nguồn máy ảnh / thay đổi nhà máy (Domain Shift)", "MobileViT-S V9 Clean", "Đạt đỉnh Test_Enriched 92.05% & Clean 99.72% (5.511M deploy), đánh đổi 1.472G MACs & 12.05 ms T4."],
+        ["Ngân sách MACs tối thiểu (0.444G) & cân bằng ngoài miền", "MSF-EfficientNet-B0 V5", "Đạt 99.81% Clean, 89.76% Enriched, 98.89% Glare & 9.74 ms T4 trong 0.444G MACs (Blur 63.50%)."],
     ]
     add_styled_table(
         doc,
@@ -735,8 +774,8 @@ def build_chapter3(
         ["src/datasets/roi_extractor.py & steel_dataset.py", "Trích xuất ROI đa nguồn, khóa MANIFEST_LOCK SHA256 (0 leakage), bộ nạp RAM/Disk cache NCHW."],
         ["src/datasets/transforms.py", "Biểu diễn 3 kênh miền fusion_3ch [Gray | CLAHE | Bilateral+Sobel] và xoay đệm BORDER_REFLECT_101."],
         ["src/models/blur_pool.py & rep_ms_dw.py", "Cài đặt BlurPool2d [1,2,1] 0 tham số và RepMSDW 5 nhánh -> 1 lớp DWConv 5x5 qua switch_to_deploy()."],
-        ["src/models/ca_ms_mobilenet_v2_v2.py & external_backbones.py", "Cài đặt CAMSMobileNetV2V2 (FastCA, V2-A..D) và wrapper thống nhất ResNet-18, EfficientNet-B0, MobileViT-S."],
-        ["src/engine/trainer.py & scripts/run_unified_4model_benchmark.py", "Huấn luyện 80 epoch (vá AMP scaler.get_scale()), đo độ trễ same-device và xuất bảng/hình 600-DPI."],
+        ["src/models/ca_ms_mobilenet_v2_v2.py & team_upgraded_backbones.py", "Cài đặt CAMSMobileNetV2V2 (V2-A..D, deploy=True) và adapter strict=True cho CA-ResNet-18, MSF-EffNet-B0 V5, MobileViT-S V9."],
+        ["src/engine/trainer.py & scripts/export_deploy_checkpoints.py", "Huấn luyện 80 epoch (vá AMP scaler.get_scale()), xuất checkpoint deploy 1 nhánh & benchmark đồng nhất."],
     ]
     add_styled_table(
         doc,

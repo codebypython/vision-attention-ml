@@ -69,7 +69,7 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
     )
     add_body_p(
         doc,
-        "Bốn mục tiêu khoa học trọng tâm của đồ án bao gồm: (1) Xây dựng pipeline làm giàu dữ liệu đa nguồn chống rò rỉ và biểu diễn 3 kênh miền; (2) Huấn luyện và đối chứng công bằng bốn họ kiến trúc tiêu biểu gồm Classic Residual CNN (ResNet-18), Compound-Scaled MBConv+SE (EfficientNet-B0), Hybrid CNN–Transformer (MobileViT-S), và Lightweight Attention CNN (CA-MS-MobileNetV2 v2); (3) Thiết kế kiến trúc nâng cấp CA-MS-MobileNetV2 v2 (V2-D) giải quyết điểm yếu nhòe chuyển động của mạng nhẹ thông qua Anti-Aliased BlurPool2d, RepMSDW tái tham số hóa cấu trúc và FastCA trong giới hạn <= 3.95M tham số và <= 0.55G MACs; và (4) Kiểm chứng toàn diện bằng suy giảm lũy tiến, không gian đặc trưng t-SNE/Silhouette/DBI, kiểm định thống kê McNemar/Bootstrap và Grad-CAM.",
+        "Bốn mục tiêu khoa học trọng tâm của đồ án bao gồm: (1) Xây dựng pipeline làm giàu dữ liệu đa nguồn chống rò rỉ và biểu diễn 3 kênh miền; (2) Huấn luyện và đối chứng công bằng bốn kiến trúc nâng cấp đại diện bốn họ mô hình gồm CA-ResNet-18, MSF-EfficientNet-B0 V5, MobileViT-S V9 Clean và CA-MS-MobileNetV2 v2 (V2-D); (3) Thiết kế kiến trúc V2-D giải quyết điểm yếu nhòe chuyển động của mạng nhẹ thông qua Anti-Aliased BlurPool2d, RepMSDW tái tham số hóa cấu trúc và FastCA trong giới hạn <= 3.95M tham số và <= 0.55G MACs (kèm nghiên cứu cắt bỏ từng thành phần V2 trên Kaggle T4); và (4) Kiểm chứng toàn diện bằng suy giảm lũy tiến, không gian đặc trưng t-SNE/Silhouette/DBI, kiểm định thống kê McNemar/Cluster Bootstrap không giả lặp và Grad-CAM.",
     )
 
     rq_rows = [
@@ -92,7 +92,7 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
         ["Đối tượng phân loại", "6 lớp khuyết tật thép cán nóng: crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches (ROI 224 x 224 px)."],
         ["Nguồn dữ liệu", "NEU-DET (1.800 ảnh), Severstal Steel (700 ROI đơn nhãn cho 4 lớp), X-SDD (350 ROI cho 2 lớp) -> 2.850 ROI gốc (475/lớp)."],
         ["Phân chia tập mẫu", "train_aug (6.600), val (342), test_neu_clean (360), test_enriched (210), test_blur (720: 7px+11px), test_glare (360)."],
-        ["5 Mô hình đối chứng", "MobileNetV2 (Baseline gốc) + 4 mô hình chính thức: ResNet-18 (Ngọc), EfficientNet-B0 (Huyền), MobileViT-S (Châu Anh), CA-MS v2 V2-D (Kiên)."],
+        ["5 Mô hình đối chứng", "MobileNetV2 (Baseline gốc) + 4 kiến trúc nâng cấp chính thức: CA-ResNet-18 (Ngọc), MSF-EfficientNet-B0 V5 (Huyền), MobileViT-S V9 Clean (Châu Anh), CA-MS v2 V2-D (Kiên)."],
         ["Ablation nội bộ CA-MS", "CBAM-MobileNetV2 & CA-MS-MobileNetV2 v1 (chỉ dùng trong Mục 3.6 để kiểm chứng tiến hóa kiến trúc lên V2-D)."],
         ["Phương pháp kiểm chứng", "Đánh giá 3 seeds (Mean +/- Std, ddof=1), OvR ROC-AUC/PR-AP, McNemar exact test, Paired Bootstrap 95% CI (B=2000), t-SNE, Grad-CAM."],
     ]
@@ -113,7 +113,7 @@ def build_chapter1(doc: Document, main_stats: dict) -> None:
     doc.add_heading("1.5. Ý nghĩa Khoa học, Thực tiễn và Bố cục Báo cáo", level=2)
     add_body_p(
         doc,
-        f"Về mặt khoa học, báo cáo làm rõ bản chất đánh đổi Pareto giữa bốn họ kiến trúc học sâu khi huấn luyện từ đầu trên ảnh kim loại công nghiệp: ResNet-18 đạt đỉnh kháng nhòe ({main_stats['resnet18']['blur_f1_mean']:.2f}%) nhưng nặng 11.18M tham số; EfficientNet-B0 mạnh ngoài miền ({main_stats['efficientnet_b0']['enriched_f1_mean']:.2f}%) nhưng sụp đổ vi mô crazing khi nhòe; MobileViT-S bộc lộ hạn chế thiếu thiên kiến quy nạp khi dữ liệu cỡ vừa; trong khi CA-MS-MobileNetV2 v2 (V2-D, 3.125M deploy) cân bằng xuất sắc giữa độ chính xác sạch ({main_stats['ca_ms_mobilenetv2_v2']['neu_clean_f1_mean']:.2f}%), lóa sáng ({main_stats['ca_ms_mobilenetv2_v2']['glare_f1_mean']:.2f}%) và bước nhảy +7.84 điểm phần trăm trên Blur so với thế hệ v1.",
+        f"Về mặt khoa học, báo cáo làm rõ bản chất đánh đổi Pareto giữa bốn kiến trúc nâng cấp khi huấn luyện từ đầu dưới cùng Hợp đồng Công bằng: CA-ResNet-18 ({main_stats['resnet18']['glare_f1_mean']:.2f}% Glare, 3.79 ms T4) đạt đỉnh lóa sáng và tốc độ GPU; MSF-EfficientNet-B0 V5 ({main_stats['efficientnet_b0']['blur_f1_mean']:.2f}% Blur, +9.40 pp so với B0 gốc) cải thiện mạnh độ bền nhòe với 0.444G MACs; MobileViT-S V9 Clean ({main_stats['mobilevit_s']['enriched_f1_mean']:.2f}% Enriched, +11.83 pp so với V1 gốc) dẫn đầu tổng quát hóa ngoài miền; trong khi CA-MS-MobileNetV2 v2 (V2-D, 3.125M deploy) nhẹ nhất về tham số và dẫn đầu đồng thời Clean ({main_stats['ca_ms_mobilenetv2_v2']['neu_clean_f1_mean']:.2f}%) lẫn Test_Blur ({main_stats['ca_ms_mobilenetv2_v2']['blur_f1_mean']:.2f}%, +7.84 pp so với v1).",
     )
     add_body_p(
         doc,

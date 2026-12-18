@@ -16,6 +16,9 @@ SUPPORTED_MODELS = (
     "resnet18",
     "efficientnet_b0",
     "mobilevit_s",
+    "ca_resnet18",
+    "msf_efficientnet_b0_v5",
+    "mobilevit_s_v9",
 )
 
 
@@ -34,6 +37,8 @@ def build_model(
     ca_mode: str = "all_blocks",
     deploy: bool = False,
     stochastic_depth_prob: float = 0.2,
+    drop_path_rate: float = 0.15,
+    fusion_resolution: int = 14,
 ) -> nn.Module:
     """Instantiate one of the benchmark architectures with train-from-scratch initialization."""
     if not isinstance(model_name, str) or not model_name.strip():
@@ -103,6 +108,34 @@ def build_model(
         from src.models.external_backbones import MobileViTSSteel
 
         return MobileViTSSteel(num_classes=num_classes, dropout=dropout)
+
+    if key == "ca_resnet18":
+        from src.models.team_upgraded_backbones import CAResNet18Steel
+
+        return CAResNet18Steel(
+            num_classes=num_classes,
+            dropout=dropout,
+            drop_path_rate=drop_path_rate,
+        )
+
+    if key == "msf_efficientnet_b0_v5":
+        from src.models.team_upgraded_backbones import MSFEfficientNetB0V5Steel
+
+        return MSFEfficientNetB0V5Steel(
+            num_classes=num_classes,
+            dropout=dropout,
+            stochastic_depth_prob=stochastic_depth_prob,
+            fusion_resolution=fusion_resolution,
+        )
+
+    if key == "mobilevit_s_v9":
+        from src.models.team_upgraded_backbones import MobileViTSV9Steel
+
+        return MobileViTSV9Steel(
+            num_classes=num_classes,
+            dropout=dropout,
+            deploy=deploy,
+        )
 
     raise ValueError(
         f"Unknown model_name {model_name!r}. Supported models: {SUPPORTED_MODELS}."

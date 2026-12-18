@@ -111,21 +111,21 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
         ],
         [
             "Phan Thị Như Ngọc\n(Lớp: 23T_Nhat1)",
-            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Classic Heavy Residual CNN với mô hình ResNet-18 (11.180M tham số, 1.824G MACs, Stem 7x7 + 4 tầng BasicBlock skip connection).\n"
-            "• Phân tích vai trò kết nối phần dư và trường tiếp nhận lớn trong khả năng chống chịu nhòe chuyển động (Motion Blur 7px & 11px) và xuất bộ Confusion Matrix / Grad-CAM đối chứng.",
-            "https://github.com/nhungoc16005/vision-attention-ml/tree/feat/resnet18 (Release resnet18-v1.0.0)",
+            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Residual CNN nâng cấp với mô hình CA-ResNet-18 (11.606M tham số, 1.824G MACs, DropPath 0.15 + CA3/CA4 r=32 + hợp nhất Stage 3–4).\n"
+            "• Phân tích đánh đổi thực nghiệm giữa ResNet-18 gốc (75.14% Blur) và CA-ResNet-18 (đạt đỉnh nhóm Test_Glare 99.54% và 3.79 ms T4, nhưng tụt Blur xuống 68.64% do CA3 nén 32:1).",
+            "https://github.com/nhungoc16005/resnet18_steel_results (Release ca-resnet18-v1.0.0)",
         ],
         [
             "Nguyễn Thanh Huyền\n(Lớp: 23T_Nhat2)",
-            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Compound-Scaled MBConv + Squeeze-and-Excitation với mô hình EfficientNet-B0 (4.015M tham số, 0.414G MACs).\n"
-            "• Khảo sát độ nhạy của cơ chế chú ý kênh toàn cục (SE) trên tập đa nguồn ngoài miền Test_Enriched và điểm gãy độ nhạy trên lớp khuyết tật vi mô crazing dưới điều kiện nhòe chuyển động.",
-            "https://github.com/Chizk23/efficientnet_b0_results (nhánh main)",
+            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Compound-Scaled MBConv nâng cấp với mô hình MSF-EfficientNet-B0 V5 (4.263M tham số, 0.444G MACs, hợp nhất đa tỷ lệ 14x14 + DW 3x3/5x5 + CoordAtt r=8).\n"
+            "• Khắc phục điểm yếu Blur của EfficientNet-B0 gốc (+9.40 pp lên 63.50%) và khôi phục độ ổn định Test_Glare (98.89%), giữ nguyên 100% Hợp đồng Công bằng (không EMA, không auxiliary loss).",
+            "https://github.com/Chizk23/efficientnet_b0_results/tree/msf-v5-results",
         ],
         [
             "Lê Nguyễn Châu Anh\n(Lớp: 23T_Nhat2)",
-            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Hybrid CNN – Vision Transformer với mô hình MobileViT-S (4.929M tham số, 1.420G MACs, kết hợp MV2 cục bộ và Multi-Head Self-Attention).\n"
-            "• Phân tích hạn chế về thiên kiến quy nạp không gian của khối Self-Attention khi huấn luyện từ đầu trên tập dữ liệu công nghiệp cỡ vừa (6.600 ảnh) và đánh giá chi phí suy luận CPU/GPU.",
-            "https://github.com/lemonsodacute/vision-attention-ml/tree/codex/mobilevit-s-colab (Release mobilevit-s-bs32-3seeds-80ep)",
+            "• Nghiên cứu, triển khai và huấn luyện độc lập 3 seeds (42, 123, 2026) họ kiến trúc Hybrid CNN – Vision Transformer nâng cấp với mô hình MobileViT-S V9 Clean (5.511M deploy, 1.472G MACs, BlurPool 5-tap/3-tap + RepMSDW + DropPath 0.05 + SE + ResCA + hợp nhất 0.35).\n"
+            "• Khắc phục triệt để điểm yếu thiếu thiên kiến quy nạp của MobileViT-S V1 khi train từ đầu, xác lập kỷ lục ngoài miền Test_Enriched (92.05%) và tăng +9.68 pp trên Test_Blur.",
+            "https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/main",
         ],
     ]
     add_styled_table(
@@ -152,11 +152,11 @@ def build_front_matter(doc: Document, project_root: Path, main_stats: dict) -> N
     )
     add_body_p(
         doc,
-        "Đồ án giải quyết bài toán trên qua ba trụ cột: (1) Mở rộng dữ liệu đa nguồn chống rò rỉ từ NEU-DET, Severstal và X-SDD lên 2.850 ROI gốc (475 ảnh/lớp) và 6.600 ảnh huấn luyện tăng cường đệm phản chiếu gương, kết hợp biểu diễn 3 kênh miền fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel]; (2) Tổ chức nghiên cứu đối chứng công bằng 5 mô hình (MobileNetV2 Baseline làm gốc + 4 họ kiến trúc độc lập do 4 thành viên phụ trách: ResNet-18, EfficientNet-B0, MobileViT-S, CA-MS-MobileNetV2 v2; tổng 15 checkpoint chính thức, kèm 6 checkpoint ablation nội bộ nhánh CA-MS) trên nền tảng Kaggle/Colab Tesla T4; và (3) Đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp Anti-Aliased Wide Stem + BlurPool2d, tích chập sâu đa tỷ lệ tái tham số hóa RepMSDW (gộp đại số 5 nhánh thành 1 lớp DWConv 5x5 khi suy luận với sai số <= 3.58e-7) và FastCoordinateAttention.",
+        "Đồ án giải quyết bài toán trên qua ba trụ cột: (1) Mở rộng dữ liệu đa nguồn chống rò rỉ từ NEU-DET, Severstal và X-SDD lên 2.850 ROI gốc (475 ảnh/lớp) và 6.600 ảnh huấn luyện tăng cường đệm phản chiếu gương, kết hợp biểu diễn 3 kênh miền fusion_3ch [Grayscale | CLAHE | Bilateral+Sobel]; (2) Tổ chức nghiên cứu đối chứng công bằng 5 mô hình (MobileNetV2 Baseline làm gốc + 4 kiến trúc nâng cấp độc lập do 4 thành viên phụ trách: CA-ResNet-18, MSF-EfficientNet-B0 V5, MobileViT-S V9 Clean, CA-MS-MobileNetV2 v2; tổng 15 checkpoint chính thức, kèm 9 checkpoint ablation nội bộ nhánh CA-MS v1/v2) trên nền tảng Kaggle Tesla T4; và (3) Đề xuất CA-MS-MobileNetV2 v2 (V2-D) tích hợp Anti-Aliased Wide Stem + BlurPool2d, tích chập sâu đa tỷ lệ tái tham số hóa RepMSDW (gộp đại số 5 nhánh thành 1 lớp DWConv 5x5 khi suy luận với sai số <= 3.58e-7) và FastCoordinateAttention.",
     )
     add_body_p(
         doc,
-        f"Kết quả đánh giá đồng chuẩn cho thấy cấu trúc đánh đổi Pareto rõ nét: CA-MS-MobileNetV2 v2 (V2-D, 3.125M tham số, 0.457G MACs, 10.04 ms Kaggle Tesla T4) dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%) và Test_Glare ({v2d['glare_f1_mean']:.2f}%), đồng thời đạt Test_Blur {v2d['blur_f1_mean']:.2f}% (tăng +7.84 điểm phần trăm so với CA-MS v1 và vượt +15.75 đến +15.88 điểm phần trăm so với EfficientNet-B0 và MobileViT-S). ResNet-18 (11.180M, 1.824G MACs, 3.36 ms T4) dẫn đầu khả năng kháng nhòe ({r18['blur_f1_mean']:.2f}%) nhưng đánh đổi kích thước gấp 3.58 lần; EfficientNet-B0 (4.015M, 0.414G MACs, 8.30 ms T4) dẫn đầu sát nút trên Test_Enriched ({eb0['enriched_f1_mean']:.2f}% so với {v2d['enriched_f1_mean']:.2f}% của V2-D) nhưng sụp đổ trên lớp crazing khi nhòe; còn MobileViT-S (4.929M, 1.420G MACs) đạt {mvt['neu_clean_f1_mean']:.2f}% trên tập sạch nhưng giảm xuống {mvt['enriched_f1_mean']:.2f}% (Enriched) và {mvt['blur_f1_mean']:.2f}% (Blur) do thiếu thiên kiến quy nạp không gian khi huấn luyện từ đầu.",
+        f"Kết quả đánh giá đồng chuẩn cho thấy cả 4 phiên bản nâng cấp đều đạt độ chính xác sạch bão hòa (99.72% – 99.91% NEU_Clean) và hình thành cấu trúc đánh đổi Pareto rõ nét: CA-MS-MobileNetV2 v2 (V2-D, 3.125M deploy, 0.457G MACs, 10.04 ms Kaggle T4) nhẹ nhất về tham số và dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%) và Test_Blur ({v2d['blur_f1_mean']:.2f}%, +7.84 pp so với v1; nghiên cứu cắt bỏ V2 xác nhận RepMSDW đóng góp +19.86 pp và BlurPool +15.78 pp). MobileViT-S V9 Clean (5.511M deploy, 1.472G MACs, 12.05 ms T4) đạt bước nhảy ngoạn mục +11.83 pp trên Test_Enriched để dẫn đầu toàn nhóm ({mvt['enriched_f1_mean']:.2f}%). CA-ResNet-18 (11.606M, 1.824G MACs, 3.79 ms T4) nhanh nhất GPU và dẫn đầu Test_Glare ({r18['glare_f1_mean']:.2f}%), trong khi MSF-EfficientNet-B0 V5 (4.263M, 0.444G MACs, 9.74 ms T4) cải thiện +9.40 pp trên Blur ({eb0['blur_f1_mean']:.2f}%) và giữ cân bằng ngoài miền ({eb0['enriched_f1_mean']:.2f}%).",
     )
 
     # ------------------------------------------------------------------

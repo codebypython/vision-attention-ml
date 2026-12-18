@@ -135,12 +135,12 @@ def _load_normalized_history(model_key: str, seed: int) -> dict[str, np.ndarray]
 
 
 def _inspect_model_profiles() -> dict[str, Any]:
-    """Inspect real PyTorch layer/stage parameter counts for all 4 models."""
+    """Inspect real PyTorch layer/stage parameter counts for all 4 upgraded models."""
     profiles: dict[str, Any] = {}
     configs = {
-        "resnet18": ("resnet18", {}),
-        "efficientnet_b0": ("efficientnet_b0", {}),
-        "mobilevit_s": ("mobilevit_s", {}),
+        "resnet18": ("ca_resnet18", {"num_classes": 6, "dropout": 0.2, "drop_path_rate": 0.15}),
+        "efficientnet_b0": ("msf_efficientnet_b0_v5", {"num_classes": 6, "dropout": 0.2, "stochastic_depth_prob": 0.2, "fusion_resolution": 14}),
+        "mobilevit_s": ("mobilevit_s_v9", {"num_classes": 6, "dropout": 0.2, "deploy": True}),
         "ca_ms_mobilenetv2_v2": (
             "ca_ms_mobilenetv2_v2",
             {
@@ -163,22 +163,21 @@ def _inspect_model_profiles() -> dict[str, Any]:
             parts = [
                 ("Stem (Conv 7x7 s=2 + BN + ReLU + MaxPool 3x3 s=2)", [b.conv1, b.bn1]),
                 ("Stage 1 (2x BasicBlock 3x3, C=64, 56x56)", [b.layer1]),
-                ("Stage 2 (2x BasicBlock 3x3, C=128, 28x28)", [b.layer2]),
-                ("Stage 3 (2x BasicBlock 3x3, C=256, 14x14)", [b.layer3]),
-                ("Stage 4 (2x BasicBlock 3x3, C=512, 7x7)", [b.layer4]),
-                ("Classifier Head (GAP + Linear 512->6)", [b.fc]),
+                ("Stage 2 (2x DropPath BasicBlock 3x3, C=128, 28x28)", [b.layer2]),
+                ("Stage 3 (2x DropPath BasicBlock + CA3, C=256, 14x14)", [b.layer3, m.ca3]),
+                ("Stage 4 (2x DropPath BasicBlock + CA4, C=512, 7x7)", [b.layer4, m.ca4]),
+                ("Fusion (768->512) + Classifier Head (512->6)", [m.fusion, b.fc]),
             ]
         elif key == "efficientnet_b0":
-            b = m.backbone
-            feats = b.features
-            parts = [(f"Stage {i} ({type(feats[i]).__name__})", [feats[i]]) for i in range(len(feats))]
-            parts.append(("Classifier Head (GAP + Dropout 0.2 + Linear 1280->6)", [b.classifier]))
+            feats = m.features
+            parts = [(f"Backbone Stage {i} ({type(feats[i]).__name__})", [feats[i]]) for i in range(len(feats))]
+            parts.append(("CA5 + MSF Proj (3/5/8 -> 14x14) + Head + Classifier (256->6)", [m.ca5, m.proj3, m.proj5, m.proj8, m.conv_head, m.post_fuse_downsample, m.classifier]))
         elif key == "mobilevit_s":
             b = m.backbone
-            parts = [("Stem (Conv 3x3 s=2, C=16, 112x112)", [b.stem])]
+            parts = [("Stem (Conv 3x3 + 5-tap BlurPool s=2, C=16, 112x112)", [b.stem])]
             for i, st in enumerate(b.stages):
                 parts.append((f"Stage {i+1} ({type(st).__name__})", [st]))
-            parts.append(("Final Conv 1x1 (C=640) + Head (GAP + Linear 640->6)", [b.final_conv, b.head]))
+            parts.append(("Cross-Stage Fusion (Mean+Std) + Final Conv 1x1 + Head (640->6)", [m.fusion, b.final_conv, b.head]))
         else:
             parts = [
                 ("Stem (Wide Conv 3x3 + BlurPool s=2 + DWConv 5x5, C=40, 112x112)", [m.stem]),
@@ -521,6 +520,11 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Recompute statistical_tests.{json,csv} only without overwriting figures_v3 plots.",
     )
+    parser.add_argument(
+        "--no-legacy-plots",
+        action="store_true",
+        help="Recompute all deep analysis JSON/CSV files without overwriting figures_v3 plots.",
+    )
     args = parser.parse_args(argv)
 
     out_dir = PROJECT_ROOT / "reports/unified_4models/deep_analysis"
@@ -582,7 +586,7 @@ def main(argv: list[str] | None = None) -> None:
 
         for entry in entries:
             seed = int(entry["seed"])
-            model, _, deploy_diff = _load_external_checkpoint(key, PROJECT_ROOT / entry["path"], entry.get("model_kwargs", {}), device)
+            model, _, deploy_diff = _load_external_checkpoint(key, PROJECT_ROOT / entry["path"], entry.get("model_kwargs", {}), device, arch_key=entry.get("arch_key"))
             for sk, loader in loaders.items():
                 feats, logits, lbls = _extract_features_and_logits(model, loader, device)
                 probs = torch.softmax(torch.from_numpy(logits), dim=1).numpy()
@@ -774,8 +778,8 @@ def main(argv: list[str] | None = None) -> None:
     (out_dir / "statistical_tests.json").write_text(json.dumps(stats_rows, indent=2, ensure_ascii=False), encoding="utf-8")
     pd.DataFrame(stats_rows).to_csv(out_dir / "statistical_tests.csv", index=False)
 
-    if args.stats_only:
-        print(f"[DEEP_EVAL] --stats-only complete: wrote {len(stats_rows)} rows to {out_dir / 'statistical_tests.json'}")
+    if args.stats_only or args.no_legacy_plots:
+        print(f"[DEEP_EVAL] --stats-only/--no-legacy-plots complete: wrote {len(stats_rows)} rows to {out_dir / 'statistical_tests.json'}")
         return
 
     # 4. Generate all 24 600-DPI figures

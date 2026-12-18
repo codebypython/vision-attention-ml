@@ -169,9 +169,9 @@ def build_pipeline_fusion_svg() -> tuple[str, int, int]:
     s.append(_txt(759, 168, "Warmup 5 ep + Cosine (1e-5) | LS=0.05 | 3 Seeds", 9.4, "mono"))
 
     models = [
-        ("ResNet-18 (Phan Thị Như Ngọc)", "11.180M | 1.824G | Classic Residual CNN", PALETTE["navy_fill"], PALETTE["navy"]),
-        ("EfficientNet-B0 (Nguyễn Thanh Huyền)", "4.015M | 0.414G | Compound MBConv + SE", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("MobileViT-S (Lê Nguyễn Châu Anh)", "4.929M | 1.420G | Hybrid CNN-Transformer", PALETTE["ochre_fill"], PALETTE["ochre"]),
+        ("CA-ResNet-18 (Phan Thị Như Ngọc)", "11.606M | 1.824G | CA3/CA4 + DropPath + Fusion", PALETTE["navy_fill"], PALETTE["navy"]),
+        ("MSF-EffNet-B0 V5 (Nguyễn Thanh Huyền)", "4.263M | 0.444G | MSF 14x14 + DW3/5 + CA", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("MobileViT-S V9 Clean (Lê Nguyễn Châu Anh)", "5.511M (Deploy) | 1.472G | BlurPool+RepMS+DropPath", PALETTE["ochre_fill"], PALETTE["ochre"]),
         ("CA-MS-MobileNetV2 v2 (Nguyễn Trung Kiên)", "3.125M (Deploy) | 0.457G | BlurPool+RepMSDW+FastCA", PALETTE["rose_fill"], PALETTE["rose"]),
     ]
     for i, (m_t, m_s, fc, ec) in enumerate(models):
@@ -210,19 +210,19 @@ def build_resnet18_svg() -> tuple[str, int, int]:
     """Build fig_arch_01_resnet18: 1240x650 3-panel architecture blueprint."""
     w, h = 1240, 650
     s = [_svg_header(w, h)]
-    s.append(_txt(w / 2, 28, "Kiến trúc Họ Classic Residual CNN: ResNet-18 (Phan Thị Như Ngọc)", 15.5, "t bold", fill=PALETTE["navy"]))
-    s.append(_txt(w / 2, 47, "Kết nối tắt đồng nhất (Identity Skip Connection) và Stem 7x7 bảo toàn biên thô khi ảnh bị nhòe chuyển động", 10.8, "sub"))
+    s.append(_txt(w / 2, 28, "Kiến trúc Nâng cấp CA-ResNet-18 (Phan Thị Như Ngọc)", 15.5, "t bold", fill=PALETTE["navy"]))
+    s.append(_txt(w / 2, 47, "ResNet-18 + DropPath (0.15) + Coordinate Attention (CA3/CA4) + Hợp nhất Stage 3-4 (768 -> 512)", 10.8, "sub"))
 
     # Panel (a) Macro Flow (x=18..438)
-    s.append(_panel_card(18, 66, 420, 566, "(a) Luồng vĩ mô ResNet-18", PALETTE["navy"]))
+    s.append(_panel_card(18, 66, 420, 566, "(a) Luồng vĩ mô CA-ResNet-18", PALETTE["navy"]))
     stages = [
         ("Đầu vào [B, 3, 224, 224]", "Biểu diễn fusion_3ch (Z-score)", PALETTE["slate_fill"], PALETTE["slate_stroke"], 46),
         ("Stem: Conv 7x7 s=2 + BN + ReLU", "MaxPool 3x3 s=2 -> [64 x 56 x 56] (0.09%)", PALETTE["navy_fill"], PALETTE["navy_stroke"], 54),
-        ("Stage 1: 2x BasicBlock (C=64)", "[64 x 56 x 56] | RF: 19->27 px | 1.32%", "#FFFFFF", PALETTE["navy_stroke"], 52),
-        ("Stage 2: 2x BasicBlock (s=2, C=128)", "[128 x 28 x 28] | RF: 43->59 px | 4.70%", "#FFFFFF", PALETTE["navy_stroke"], 52),
-        ("Stage 3: 2x BasicBlock (s=2, C=256)", "[256 x 14 x 14] | RF: 99->131 px | 18.78%", "#FFFFFF", PALETTE["navy_stroke"], 52),
-        ("Stage 4: 2x BasicBlock (s=2, C=512)", "[512 x 7 x 7] | RF: 211->275 px | 75.08%", PALETTE["plum_fill"], PALETTE["plum_stroke"], 54),
-        ("GAP + Linear (512 -> 6 lớp)", "3,078 tham số (0.03%)", PALETTE["teal_fill"], PALETTE["teal_stroke"], 46),
+        ("Stage 1: 2x BasicBlock (C=64)", "[64 x 56 x 56] | RF: 19->27 px | 1.27%", "#FFFFFF", PALETTE["navy_stroke"], 52),
+        ("Stage 2: 2x DropPath BasicBlock (C=128)", "[128 x 28 x 28] | s=2 | 4.53%", "#FFFFFF", PALETTE["navy_stroke"], 52),
+        ("Stage 3: 2x DropPath + CA3 (r=32)", "[256 x 14 x 14] | Nhánh p3 -> Fusion", "#FFFFFF", PALETTE["navy_stroke"], 52),
+        ("Stage 4: 2x DropPath + CA4 (r=32)", "[512 x 7 x 7] | Nhánh p4 -> Grad-CAM", PALETTE["plum_fill"], PALETTE["plum_stroke"], 54),
+        ("Linear(768->512)+BN+ReLU + Drop + FC", "Hợp nhất p3+p4 -> 6 lớp (426K params)", PALETTE["teal_fill"], PALETTE["teal_stroke"], 46),
     ]
     cy = 114
     centers_y = []
@@ -282,22 +282,22 @@ def build_resnet18_svg() -> tuple[str, int, int]:
     # Panel (c) Specs & Inductive Bias (x=904..1222)
     s.append(_panel_card(904, 66, 318, 566, "(c) Tài nguyên & Đặc trưng quy nạp", PALETTE["navy"]))
     s.append(_spec_rows(920, 120, 286, [
-        ("Tổng số tham số", "11.180M", PALETTE["navy"]),
+        ("Tổng số tham số", "11.606M", PALETTE["navy"]),
         ("Chi phí tính toán (MACs)", "1.824G", PALETTE["navy"]),
-        ("Dung lượng checkpoint", "42.72 MB", PALETTE["slate_dark"]),
-        ("Độ trễ Kaggle Tesla T4", "3.36 ms", PALETTE["teal"]),
-        ("Trường tiếp nhận (RF)", "11 -> 275 px", PALETTE["navy"]),
-        ("Test_NEU_Clean (3 seeds)", "99.17 +/- 0.55%", PALETTE["navy"]),
-        ("Test_Enriched (3 seeds)", "85.63 +/- 2.70%", PALETTE["ochre"]),
-        ("Test_Blur (3 seeds)", "75.14 +/- 1.38%", PALETTE["teal"]),
+        ("Dung lượng checkpoint", "44.36 MB", PALETTE["slate_dark"]),
+        ("Độ trễ Kaggle Tesla T4", "3.79 ms", PALETTE["teal"]),
+        ("DropPath / CA3-CA4", "0.15 / r=32", PALETTE["navy"]),
+        ("Test_NEU_Clean (3 seeds)", "99.81 +/- 0.16%", PALETTE["navy"]),
+        ("Test_Enriched (3 seeds)", "88.14 +/- 2.65%", PALETTE["teal"]),
+        ("Test_Blur / Glare", "68.64% / 99.54%", PALETTE["teal"]),
     ]))
     s.append(_box(920, 466, 286, 150, PALETTE["navy_fill"], PALETTE["navy_stroke"], 1.4, 8))
     s.append(_txt(1063, 490, "Phân tích Thực nghiệm", 11.5, "t bold", fill=PALETTE["navy"]))
-    s.append(_txt(934, 514, "• Dẫn đầu Test_Blur (75.14%) và tốc", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 532, "  độ GPU (3.36 ms T4) nhờ Stem 7x7", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 550, "  kết hợp cộng phần dư giữ biên thô.", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 572, "• Đánh đổi: nặng gấp 3.58x tham số", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 590, "  và 3.99x MACs so với CA-MS v2.", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 514, "• Dẫn đầu Test_Glare (99.54%) và tốc", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 532, "  độ GPU (3.79 ms T4), Enriched +2.51 pp.", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 554, "• Đánh đổi: CA3 (nén 32:1) trước", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 572, "  layer4 làm Blur giảm -6.50 pp so", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 590, "  với ResNet-18 gốc (75.14%).", 10.0, "sub", anchor="start"))
 
     s.append("</svg>\n")
     return "".join(s), w, h
@@ -307,19 +307,19 @@ def build_efficientnet_b0_svg() -> tuple[str, int, int]:
     """Build fig_arch_02_efficientnet_b0: 1240x650 3-panel architecture blueprint."""
     w, h = 1240, 650
     s = [_svg_header(w, h)]
-    s.append(_txt(w / 2, 28, "Kiến trúc Họ Compound-Scaled CNN: EfficientNet-B0 (Nguyễn Thanh Huyền)", 15.5, "t bold", fill=PALETTE["teal"]))
-    s.append(_txt(w / 2, 47, "Mở rộng đồng đều (d=1.0, w=1.0, r=224) kết hợp khối nghẽn đảo ngược MBConv và chú ý kênh Squeeze-and-Excitation (SE)", 10.8, "sub"))
+    s.append(_txt(w / 2, 28, "Kiến trúc Nâng cấp MSF-EfficientNet-B0 V5 (Nguyễn Thanh Huyền)", 15.5, "t bold", fill=PALETTE["teal"]))
+    s.append(_txt(w / 2, 47, "Hợp nhất đa tỷ lệ tại 14x14 (Stages 3, 5, 8) + MultiScaleFuse (DW 3x3 + DW 5x5) + Coordinate Attention (r=8)", 10.8, "sub"))
 
     # Panel (a) Macro Flow (x=18..438)
-    s.append(_panel_card(18, 66, 420, 566, "(a) Luồng vĩ mô EfficientNet-B0", PALETTE["teal"]))
+    s.append(_panel_card(18, 66, 420, 566, "(a) Luồng vĩ mô MSF-EfficientNet-B0 V5", PALETTE["teal"]))
     stages = [
         ("Đầu vào [B, 3, 224, 224]", "Biểu diễn fusion_3ch (Z-score)", PALETTE["slate_fill"], PALETTE["slate_stroke"], 44),
-        ("Stem: Conv 3x3 s=2 + BN + SiLU", "[32 x 112 x 112] | 928 tham số (0.02%)", PALETTE["navy_fill"], PALETTE["navy_stroke"], 48),
-        ("Stage 1: MBConv1 (3x3, x1)", "[16 x 112 x 112] | 1,448 tham số (0.04%)", PALETTE["teal_fill"], PALETTE["teal_stroke"], 46),
-        ("Stage 2-3: MBConv6 (3x3 / 5x5, x2)", "[24 x 56^2 -> 40 x 28^2] | 1.58% tham số", PALETTE["teal_fill"], PALETTE["teal_stroke"], 50),
-        ("Stage 4-5: MBConv6 (3x3 / 5x5, x3)", "[80 x 14^2 -> 112 x 14^2] | 19.58% tham số", PALETTE["teal_fill"], PALETTE["teal_stroke"], 50),
-        ("Stage 6-7: MBConv6 (5x5 / 3x3, x4/x1)", "[192 x 7^2 -> 320 x 7^2] | 68.33% tham số", PALETTE["teal_fill"], PALETTE["teal_stroke"], 52),
-        ("Conv 1x1 [1280x7x7] + GAP + Drop(0.2) + FC", "419,846 tham số (10.45%) -> 6 lớp", PALETTE["navy_fill"], PALETTE["navy_stroke"], 50),
+        ("Stem + Stages 1-3 (MBConv)", "f3 [40x28x28] -> proj3 + AvgPool -> 96x14^2", PALETTE["navy_fill"], PALETTE["navy_stroke"], 48),
+        ("Stages 4-5 + CA5 (r=8)", "f5 [112x14x14] -> proj5 (DW 3x3) -> 96x14^2", PALETTE["teal_fill"], PALETTE["teal_stroke"], 46),
+        ("Stages 6-8 (MBConv6 + Conv1x1)", "f8 [1280x7x7] -> proj8 + Upsample -> 96x14^2", PALETTE["teal_fill"], PALETTE["teal_stroke"], 50),
+        ("Concat [288x14x14] + MultiScaleFuse", "Split 144|144 (DW 3x3 + DW 5x5) -> 256x14^2", PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 50),
+        ("CoordAtt (256, r=8) + Downsample", "DW 3x3 + AvgPool s=2 -> [256 x 7 x 7]", PALETTE["teal_fill"], PALETTE["teal_stroke"], 52),
+        ("GAP + Drop(0.2) + Linear (256 -> 6)", "Đầu ra 6 lớp chuẩn (Single CE Loss)", PALETTE["navy_fill"], PALETTE["navy_stroke"], 50),
     ]
     cy = 114
     ys = []
@@ -381,22 +381,22 @@ def build_efficientnet_b0_svg() -> tuple[str, int, int]:
     # Panel (c) Specs & Empirical Insights (x=904..1222)
     s.append(_panel_card(904, 66, 318, 566, "(c) Tài nguyên & Đặc trưng quy nạp", PALETTE["teal"]))
     s.append(_spec_rows(920, 120, 286, [
-        ("Tổng số tham số", "4.015M", PALETTE["teal"]),
-        ("Chi phí tính toán (MACs)", "0.414G", PALETTE["teal"]),
-        ("Dung lượng checkpoint", "15.60 MB", PALETTE["slate_dark"]),
-        ("Độ trễ Kaggle Tesla T4", "8.30 ms", PALETTE["teal"]),
-        ("Compound Scaling", "d=1.0, w=1.0, r=224", PALETTE["navy"]),
-        ("Test_NEU_Clean (3 seeds)", "99.07 +/- 0.42%", PALETTE["navy"]),
-        ("Test_Enriched (3 seeds)", "89.93 +/- 1.44%", PALETTE["teal"]),
-        ("Test_Blur (3 seeds)", "54.10 +/- 7.51%", PALETTE["rose"]),
+        ("Tổng số tham số", "4.263M", PALETTE["teal"]),
+        ("Chi phí tính toán (MACs)", "0.444G", PALETTE["teal"]),
+        ("Dung lượng checkpoint", "16.57 MB", PALETTE["slate_dark"]),
+        ("Độ trễ Kaggle Tesla T4", "9.74 ms", PALETTE["teal"]),
+        ("Độ phân giải MSF / CA", "14x14 / r=8", PALETTE["navy"]),
+        ("Test_NEU_Clean (3 seeds)", "99.81 +/- 0.16%", PALETTE["navy"]),
+        ("Test_Enriched (3 seeds)", "89.76 +/- 1.08%", PALETTE["teal"]),
+        ("Test_Blur / Glare", "63.50% / 98.89%", PALETTE["teal"]),
     ]))
     s.append(_box(920, 466, 286, 150, PALETTE["teal_fill"], PALETTE["teal_stroke"], 1.4, 8))
     s.append(_txt(1063, 490, "Phân tích Thực nghiệm", 11.5, "t bold", fill=PALETTE["teal"]))
-    s.append(_txt(934, 514, "• Đạt 89.93% trên Test_Enriched nhờ", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 532, "  SE hiệu chỉnh trọng số kênh tốt.", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 554, "• Điểm yếu chí tử: GAP trong SE nén", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 572, "  mất tọa độ hướng, làm crazing sụp", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 590, "  xuống 0.00% khi bị nhòe Blur.", 10.0, "t bold", anchor="start", fill=PALETTE["rose"]))
+    s.append(_txt(934, 514, "• Hợp nhất 14x14 + DW 3x3/5x5 giúp", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 532, "  Blur tăng +9.40 pp (63.50% vs B0).", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 554, "• Khôi phục Glare ổn định (98.89%).", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 572, "• Crazing Blur vẫn nhạy cảm (8.70%,", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 590, "  2/3 seeds đạt 0.00% dưới Blur).", 10.0, "t bold", anchor="start", fill=PALETTE["rose"]))
 
     s.append("</svg>\n")
     return "".join(s), w, h
@@ -406,19 +406,19 @@ def build_mobilevit_s_svg() -> tuple[str, int, int]:
     """Build fig_arch_03_mobilevit_s: 1240x660 3-panel hybrid CNN-Transformer blueprint."""
     w, h = 1240, 660
     s = [_svg_header(w, h)]
-    s.append(_txt(w / 2, 28, "Kiến trúc Họ Lai CNN-Transformer: MobileViT-S (Lê Nguyễn Châu Anh)", 15.5, "t bold", fill=PALETTE["ochre"]))
-    s.append(_txt(w / 2, 47, "Kết hợp MobileNetV2 (MV2) trích xuất đặc trưng cục bộ với khối Unfold -> MHSA -> Fold học ngữ cảnh toàn cục", 10.8, "sub"))
+    s.append(_txt(w / 2, 28, "Kiến trúc Nâng cấp MobileViT-S V9 Clean (Lê Nguyễn Châu Anh)", 15.5, "t bold", fill=PALETTE["ochre"]))
+    s.append(_txt(w / 2, 47, "MobileViT-S + BlurPool (5-tap/3-tap) + RepMSDW + DropPath(0.05) + SE + ResCA + Hợp nhất Đa tầng 0.35 (Mean+Std)", 10.8, "sub"))
 
     # Panel (a) Macro Flow (x=18..438)
-    s.append(_panel_card(18, 66, 420, 576, "(a) Luồng vĩ mô MobileViT-S", PALETTE["ochre"]))
+    s.append(_panel_card(18, 66, 420, 576, "(a) Luồng vĩ mô MobileViT-S V9 Clean", PALETTE["ochre"]))
     stages = [
         ("Đầu vào [B, 3, 224, 224]", "Biểu diễn fusion_3ch (Z-score)", PALETTE["slate_fill"], PALETTE["slate_stroke"], 44),
-        ("Stem: Conv 3x3 s=2 + BN + SiLU", "[16 x 112 x 112] | 464 tham số (0.01%)", PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 46),
-        ("Stage 1-2: MV2 Bottleneck (x1, x3)", "[32 x 112^2 -> 64 x 56^2] | 1.83% tham số", PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 48),
-        ("Stage 3: MV2 s=2 + MobileViT-1", "[96 x 28 x 28] | d=144, L=2 | 13.29%", "#FFF7ED", PALETTE["ochre_stroke"], 52),
-        ("Stage 4: MV2 s=2 + MobileViT-2", "[128 x 14 x 14] | d=192, L=4 | 35.86%", "#FFF7ED", PALETTE["ochre_stroke"], 52),
-        ("Stage 5: MV2 s=2 + MobileViT-3", "[160 x 7 x 7] | d=240, L=3 | 46.83%", "#FFEDD5", PALETTE["ochre_stroke"], 52),
-        ("Conv 1x1 [640 x 7 x 7] + GAP + Linear", "107,526 tham số (2.18%) -> 6 lớp", PALETTE["teal_fill"], PALETTE["teal_stroke"], 50),
+        ("Stem: Conv 3x3 s=1 + BlurPool(5-tap)", "[16 x 112 x 112] | Chống aliasing sớm", PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 46),
+        ("Stage 1-2: MV2 + BlurPool(3-tap)", "[32x112^2 -> 64x56^2] | Khử răng cưa s=2", PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 48),
+        ("Stage 3: MV2 + MViT-1 + RepMS + SE + CA", "[96 x 28 x 28] | DropPath(0.05) -> Pool 1", "#FFF7ED", PALETTE["ochre_stroke"], 52),
+        ("Stage 4: MV2 + MViT-2 + RepMS + SE + CA", "[128 x 14 x 14] | DropPath(0.05) -> Pool 2", "#FFF7ED", PALETTE["ochre_stroke"], 52),
+        ("Stage 5: MV2 + MViT-3 + RepMS + SE + CA", "[160 x 7 x 7] | DropPath(0.05) -> Pool 3", "#FFEDD5", PALETTE["ochre_stroke"], 52),
+        ("Conv 1x1 + 0.35*Fusion(Mean+Std) -> FC", "[640-D] -> 6 lớp (5.511M Deploy)", PALETTE["teal_fill"], PALETTE["teal_stroke"], 50),
     ]
     cy = 114
     ys = []
@@ -475,22 +475,22 @@ def build_mobilevit_s_svg() -> tuple[str, int, int]:
     # Panel (c) Specs & Empirical Insights (x=904..1222)
     s.append(_panel_card(904, 66, 318, 576, "(c) Tài nguyên & Đặc trưng quy nạp", PALETTE["ochre"]))
     s.append(_spec_rows(920, 120, 286, [
-        ("Tổng số tham số", "4.929M", PALETTE["ochre"]),
-        ("Chi phí tính toán (MACs)", "1.420G", PALETTE["ochre"]),
-        ("Dung lượng checkpoint", "18.99 MB", PALETTE["slate_dark"]),
-        ("Nền tảng huấn luyện", "Colab / Kaggle T4", PALETTE["slate_dark"]),
-        ("Cấu hình Transformer", "d=[144,192,240], L=[2,4,3]", PALETTE["navy"]),
-        ("Test_NEU_Clean (3 seeds)", "98.70 +/- 0.34%", PALETTE["navy"]),
-        ("Test_Enriched (3 seeds)", "80.22 +/- 2.23%", PALETTE["rose"]),
-        ("Test_Blur (3 seeds)", "53.97 +/- 5.56%", PALETTE["rose"]),
+        ("Tham số (Deploy)", "5.511M", PALETTE["ochre"]),
+        ("Chi phí (MACs Deploy)", "1.472G", PALETTE["ochre"]),
+        ("Dung lượng deploy .pth", "21.32 MB", PALETTE["slate_dark"]),
+        ("Độ trễ T4 (Deploy)", "12.05 ms", PALETTE["ochre"]),
+        ("DropPath / Fusion", "0.05 / 0.35x(M+S)", PALETTE["navy"]),
+        ("Test_NEU_Clean (3 seeds)", "99.72 +/- 0.28%", PALETTE["navy"]),
+        ("Test_Enriched (3 seeds)", "92.05 +/- 1.11%", PALETTE["teal"]),
+        ("Test_Blur / Glare", "63.65% / 98.70%", PALETTE["ochre"]),
     ]))
     s.append(_box(920, 474, 286, 152, PALETTE["ochre_fill"], PALETTE["ochre_stroke"], 1.4, 8))
     s.append(_txt(1063, 498, "Phân tích Thực nghiệm", 11.5, "t bold", fill=PALETTE["ochre"]))
-    s.append(_txt(934, 522, "• Cơ chế tự chú ý MHSA thiếu thiên", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 540, "  kiến dịch bất biến của CNN.", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 562, "• Khi huấn luyện từ đầu (6,600 mẫu),", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 580, "  mô hình suy giảm mạnh nhất ngoài", 10.0, "sub", anchor="start"))
-    s.append(_txt(934, 598, "  miền (80.22%) và dưới Blur (53.97%).", 10.0, "t bold", anchor="start", fill=PALETTE["rose"]))
+    s.append(_txt(934, 522, "• Bước nhảy lớn từ V1: Enriched đạt", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 540, "  đỉnh toàn nhóm 92.05% (+11.83 pp),", 10.0, "t bold", anchor="start", fill=PALETTE["teal"]))
+    s.append(_txt(934, 562, "  Blur +9.68 pp (63.65%) & Glare +3.89 pp.", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 580, "• Vẫn nặng MACs nhất (3.22x V2-D)", 10.0, "sub", anchor="start"))
+    s.append(_txt(934, 598, "  và crazing Blur còn thấp (1.63%).", 10.0, "t bold", anchor="start", fill=PALETTE["rose"]))
 
     s.append("</svg>\n")
     return "".join(s), w, h

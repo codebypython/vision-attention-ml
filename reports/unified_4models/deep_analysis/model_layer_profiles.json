@@ -1,133 +1,134 @@
 {
   "resnet18": {
-    "total_params": 11179590,
+    "total_params": 11606158,
     "stages": [
       {
         "stage": "Stem (Conv 7x7 s=2 + BN + ReLU + MaxPool 3x3 s=2)",
         "params": 9536,
-        "pct": 0.09
+        "pct": 0.08
       },
       {
         "stage": "Stage 1 (2x BasicBlock 3x3, C=64, 56x56)",
         "params": 147968,
-        "pct": 1.32
+        "pct": 1.27
       },
       {
-        "stage": "Stage 2 (2x BasicBlock 3x3, C=128, 28x28)",
+        "stage": "Stage 2 (2x DropPath BasicBlock 3x3, C=128, 28x28)",
         "params": 525568,
-        "pct": 4.7
+        "pct": 4.53
       },
       {
-        "stage": "Stage 3 (2x BasicBlock 3x3, C=256, 14x14)",
-        "params": 2099712,
-        "pct": 18.78
+        "stage": "Stage 3 (2x DropPath BasicBlock + CA3, C=256, 14x14)",
+        "params": 2106392,
+        "pct": 18.15
       },
       {
-        "stage": "Stage 4 (2x BasicBlock 3x3, C=512, 7x7)",
-        "params": 8393728,
-        "pct": 75.08
+        "stage": "Stage 4 (2x DropPath BasicBlock + CA4, C=512, 7x7)",
+        "params": 8419376,
+        "pct": 72.54
       },
       {
-        "stage": "Classifier Head (GAP + Linear 512->6)",
-        "params": 3078,
-        "pct": 0.03
+        "stage": "Fusion (768->512) + Classifier Head (512->6)",
+        "params": 397318,
+        "pct": 3.42
       }
     ]
   },
   "efficientnet_b0": {
-    "total_params": 4015234,
+    "total_params": 4262562,
     "stages": [
       {
-        "stage": "Stage 0 (Conv2dNormActivation)",
+        "stage": "Backbone Stage 0 (Conv2dNormActivation)",
         "params": 928,
         "pct": 0.02
       },
       {
-        "stage": "Stage 1 (Sequential)",
+        "stage": "Backbone Stage 1 (Sequential)",
         "params": 1448,
-        "pct": 0.04
+        "pct": 0.03
       },
       {
-        "stage": "Stage 2 (Sequential)",
+        "stage": "Backbone Stage 2 (Sequential)",
         "params": 16714,
-        "pct": 0.42
+        "pct": 0.39
       },
       {
-        "stage": "Stage 3 (Sequential)",
+        "stage": "Backbone Stage 3 (Sequential)",
         "params": 46640,
-        "pct": 1.16
+        "pct": 1.09
       },
       {
-        "stage": "Stage 4 (Sequential)",
+        "stage": "Backbone Stage 4 (Sequential)",
         "params": 242930,
-        "pct": 6.05
+        "pct": 5.7
       },
       {
-        "stage": "Stage 5 (Sequential)",
+        "stage": "Backbone Stage 5 (Sequential)",
         "params": 543148,
-        "pct": 13.53
+        "pct": 12.74
       },
       {
-        "stage": "Stage 6 (Sequential)",
+        "stage": "Backbone Stage 6 (Sequential)",
         "params": 2026348,
-        "pct": 50.47
+        "pct": 47.54
       },
       {
-        "stage": "Stage 7 (Sequential)",
+        "stage": "Backbone Stage 7 (Sequential)",
         "params": 717232,
-        "pct": 17.86
+        "pct": 16.83
       },
       {
-        "stage": "Stage 8 (Conv2dNormActivation)",
+        "stage": "Backbone Stage 8 (Conv2dNormActivation)",
         "params": 412160,
-        "pct": 10.26
+        "pct": 9.67
       },
       {
-        "stage": "Classifier Head (GAP + Dropout 0.2 + Linear 1280->6)",
-        "params": 7686,
-        "pct": 0.19
+        "stage": "CA5 + MSF Proj (3/5/8 -> 14x14) + Head + Classifier (256->6)",
+        "params": 255014,
+        "pct": 5.98
       }
     ]
   },
   "mobilevit_s": {
-    "total_params": 4941478,
+    "total_params": 5522788,
     "stages": [
       {
-        "stage": "Stem (Conv 3x3 s=2, C=16, 112x112)",
+        "stage": "Stem (Conv 3x3 + 5-tap BlurPool s=2, C=16, 112x112)",
         "params": 464,
         "pct": 0.01
       },
       {
         "stage": "Stage 1 (Sequential)",
         "params": 3968,
-        "pct": 0.08
+        "pct": 0.07
       },
       {
         "stage": "Stage 2 (Sequential)",
         "params": 86528,
-        "pct": 1.75
+        "pct": 1.57
       },
       {
         "stage": "Stage 3 (Sequential)",
-        "params": 656768,
-        "pct": 13.29
+        "params": 673796,
+        "pct": 12.2
       },
       {
         "stage": "Stage 4 (Sequential)",
-        "params": 1772032,
-        "pct": 35.86
+        "params": 1799848,
+        "pct": 32.59
       },
       {
         "stage": "Stage 5 (Sequential)",
-        "params": 2314192,
-        "pct": 46.83
+        "params": 2356322,
+        "pct": 42.67
       },
       {
-        "stage": "Final Conv 1x1 (C=640) + Head (GAP + Linear 640->6)",
-        "params": 107526,
-        "pct": 2.18
+        "stage": "Cross-Stage Fusion (Mean+Std) + Final Conv 1x1 + Head (640->6)",
+        "params": 601862,
+        "pct": 10.9
       }
-    ]
+    ],
+    "deploy_params": 5522788
   },
   "ca_ms_mobilenetv2_v2": {
     "total_params": 3305243,

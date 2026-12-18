@@ -74,14 +74,14 @@
 <text x="759" y="152" font-size="9.4" text-anchor="middle" class="mono">weights=None | 80 Epoch | bs=32 | AdamW(1e-3, wd=5e-4)</text>
 <text x="759" y="168" font-size="9.4" text-anchor="middle" class="mono">Warmup 5 ep + Cosine (1e-5) | LS=0.05 | 3 Seeds</text>
 <rect x="590" y="194" width="338" height="50" rx="7" fill="#EEF5FB" stroke="#214E6E" stroke-width="1.4"/>
-<text x="759" y="214" font-size="10.6" text-anchor="middle" class="t bold" fill="#214E6E">ResNet-18 (Phan Thị Như Ngọc)</text>
-<text x="759" y="232" font-size="9.5" text-anchor="middle" class="sub">11.180M | 1.824G | Classic Residual CNN</text>
+<text x="759" y="214" font-size="10.6" text-anchor="middle" class="t bold" fill="#214E6E">CA-ResNet-18 (Phan Thị Như Ngọc)</text>
+<text x="759" y="232" font-size="9.5" text-anchor="middle" class="sub">11.606M | 1.824G | CA3/CA4 + DropPath + Fusion</text>
 <rect x="590" y="256" width="338" height="50" rx="7" fill="#ECF8F6" stroke="#0D736D" stroke-width="1.4"/>
-<text x="759" y="276" font-size="10.6" text-anchor="middle" class="t bold" fill="#0D736D">EfficientNet-B0 (Nguyễn Thanh Huyền)</text>
-<text x="759" y="294" font-size="9.5" text-anchor="middle" class="sub">4.015M | 0.414G | Compound MBConv + SE</text>
+<text x="759" y="276" font-size="10.6" text-anchor="middle" class="t bold" fill="#0D736D">MSF-EffNet-B0 V5 (Nguyễn Thanh Huyền)</text>
+<text x="759" y="294" font-size="9.5" text-anchor="middle" class="sub">4.263M | 0.444G | MSF 14x14 + DW3/5 + CA</text>
 <rect x="590" y="318" width="338" height="50" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
-<text x="759" y="338" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">MobileViT-S (Lê Nguyễn Châu Anh)</text>
-<text x="759" y="356" font-size="9.5" text-anchor="middle" class="sub">4.929M | 1.420G | Hybrid CNN-Transformer</text>
+<text x="759" y="338" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">MobileViT-S V9 Clean (Lê Nguyễn Châu Anh)</text>
+<text x="759" y="356" font-size="9.5" text-anchor="middle" class="sub">5.511M (Deploy) | 1.472G | BlurPool+RepMS+DropPath</text>
 <rect x="590" y="380" width="338" height="50" rx="7" fill="#FDF1F5" stroke="#A62C5B" stroke-width="1.4"/>
 <text x="759" y="400" font-size="10.6" text-anchor="middle" class="t bold" fill="#A62C5B">CA-MS-MobileNetV2 v2 (Nguyễn Trung Kiên)</text>
 <text x="759" y="418" font-size="9.5" text-anchor="middle" class="sub">3.125M (Deploy) | 0.457G | BlurPool+RepMSDW+FastCA</text>

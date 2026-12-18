@@ -59,9 +59,9 @@ MODEL_DISPLAY: dict[str, str] = {
     "cbam_mobilenetv2": "CBAM-MobileNetV2",
     "ca_ms_mobilenetv2": "CA-MS-MobileNetV2 v1",
     "ca_ms_mobilenetv2_v2": "CA-MS-MobileNetV2 v2 (V2-D)",
-    "resnet18": "ResNet-18",
-    "efficientnet_b0": "EfficientNet-B0",
-    "mobilevit_s": "MobileViT-S",
+    "resnet18": "CA-ResNet-18",
+    "efficientnet_b0": "MSF-EfficientNet-B0 V5",
+    "mobilevit_s": "MobileViT-S V9 Clean",
 }
 
 MODEL_SHORT: dict[str, str] = {
@@ -69,9 +69,9 @@ MODEL_SHORT: dict[str, str] = {
     "cbam_mobilenetv2": "CBAM-MV2",
     "ca_ms_mobilenetv2": "CA-MS v1",
     "ca_ms_mobilenetv2_v2": "CA-MS v2",
-    "resnet18": "ResNet-18",
-    "efficientnet_b0": "EfficientNet-B0",
-    "mobilevit_s": "MobileViT-S",
+    "resnet18": "CA-ResNet-18",
+    "efficientnet_b0": "MSF-EffNet-B0 V5",
+    "mobilevit_s": "MobileViT-S V9",
 }
 
 MODEL_COLORS: dict[str, str] = {
@@ -142,6 +142,7 @@ def _load_external_checkpoint(
     ckpt_path: Path,
     model_kwargs: dict[str, Any],
     device: torch.device,
+    arch_key: str | None = None,
 ) -> tuple[torch.nn.Module, dict[str, Any], float | None]:
     """Load checkpoint, align state_dict keys, verify deploy equivalence, and return (model, ckpt, deploy_diff)."""
     raw = torch.load(ckpt_path, map_location="cpu", weights_only=False)
@@ -156,7 +157,10 @@ def _load_external_checkpoint(
         else:
             raw_sd = {k: v for k, v in raw.items() if torch.is_tensor(v)}
             ckpt_meta = {}
-        resolved_kw = dict(ckpt_meta.get("model_kwargs") or model_kwargs)
+        resolved_kw = dict(ckpt_meta.get("model_kwargs") or {})
+        resolved_kw.update(model_kwargs)
+        if bool(ckpt_meta.get("deploy", False)):
+            resolved_kw["deploy"] = True
     else:
         raise ValueError(f"Unsupported checkpoint payload type in {ckpt_path}: {type(raw).__name__}")
 
@@ -165,7 +169,8 @@ def _load_external_checkpoint(
     if "rep_ms_stages" in resolved_kw and resolved_kw["rep_ms_stages"] is not None:
         resolved_kw["rep_ms_stages"] = tuple(int(s) for s in resolved_kw["rep_ms_stages"])
 
-    model = build_model(model_key, **resolved_kw)
+    build_key = str(arch_key or model_key)
+    model = build_model(build_key, **resolved_kw)
     aligned_sd = align_state_dict_keys(raw_sd, model)
     model.load_state_dict(aligned_sd, strict=True)
     model.eval()
@@ -529,6 +534,7 @@ def main() -> int:
                 ckpt_path=ckpt_path,
                 model_kwargs=dict(entry.get("model_kwargs") or {}),
                 device=device,
+                arch_key=entry.get("arch_key"),
             )
             params_m, macs_g = profile_model_complexity(model)
             file_mb = float(ckpt_path.stat().st_size / (1024.0 * 1024.0))

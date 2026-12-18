@@ -27,10 +27,10 @@
   </marker>
 </defs>
 <rect width="1240" height="650" fill="#FFFFFF"/>
-<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#214E6E">Kiến trúc Họ Classic Residual CNN: ResNet-18 (Phan Thị Như Ngọc)</text>
-<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Kết nối tắt đồng nhất (Identity Skip Connection) và Stem 7x7 bảo toàn biên thô khi ảnh bị nhòe chuyển động</text>
+<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#214E6E">Kiến trúc Nâng cấp CA-ResNet-18 (Phan Thị Như Ngọc)</text>
+<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">ResNet-18 + DropPath (0.15) + Coordinate Attention (CA3/CA4) + Hợp nhất Stage 3-4 (768 -&gt; 512)</text>
 <rect x="18" y="66" width="420" height="566" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-<text x="228.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#214E6E">(a) Luồng vĩ mô ResNet-18</text>
+<text x="228.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#214E6E">(a) Luồng vĩ mô CA-ResNet-18</text>
 <path d="M 34 104 L 422 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
 <rect x="42" y="114" width="372" height="46" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
 <text x="228" y="133.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#0F172A">Đầu vào [B, 3, 224, 224]</text>
@@ -40,19 +40,19 @@
 <text x="228" y="220.0" font-size="9.6" text-anchor="middle" class="sub">MaxPool 3x3 s=2 -&gt; [64 x 56 x 56] (0.09%)</text>
 <rect x="42" y="254" width="372" height="52" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.4"/>
 <text x="228" y="276.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 1: 2x BasicBlock (C=64)</text>
-<text x="228" y="293.0" font-size="9.6" text-anchor="middle" class="sub">[64 x 56 x 56] | RF: 19-&gt;27 px | 1.32%</text>
+<text x="228" y="293.0" font-size="9.6" text-anchor="middle" class="sub">[64 x 56 x 56] | RF: 19-&gt;27 px | 1.27%</text>
 <rect x="42" y="326" width="372" height="52" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.4"/>
-<text x="228" y="348.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 2: 2x BasicBlock (s=2, C=128)</text>
-<text x="228" y="365.0" font-size="9.6" text-anchor="middle" class="sub">[128 x 28 x 28] | RF: 43-&gt;59 px | 4.70%</text>
+<text x="228" y="348.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 2: 2x DropPath BasicBlock (C=128)</text>
+<text x="228" y="365.0" font-size="9.6" text-anchor="middle" class="sub">[128 x 28 x 28] | s=2 | 4.53%</text>
 <rect x="42" y="398" width="372" height="52" rx="7" fill="#FFFFFF" stroke="#1F5A8A" stroke-width="1.4"/>
-<text x="228" y="420.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 3: 2x BasicBlock (s=2, C=256)</text>
-<text x="228" y="437.0" font-size="9.6" text-anchor="middle" class="sub">[256 x 14 x 14] | RF: 99-&gt;131 px | 18.78%</text>
+<text x="228" y="420.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#1F5A8A">Stage 3: 2x DropPath + CA3 (r=32)</text>
+<text x="228" y="437.0" font-size="9.6" text-anchor="middle" class="sub">[256 x 14 x 14] | Nhánh p3 -&gt; Fusion</text>
 <rect x="42" y="470" width="372" height="54" rx="7" fill="#F5F0F8" stroke="#6B4C7A" stroke-width="1.4"/>
-<text x="228" y="493.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#6B4C7A">Stage 4: 2x BasicBlock (s=2, C=512)</text>
-<text x="228" y="510.0" font-size="9.6" text-anchor="middle" class="sub">[512 x 7 x 7] | RF: 211-&gt;275 px | 75.08%</text>
+<text x="228" y="493.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#6B4C7A">Stage 4: 2x DropPath + CA4 (r=32)</text>
+<text x="228" y="510.0" font-size="9.6" text-anchor="middle" class="sub">[512 x 7 x 7] | Nhánh p4 -&gt; Grad-CAM</text>
 <rect x="42" y="544" width="372" height="46" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
-<text x="228" y="563.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#0F766E">GAP + Linear (512 -&gt; 6 lớp)</text>
-<text x="228" y="580.0" font-size="9.6" text-anchor="middle" class="sub">3,078 tham số (0.03%)</text>
+<text x="228" y="563.0" font-size="10.8" text-anchor="middle" class="t bold" fill="#0F766E">Linear(768-&gt;512)+BN+ReLU + Drop + FC</text>
+<text x="228" y="580.0" font-size="9.6" text-anchor="middle" class="sub">Hợp nhất p3+p4 -&gt; 6 lớp (426K params)</text>
 <path d="M 228 160 L 228 180" fill="none" stroke="#1F5A8A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
 <path d="M 228 234 L 228 254" fill="none" stroke="#1F5A8A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
 <path d="M 228 306 L 228 326" fill="none" stroke="#1F5A8A" stroke-width="1.5" marker-end="url(#arr-navy)"/>
@@ -97,33 +97,33 @@
 <path d="M 920 104 L 1206 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
 <rect x="920" y="120" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="141" font-size="10.5" text-anchor="start" class="sub semi">Tổng số tham số</text>
-<text x="1194" y="141" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">11.180M</text>
+<text x="1194" y="141" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">11.606M</text>
 <rect x="920" y="162" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="183" font-size="10.5" text-anchor="start" class="sub semi">Chi phí tính toán (MACs)</text>
 <text x="1194" y="183" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">1.824G</text>
 <rect x="920" y="204" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="225" font-size="10.5" text-anchor="start" class="sub semi">Dung lượng checkpoint</text>
-<text x="1194" y="225" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">42.72 MB</text>
+<text x="1194" y="225" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">44.36 MB</text>
 <rect x="920" y="246" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="267" font-size="10.5" text-anchor="start" class="sub semi">Độ trễ Kaggle Tesla T4</text>
-<text x="1194" y="267" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">3.36 ms</text>
+<text x="1194" y="267" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">3.79 ms</text>
 <rect x="920" y="288" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
-<text x="932" y="309" font-size="10.5" text-anchor="start" class="sub semi">Trường tiếp nhận (RF)</text>
-<text x="1194" y="309" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">11 -&gt; 275 px</text>
+<text x="932" y="309" font-size="10.5" text-anchor="start" class="sub semi">DropPath / CA3-CA4</text>
+<text x="1194" y="309" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">0.15 / r=32</text>
 <rect x="920" y="330" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="351" font-size="10.5" text-anchor="start" class="sub semi">Test_NEU_Clean (3 seeds)</text>
-<text x="1194" y="351" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">99.17 +/- 0.55%</text>
+<text x="1194" y="351" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">99.81 +/- 0.16%</text>
 <rect x="920" y="372" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="393" font-size="10.5" text-anchor="start" class="sub semi">Test_Enriched (3 seeds)</text>
-<text x="1194" y="393" font-size="10.8" text-anchor="end" class="t bold" fill="#B45309">85.63 +/- 2.70%</text>
+<text x="1194" y="393" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">88.14 +/- 2.65%</text>
 <rect x="920" y="414" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
-<text x="932" y="435" font-size="10.5" text-anchor="start" class="sub semi">Test_Blur (3 seeds)</text>
-<text x="1194" y="435" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">75.14 +/- 1.38%</text>
+<text x="932" y="435" font-size="10.5" text-anchor="start" class="sub semi">Test_Blur / Glare</text>
+<text x="1194" y="435" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">68.64% / 99.54%</text>
 <rect x="920" y="466" width="286" height="150" rx="8" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
 <text x="1063" y="490" font-size="11.5" text-anchor="middle" class="t bold" fill="#214E6E">Phân tích Thực nghiệm</text>
-<text x="934" y="514" font-size="10.0" text-anchor="start" class="sub">• Dẫn đầu Test_Blur (75.14%) và tốc</text>
-<text x="934" y="532" font-size="10.0" text-anchor="start" class="sub">  độ GPU (3.36 ms T4) nhờ Stem 7x7</text>
-<text x="934" y="550" font-size="10.0" text-anchor="start" class="sub">  kết hợp cộng phần dư giữ biên thô.</text>
-<text x="934" y="572" font-size="10.0" text-anchor="start" class="sub">• Đánh đổi: nặng gấp 3.58x tham số</text>
-<text x="934" y="590" font-size="10.0" text-anchor="start" class="sub">  và 3.99x MACs so với CA-MS v2.</text>
+<text x="934" y="514" font-size="10.0" text-anchor="start" class="sub">• Dẫn đầu Test_Glare (99.54%) và tốc</text>
+<text x="934" y="532" font-size="10.0" text-anchor="start" class="sub">  độ GPU (3.79 ms T4), Enriched +2.51 pp.</text>
+<text x="934" y="554" font-size="10.0" text-anchor="start" class="sub">• Đánh đổi: CA3 (nén 32:1) trước</text>
+<text x="934" y="572" font-size="10.0" text-anchor="start" class="sub">  layer4 làm Blur giảm -6.50 pp so</text>
+<text x="934" y="590" font-size="10.0" text-anchor="start" class="sub">  với ResNet-18 gốc (75.14%).</text>
 </svg>

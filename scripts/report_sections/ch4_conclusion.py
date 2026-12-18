@@ -30,20 +30,20 @@ def build_chapter4(doc: Document, main_stats: dict) -> None:
     )
     add_bullet_p(
         doc,
-        f"ResNet-18 (Phan Thị Như Ngọc, 11.180M, 1.824G MACs) dẫn đầu tuyệt đối về độ bền nhòe chuyển động ({r18['blur_f1_mean']:.2f}% Blur F1) và tốc độ GPU trên Kaggle Tesla T4 (3.36 ms/ảnh). EfficientNet-B0 (Nguyễn Thanh Huyền, 4.015M, 0.414G MACs, 8.30 ms T4) dẫn đầu sát nút trên tập ngoài miền Enriched ({eb0['enriched_f1_mean']:.2f}%) nhưng sụp đổ về 0.00% ở lớp crazing khi gặp Blur 7px/11px. MobileViT-S (Lê Nguyễn Châu Anh, 4.929M, 1.420G MACs) đạt {mvt['neu_clean_f1_mean']:.2f}% trên tập sạch nhưng giảm xuống {mvt['enriched_f1_mean']:.2f}% trên Enriched và {mvt['blur_f1_mean']:.2f}% trên Blur khi huấn luyện từ đầu.",
-        bold_prefix="2. Đối chứng Công bằng 4 Họ Kiến trúc: ",
+        f"CA-ResNet-18 (Phan Thị Như Ngọc, 11.606M, 1.824G MACs, 3.79 ms T4) dẫn đầu toàn nhóm về Test_Glare ({r18['glare_f1_mean']:.2f}%) và tốc độ GPU, đồng thời tăng Enriched lên {r18['enriched_f1_mean']:.2f}% (+2.51 pp) nhưng đánh đổi giảm Blur xuống {r18['blur_f1_mean']:.2f}% (-6.50 pp so với ResNet-18 gốc). MSF-EfficientNet-B0 V5 (Nguyễn Thanh Huyền, 4.263M, 0.444G MACs, 9.74 ms T4) tăng mạnh Blur lên {eb0['blur_f1_mean']:.2f}% (+9.40 pp) và giữ Glare {eb0['glare_f1_mean']:.2f}%. MobileViT-S V9 Clean (Lê Nguyễn Châu Anh, 5.511M deploy, 1.472G MACs, 12.05 ms T4) khắc phục thành công điểm yếu dữ liệu cỡ vừa, vươn lên dẫn đầu Test_Enriched ({mvt['enriched_f1_mean']:.2f}%, +11.83 pp so với V1) và đạt {mvt['blur_f1_mean']:.2f}% Blur.",
+        bold_prefix="2. Đối chứng Công bằng 4 Kiến trúc Nâng cấp: ",
     )
     add_bullet_p(
         doc,
-        f"CA-MS-MobileNetV2 v2 V2-D (Nguyễn Trung Kiên, 3.125M deploy, 0.457G MACs, 10.04 ms Kaggle Tesla T4) đạt Pareto tối ưu cho triển khai biên: dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%, 2/3 seeds đạt 100.00%), Test_Glare ({v2d['glare_f1_mean']:.2f}%), chất lượng cụm NEU_Clean (Silhouette 0.8740, DBI 0.1964), đồng thời nâng Test_Blur lên {v2d['blur_f1_mean']:.2f}% (+7.84 điểm % so với v1).",
+        f"CA-MS-MobileNetV2 v2 V2-D (Nguyễn Trung Kiên, 3.125M deploy, 0.457G MACs, 10.04 ms Kaggle Tesla T4) đạt Pareto tối ưu về độ gọn nhẹ và độ bền nhòe: dẫn đầu Val Macro-F1 ({v2d['val_f1_mean']:.2f}%), Test_NEU_Clean ({v2d['neu_clean_f1_mean']:.2f}%), Test_Blur ({v2d['blur_f1_mean']:.2f}%, +7.84 pp so với v1), và Glare {v2d['glare_f1_mean']:.2f}%. Thực nghiệm cắt bỏ V2 trên Kaggle T4 xác nhận đóng góp thực chất của RepMSDW (+19.86 pp Blur), BlurPool2d (+15.78 pp Blur) và FastCA (+12.47 pp Blur).",
         bold_prefix="3. Đề xuất Kiến trúc CA-MS-MobileNetV2 v2 (V2-D): ",
     )
 
     contrib_rows = [
-        ["Nguyễn Trung Kiên (23T_Nhat1)", "CA-MS-MobileNetV2 v2 (V2-D) + Chuỗi v1/Baseline", "Đề xuất BlurPool2d + RepMSDW + FastCA; đạt 99.91% NEU_Clean, 98.89% Glare, 69.85% Blur với 3.125M tham số (10.04 ms T4); xây dựng pipeline chống rò rỉ & benchmark 5 mô hình (15 checkpoint)."],
-        ["Phan Thị Như Ngọc (23T_Nhat1)", "ResNet-18 (Classic Residual CNN)", "Huấn luyện 3 seeds độc lập; xác lập kỷ lục 75.14% Blur F1 & 3.36 ms Kaggle Tesla T4 nhờ Stem 7x7 và skip connection bảo toàn biên thô."],
-        ["Nguyễn Thanh Huyền (23T_Nhat2)", "EfficientNet-B0 (Compound MBConv + SE)", "Huấn luyện 3 seeds độc lập; dẫn đầu sát nút ngoài miền Test_Enriched (89.93%) và phân tích rõ điểm gãy độ nhạy lớp crazing dưới Motion Blur."],
-        ["Lê Nguyễn Châu Anh (23T_Nhat2)", "MobileViT-S (Hybrid CNN – Transformer)", "Huấn luyện 3 seeds độc lập; cung cấp bằng chứng thực nghiệm rõ ràng về hạn chế thiếu thiên kiến quy nạp của nhánh Transformer khi train từ đầu trên 6.600 ảnh."],
+        ["Nguyễn Trung Kiên (23T_Nhat1)", "CA-MS-MobileNetV2 v2 (V2-D) + Chuỗi v1/Baseline", f"Đề xuất BlurPool2d + RepMSDW + FastCA; đạt {v2d['neu_clean_f1_mean']:.2f}% NEU_Clean, {v2d['blur_f1_mean']:.2f}% Blur với 3.125M tham số (10.04 ms T4); thực hiện V2 Ablation và tích hợp benchmark 5 mô hình."],
+        ["Phan Thị Như Ngọc (23T_Nhat1)", "CA-ResNet-18 (DropPath + CA3/CA4 + Fusion)", f"Huấn luyện 3 seeds độc lập; dẫn đầu Test_Glare ({r18['glare_f1_mean']:.2f}%) & tốc độ 3.79 ms T4, phân tích rõ đánh đổi nén CA3 (32:1) trên Blur ({r18['blur_f1_mean']:.2f}%)."],
+        ["Nguyễn Thanh Huyền (23T_Nhat2)", "MSF-EfficientNet-B0 V5 (14x14 MSF + DW3/5 + CA)", f"Nâng cấp từ B0 gốc (loại bỏ hoàn toàn EMA/loss phụ ở bản nháp); tăng +9.40 pp Blur ({eb0['blur_f1_mean']:.2f}%) và ổn định Glare ({eb0['glare_f1_mean']:.2f}%) trong 0.444G MACs."],
+        ["Lê Nguyễn Châu Anh (23T_Nhat2)", "MobileViT-S V9 Clean (BlurPool + RepMS + DropPath)", f"Tích hợp BlurPool + RepMSDW + DropPath 0.05 + hợp nhất 0.35; bứt phá +11.83 pp ngoài miền Test_Enriched ({mvt['enriched_f1_mean']:.2f}%) và +9.68 pp Blur ({mvt['blur_f1_mean']:.2f}%)."],
     ]
     add_styled_table(
         doc,
@@ -63,10 +63,10 @@ def build_chapter4(doc: Document, main_stats: dict) -> None:
         else "Báo cáo hiện có bảng cắt bỏ thành phần cho thế hệ v1 và bảng sàng lọc V2-A..D, nhưng bộ cắt bỏ từng mô-đun cho V2-D (wo_blurpool, wo_repms, wo_fastca) hiện đang chờ chạy bổ sung trên Kaggle T4."
     )
     lim_rows = [
-        ["Sụp đổ lớp crazing dưới Blur nặng", "Cả EfficientNet-B0 (0.00%), MobileViT-S và V2-D (10.64 +/- 10.45% trên tổng Test_Blur 7px+11px, trong đó Seed 123 sụp về 0.00%) đều suy giảm mạnh trên crazing khi vết nứt mảnh bị san phẳng bởi tích chập PSF dài."],
-        ["Độ trễ batch=1 thực tế của V2-D trên GPU", "Dù gọn nhẹ nhất về tham số (3.125M deploy) và MACs (0.457G), độ trễ suy luận thực tế của V2-D trên Kaggle Tesla T4 (10.04 ms) vẫn chậm hơn ResNet-18 (3.36 ms) và EfficientNet-B0 (8.30 ms) do chi phí khởi tạo kernel của 10 khối FastCA + BlurPool2d."],
-        ["Thiên lệch chọn mô hình & Cỡ mẫu ngoài miền", "Hạt giống Seed 42 của V2-D được tái sử dụng từ vòng sàng lọc 4 ứng viên V2-A..D (tiềm ẩn Winner's Curse), và tập chuyển miền Test_Enriched có quy mô còn khiêm tốn (N = 210 ảnh, 35 ảnh/lớp)."],
-        ["Trạng thái Ablation thành phần V2", v2_abl_lim],
+        ["Sụp đổ lớp crazing dưới Blur nặng", "Cả MobileViT-S V9 (1.63%), MSF-EffNet-B0 V5 (8.70%), V2-D (10.64 +/- 10.45%, Seed 123 = 0.00%) và CA-ResNet-18 (18.41%, 11px = 0.00%) đều suy giảm mạnh trên crazing khi vết nứt mảnh bị san phẳng bởi tích chập PSF dài."],
+        ["Độ trễ batch=1 thực tế của V2-D trên GPU", "Dù gọn nhẹ nhất về tham số (3.125M deploy) và MACs (0.457G), độ trễ suy luận thực tế của V2-D trên Kaggle Tesla T4 (10.04 ms) vẫn chậm hơn CA-ResNet-18 (3.79 ms) và MSF-EffNet-B0 V5 (9.74 ms) do chi phí khởi tạo kernel của 10 khối FastCA + BlurPool2d."],
+        ["Tính độc lập kho kết quả & Chọn mẫu", "Kho kết quả riêng của CA-ResNet-18 thiếu 3 mô-đun src/ nên phải tích hợp qua adapter thống nhất khi tái lập; hạt giống Seed 42 của V2-D được tái sử dụng từ vòng sàng lọc V2-A..D (tiềm ẩn Winner's Curse), và Test_Enriched có quy mô N = 210 ảnh."],
+        ["Phạm vi Ablation thành phần V2", v2_abl_lim],
         ["Khác biệt phần cứng biên nhúng thực tế", "Độ trễ đã được đo chuẩn xác trên GPU Kaggle Tesla T4 và CPU, nhưng chưa triển khai lượng tử hóa INT8 trên TensorRT/Jetson Orin Nano."],
         ["Bài toán đơn nhãn vs đa nhãn", "Severstal có ảnh chứa nhiều khuyết tật cùng lúc; đồ án lọc ROI đơn nhãn để công bằng với NEU-DET và X-SDD, chưa mở rộng sang phát hiện đa nhãn (Multi-label / Object Detection)."],
     ]

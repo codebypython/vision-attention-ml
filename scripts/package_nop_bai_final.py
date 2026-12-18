@@ -37,11 +37,15 @@ def main() -> None:
     src_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Report Final
-    for fname in ("ML_report_final.docx", "ML_report_final.pdf"):
-        sp = PROJECT_ROOT / "reports" / fname
-        if not sp.is_file():
-            raise FileNotFoundError(f"Missing report deliverable: {sp}")
-        shutil.copy2(sp, rep_dir / fname)
+    docx_src = PROJECT_ROOT / "reports/ML_report_final.docx"
+    if not docx_src.is_file():
+        raise FileNotFoundError(f"Missing report deliverable: {docx_src}")
+    shutil.copy2(docx_src, rep_dir / "ML_report_final.docx")
+    pdf_src = PROJECT_ROOT / "reports/ML_report_final.pdf"
+    if pdf_src.is_file():
+        shutil.copy2(pdf_src, rep_dir / "ML_report_final.pdf")
+    else:
+        print(f"[WARN] Optional PDF not yet exported via Word GUI: {pdf_src}")
 
     # 2. Verify 9 reference PDFs
     pdfs = sorted(paper_dir.glob("*.pdf"))
@@ -73,6 +77,9 @@ def main() -> None:
         shutil.copy2(f, res_dst / f.name)
     for f in (PROJECT_ROOT / "reports/unified_4models").glob("unified_*.json"):
         shutil.copy2(f, res_dst / f.name)
+    evo_json = PROJECT_ROOT / "reports/unified_4models/evolution_before_after.json"
+    if evo_json.is_file():
+        shutil.copy2(evo_json, res_dst / evo_json.name)
     _copy_tree_clean(PROJECT_ROOT / "reports/unified_4models/figures", res_dst / "figures")
     _copy_tree_clean(PROJECT_ROOT / "reports/unified_4models/deep_analysis", res_dst / "deep_analysis")
     _copy_tree_clean(PROJECT_ROOT / "reports/unified_4models/deep_figures", res_dst / "deep_figures")
@@ -87,19 +94,18 @@ def main() -> None:
             "[Bộ dữ liệu chuẩn hóa roi224-v1.0.0 (NEU-DET + Severstal + X-SDD, SHA256 Lock)]",
             "https://github.com/codebypython/vision-attention-ml/releases/tag/v1.0.0",
             "",
-            "[1. Nguyễn Trung Kiên (23T_Nhat1) — CA-MS-MobileNetV2 v2 (V2-D) & Unified Benchmark]",
+            "[1. Nguyễn Trung Kiên (23T_Nhat1) — CA-MS-MobileNetV2 v2 (V2-D + Ablation) & Unified Benchmark]",
             "https://github.com/codebypython/vision-attention-ml/tree/feat/ca-ms-v2",
             "",
-            "[2. Phan Thị Như Ngọc (23T_Nhat1) — ResNet-18]",
-            "https://github.com/nhungoc16005/vision-attention-ml/tree/feat/resnet18",
-            "https://github.com/nhungoc16005/vision-attention-ml/releases/tag/resnet18-v1.0.0",
+            "[2. Phan Thị Như Ngọc (23T_Nhat1) — CA-ResNet-18]",
+            "https://github.com/nhungoc16005/resnet18_steel_results/tree/main",
+            "https://github.com/nhungoc16005/resnet18_steel_results/releases/tag/ca-resnet18-v1.0.0",
             "",
-            "[3. Nguyễn Thanh Huyền (23T_Nhat2) — EfficientNet-B0]",
-            "https://github.com/Chizk23/efficientnet_b0_results/tree/main",
+            "[3. Nguyễn Thanh Huyền (23T_Nhat2) — MSF-EfficientNet-B0 V5]",
+            "https://github.com/Chizk23/efficientnet_b0_results/tree/msf-v5-results",
             "",
-            "[4. Lê Nguyễn Châu Anh (23T_Nhat2) — MobileViT-S]",
-            "https://github.com/lemonsodacute/vision-attention-ml/tree/codex/mobilevit-s-colab",
-            "https://github.com/lemonsodacute/vision-attention-ml/releases/tag/mobilevit-s-bs32-3seeds-80ep",
+            "[4. Lê Nguyễn Châu Anh (23T_Nhat2) — MobileViT-S V9 Clean]",
+            "https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/main",
         ]) + "\n",
         encoding="utf-8",
     )

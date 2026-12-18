@@ -27,32 +27,32 @@
   </marker>
 </defs>
 <rect width="1240" height="650" fill="#FFFFFF"/>
-<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#0D736D">Kiến trúc Họ Compound-Scaled CNN: EfficientNet-B0 (Nguyễn Thanh Huyền)</text>
-<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Mở rộng đồng đều (d=1.0, w=1.0, r=224) kết hợp khối nghẽn đảo ngược MBConv và chú ý kênh Squeeze-and-Excitation (SE)</text>
+<text x="620.0" y="28" font-size="15.5" text-anchor="middle" class="t bold" fill="#0D736D">Kiến trúc Nâng cấp MSF-EfficientNet-B0 V5 (Nguyễn Thanh Huyền)</text>
+<text x="620.0" y="47" font-size="10.8" text-anchor="middle" class="sub">Hợp nhất đa tỷ lệ tại 14x14 (Stages 3, 5, 8) + MultiScaleFuse (DW 3x3 + DW 5x5) + Coordinate Attention (r=8)</text>
 <rect x="18" y="66" width="420" height="566" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-<text x="228.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#0D736D">(a) Luồng vĩ mô EfficientNet-B0</text>
+<text x="228.0" y="92" font-size="13.0" text-anchor="middle" class="t bold" fill="#0D736D">(a) Luồng vĩ mô MSF-EfficientNet-B0 V5</text>
 <path d="M 34 104 L 422 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
 <rect x="42" y="114" width="372" height="44" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
 <text x="228" y="132.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F172A">Đầu vào [B, 3, 224, 224]</text>
 <text x="228" y="149.0" font-size="9.5" text-anchor="middle" class="sub">Biểu diễn fusion_3ch (Z-score)</text>
 <rect x="42" y="180" width="372" height="48" rx="7" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
-<text x="228" y="200.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#1F5A8A">Stem: Conv 3x3 s=2 + BN + SiLU</text>
-<text x="228" y="217.0" font-size="9.5" text-anchor="middle" class="sub">[32 x 112 x 112] | 928 tham số (0.02%)</text>
+<text x="228" y="200.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#1F5A8A">Stem + Stages 1-3 (MBConv)</text>
+<text x="228" y="217.0" font-size="9.5" text-anchor="middle" class="sub">f3 [40x28x28] -&gt; proj3 + AvgPool -&gt; 96x14^2</text>
 <rect x="42" y="250" width="372" height="46" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
-<text x="228" y="269.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stage 1: MBConv1 (3x3, x1)</text>
-<text x="228" y="286.0" font-size="9.5" text-anchor="middle" class="sub">[16 x 112 x 112] | 1,448 tham số (0.04%)</text>
+<text x="228" y="269.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stages 4-5 + CA5 (r=8)</text>
+<text x="228" y="286.0" font-size="9.5" text-anchor="middle" class="sub">f5 [112x14x14] -&gt; proj5 (DW 3x3) -&gt; 96x14^2</text>
 <rect x="42" y="318" width="372" height="50" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
-<text x="228" y="339.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stage 2-3: MBConv6 (3x3 / 5x5, x2)</text>
-<text x="228" y="356.0" font-size="9.5" text-anchor="middle" class="sub">[24 x 56^2 -&gt; 40 x 28^2] | 1.58% tham số</text>
-<rect x="42" y="390" width="372" height="50" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
-<text x="228" y="411.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stage 4-5: MBConv6 (3x3 / 5x5, x3)</text>
-<text x="228" y="428.0" font-size="9.5" text-anchor="middle" class="sub">[80 x 14^2 -&gt; 112 x 14^2] | 19.58% tham số</text>
+<text x="228" y="339.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stages 6-8 (MBConv6 + Conv1x1)</text>
+<text x="228" y="356.0" font-size="9.5" text-anchor="middle" class="sub">f8 [1280x7x7] -&gt; proj8 + Upsample -&gt; 96x14^2</text>
+<rect x="42" y="390" width="372" height="50" rx="7" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+<text x="228" y="411.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#B45309">Concat [288x14x14] + MultiScaleFuse</text>
+<text x="228" y="428.0" font-size="9.5" text-anchor="middle" class="sub">Split 144|144 (DW 3x3 + DW 5x5) -&gt; 256x14^2</text>
 <rect x="42" y="462" width="372" height="52" rx="7" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
-<text x="228" y="484.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">Stage 6-7: MBConv6 (5x5 / 3x3, x4/x1)</text>
-<text x="228" y="501.0" font-size="9.5" text-anchor="middle" class="sub">[192 x 7^2 -&gt; 320 x 7^2] | 68.33% tham số</text>
+<text x="228" y="484.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#0F766E">CoordAtt (256, r=8) + Downsample</text>
+<text x="228" y="501.0" font-size="9.5" text-anchor="middle" class="sub">DW 3x3 + AvgPool s=2 -&gt; [256 x 7 x 7]</text>
 <rect x="42" y="536" width="372" height="50" rx="7" fill="#EEF5FB" stroke="#1F5A8A" stroke-width="1.4"/>
-<text x="228" y="557.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#1F5A8A">Conv 1x1 [1280x7x7] + GAP + Drop(0.2) + FC</text>
-<text x="228" y="574.0" font-size="9.5" text-anchor="middle" class="sub">419,846 tham số (10.45%) -&gt; 6 lớp</text>
+<text x="228" y="557.0" font-size="10.6" text-anchor="middle" class="t bold" fill="#1F5A8A">GAP + Drop(0.2) + Linear (256 -&gt; 6)</text>
+<text x="228" y="574.0" font-size="9.5" text-anchor="middle" class="sub">Đầu ra 6 lớp chuẩn (Single CE Loss)</text>
 <path d="M 228 158 L 228 180" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
 <path d="M 228 228 L 228 250" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
 <path d="M 228 296 L 228 318" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
@@ -103,33 +103,33 @@
 <path d="M 920 104 L 1206 104" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
 <rect x="920" y="120" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="141" font-size="10.5" text-anchor="start" class="sub semi">Tổng số tham số</text>
-<text x="1194" y="141" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">4.015M</text>
+<text x="1194" y="141" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">4.263M</text>
 <rect x="920" y="162" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="183" font-size="10.5" text-anchor="start" class="sub semi">Chi phí tính toán (MACs)</text>
-<text x="1194" y="183" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">0.414G</text>
+<text x="1194" y="183" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">0.444G</text>
 <rect x="920" y="204" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="225" font-size="10.5" text-anchor="start" class="sub semi">Dung lượng checkpoint</text>
-<text x="1194" y="225" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">15.60 MB</text>
+<text x="1194" y="225" font-size="10.8" text-anchor="end" class="t bold" fill="#334155">16.57 MB</text>
 <rect x="920" y="246" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="267" font-size="10.5" text-anchor="start" class="sub semi">Độ trễ Kaggle Tesla T4</text>
-<text x="1194" y="267" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">8.30 ms</text>
+<text x="1194" y="267" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">9.74 ms</text>
 <rect x="920" y="288" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
-<text x="932" y="309" font-size="10.5" text-anchor="start" class="sub semi">Compound Scaling</text>
-<text x="1194" y="309" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">d=1.0, w=1.0, r=224</text>
+<text x="932" y="309" font-size="10.5" text-anchor="start" class="sub semi">Độ phân giải MSF / CA</text>
+<text x="1194" y="309" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">14x14 / r=8</text>
 <rect x="920" y="330" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="351" font-size="10.5" text-anchor="start" class="sub semi">Test_NEU_Clean (3 seeds)</text>
-<text x="1194" y="351" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">99.07 +/- 0.42%</text>
+<text x="1194" y="351" font-size="10.8" text-anchor="end" class="t bold" fill="#214E6E">99.81 +/- 0.16%</text>
 <rect x="920" y="372" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
 <text x="932" y="393" font-size="10.5" text-anchor="start" class="sub semi">Test_Enriched (3 seeds)</text>
-<text x="1194" y="393" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">89.93 +/- 1.44%</text>
+<text x="1194" y="393" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">89.76 +/- 1.08%</text>
 <rect x="920" y="414" width="286" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
-<text x="932" y="435" font-size="10.5" text-anchor="start" class="sub semi">Test_Blur (3 seeds)</text>
-<text x="1194" y="435" font-size="10.8" text-anchor="end" class="t bold" fill="#A62C5B">54.10 +/- 7.51%</text>
+<text x="932" y="435" font-size="10.5" text-anchor="start" class="sub semi">Test_Blur / Glare</text>
+<text x="1194" y="435" font-size="10.8" text-anchor="end" class="t bold" fill="#0D736D">63.50% / 98.89%</text>
 <rect x="920" y="466" width="286" height="150" rx="8" fill="#ECF8F6" stroke="#0F766E" stroke-width="1.4"/>
 <text x="1063" y="490" font-size="11.5" text-anchor="middle" class="t bold" fill="#0D736D">Phân tích Thực nghiệm</text>
-<text x="934" y="514" font-size="10.0" text-anchor="start" class="sub">• Đạt 89.93% trên Test_Enriched nhờ</text>
-<text x="934" y="532" font-size="10.0" text-anchor="start" class="sub">  SE hiệu chỉnh trọng số kênh tốt.</text>
-<text x="934" y="554" font-size="10.0" text-anchor="start" class="sub">• Điểm yếu chí tử: GAP trong SE nén</text>
-<text x="934" y="572" font-size="10.0" text-anchor="start" class="sub">  mất tọa độ hướng, làm crazing sụp</text>
-<text x="934" y="590" font-size="10.0" text-anchor="start" class="t bold" fill="#A62C5B">  xuống 0.00% khi bị nhòe Blur.</text>
+<text x="934" y="514" font-size="10.0" text-anchor="start" class="sub">• Hợp nhất 14x14 + DW 3x3/5x5 giúp</text>
+<text x="934" y="532" font-size="10.0" text-anchor="start" class="sub">  Blur tăng +9.40 pp (63.50% vs B0).</text>
+<text x="934" y="554" font-size="10.0" text-anchor="start" class="sub">• Khôi phục Glare ổn định (98.89%).</text>
+<text x="934" y="572" font-size="10.0" text-anchor="start" class="sub">• Crazing Blur vẫn nhạy cảm (8.70%,</text>
+<text x="934" y="590" font-size="10.0" text-anchor="start" class="t bold" fill="#A62C5B">  2/3 seeds đạt 0.00% dưới Blur).</text>
 </svg>

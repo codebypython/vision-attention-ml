@@ -122,93 +122,93 @@
 | ca_ms_mobilenetv2_v2 | CA-MS v2 | test_blur_11px | pitted_surface | 72.86 | 4.79 |
 | ca_ms_mobilenetv2_v2 | CA-MS v2 | test_blur_11px | rolled-in_scale | 63.36 | 1.49 |
 | ca_ms_mobilenetv2_v2 | CA-MS v2 | test_blur_11px | scratches | 94.42 | 1.42 |
-| resnet18 | ResNet-18 | test_neu_clean | crazing | 99.45 | 0.48 |
-| resnet18 | ResNet-18 | test_neu_clean | inclusion | 98.08 | 1.21 |
-| resnet18 | ResNet-18 | test_neu_clean | patches | 99.44 | 0.49 |
-| resnet18 | ResNet-18 | test_neu_clean | pitted_surface | 99.16 | 0.85 |
-| resnet18 | ResNet-18 | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
-| resnet18 | ResNet-18 | test_neu_clean | scratches | 98.88 | 0.5 |
-| resnet18 | ResNet-18 | test_enriched | crazing | 92.64 | 3.53 |
-| resnet18 | ResNet-18 | test_enriched | inclusion | 93.27 | 3.45 |
-| resnet18 | ResNet-18 | test_enriched | patches | 83.3 | 2.57 |
-| resnet18 | ResNet-18 | test_enriched | pitted_surface | 76.74 | 5.8 |
-| resnet18 | ResNet-18 | test_enriched | rolled-in_scale | 99.05 | 0.83 |
-| resnet18 | ResNet-18 | test_enriched | scratches | 68.79 | 4.4 |
-| resnet18 | ResNet-18 | test_blur | crazing | 18.67 | 10.89 |
-| resnet18 | ResNet-18 | test_blur | inclusion | 86.83 | 5.03 |
-| resnet18 | ResNet-18 | test_blur | patches | 94.55 | 2.31 |
-| resnet18 | ResNet-18 | test_blur | pitted_surface | 88.45 | 4.72 |
-| resnet18 | ResNet-18 | test_blur | rolled-in_scale | 67.05 | 0.66 |
-| resnet18 | ResNet-18 | test_blur | scratches | 95.32 | 2.63 |
-| resnet18 | ResNet-18 | test_blur_7px | crazing | 33.53 | 18.66 |
-| resnet18 | ResNet-18 | test_blur_7px | inclusion | 92.57 | 3.94 |
-| resnet18 | ResNet-18 | test_blur_7px | patches | 97.4 | 2.35 |
-| resnet18 | ResNet-18 | test_blur_7px | pitted_surface | 94.24 | 4.04 |
-| resnet18 | ResNet-18 | test_blur_7px | rolled-in_scale | 70.83 | 2.62 |
-| resnet18 | ResNet-18 | test_blur_7px | scratches | 96.57 | 0.89 |
-| resnet18 | ResNet-18 | test_blur_11px | crazing | 0.0 | 0.0 |
-| resnet18 | ResNet-18 | test_blur_11px | inclusion | 81.8 | 5.9 |
-| resnet18 | ResNet-18 | test_blur_11px | patches | 91.53 | 2.29 |
-| resnet18 | ResNet-18 | test_blur_11px | pitted_surface | 82.11 | 5.65 |
-| resnet18 | ResNet-18 | test_blur_11px | rolled-in_scale | 63.64 | 1.04 |
-| resnet18 | ResNet-18 | test_blur_11px | scratches | 93.99 | 4.51 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | crazing | 100.0 | 0.0 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | inclusion | 97.53 | 1.44 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | patches | 99.72 | 0.48 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | pitted_surface | 98.3 | 0.86 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
-| efficientnet_b0 | EfficientNet-B0 | test_neu_clean | scratches | 98.89 | 1.26 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | crazing | 89.99 | 1.65 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | inclusion | 99.06 | 0.81 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | patches | 90.89 | 2.36 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | pitted_surface | 80.94 | 2.44 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | rolled-in_scale | 99.03 | 0.84 |
-| efficientnet_b0 | EfficientNet-B0 | test_enriched | scratches | 79.67 | 4.13 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | crazing | 0.0 | 0.0 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | inclusion | 60.01 | 9.13 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | patches | 56.13 | 17.59 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | pitted_surface | 59.15 | 14.92 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | rolled-in_scale | 54.59 | 7.09 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur | scratches | 94.74 | 1.21 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | crazing | 0.0 | 0.0 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | inclusion | 73.64 | 10.18 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | patches | 72.37 | 14.74 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | pitted_surface | 76.4 | 5.36 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | rolled-in_scale | 64.38 | 3.34 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_7px | scratches | 96.87 | 0.49 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | crazing | 0.0 | 0.0 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | inclusion | 50.69 | 8.21 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | patches | 34.88 | 22.63 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | pitted_surface | 36.09 | 30.68 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | rolled-in_scale | 42.26 | 14.1 |
-| efficientnet_b0 | EfficientNet-B0 | test_blur_11px | scratches | 92.51 | 1.99 |
-| mobilevit_s | MobileViT-S | test_neu_clean | crazing | 98.91 | 1.24 |
-| mobilevit_s | MobileViT-S | test_neu_clean | inclusion | 97.55 | 0.02 |
-| mobilevit_s | MobileViT-S | test_neu_clean | patches | 99.44 | 0.48 |
-| mobilevit_s | MobileViT-S | test_neu_clean | pitted_surface | 97.69 | 2.55 |
-| mobilevit_s | MobileViT-S | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
-| mobilevit_s | MobileViT-S | test_neu_clean | scratches | 98.59 | 1.29 |
-| mobilevit_s | MobileViT-S | test_enriched | crazing | 82.28 | 4.05 |
-| mobilevit_s | MobileViT-S | test_enriched | inclusion | 95.81 | 2.3 |
-| mobilevit_s | MobileViT-S | test_enriched | patches | 75.75 | 2.95 |
-| mobilevit_s | MobileViT-S | test_enriched | pitted_surface | 63.47 | 1.89 |
-| mobilevit_s | MobileViT-S | test_enriched | rolled-in_scale | 97.6 | 1.69 |
-| mobilevit_s | MobileViT-S | test_enriched | scratches | 66.38 | 1.96 |
-| mobilevit_s | MobileViT-S | test_blur | crazing | 2.18 | 2.48 |
-| mobilevit_s | MobileViT-S | test_blur | inclusion | 67.96 | 5.09 |
-| mobilevit_s | MobileViT-S | test_blur | patches | 52.17 | 17.99 |
-| mobilevit_s | MobileViT-S | test_blur | pitted_surface | 42.45 | 7.61 |
-| mobilevit_s | MobileViT-S | test_blur | rolled-in_scale | 67.36 | 4.93 |
-| mobilevit_s | MobileViT-S | test_blur | scratches | 91.72 | 0.86 |
-| mobilevit_s | MobileViT-S | test_blur_7px | crazing | 3.24 | 3.23 |
-| mobilevit_s | MobileViT-S | test_blur_7px | inclusion | 77.78 | 3.44 |
-| mobilevit_s | MobileViT-S | test_blur_7px | patches | 60.15 | 18.38 |
-| mobilevit_s | MobileViT-S | test_blur_7px | pitted_surface | 51.89 | 5.62 |
-| mobilevit_s | MobileViT-S | test_blur_7px | rolled-in_scale | 76.1 | 3.86 |
-| mobilevit_s | MobileViT-S | test_blur_7px | scratches | 93.91 | 0.88 |
-| mobilevit_s | MobileViT-S | test_blur_11px | crazing | 1.09 | 1.89 |
-| mobilevit_s | MobileViT-S | test_blur_11px | inclusion | 60.39 | 5.97 |
-| mobilevit_s | MobileViT-S | test_blur_11px | patches | 43.24 | 17.47 |
-| mobilevit_s | MobileViT-S | test_blur_11px | pitted_surface | 30.66 | 11.67 |
-| mobilevit_s | MobileViT-S | test_blur_11px | rolled-in_scale | 58.37 | 7.06 |
-| mobilevit_s | MobileViT-S | test_blur_11px | scratches | 89.42 | 1.95 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | crazing | 100.0 | 0.0 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | inclusion | 99.44 | 0.49 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | patches | 100.0 | 0.0 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | pitted_surface | 100.0 | 0.0 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
+| resnet18 | CA-ResNet-18 | test_neu_clean | scratches | 99.45 | 0.48 |
+| resnet18 | CA-ResNet-18 | test_enriched | crazing | 92.67 | 0.68 |
+| resnet18 | CA-ResNet-18 | test_enriched | inclusion | 97.68 | 0.79 |
+| resnet18 | CA-ResNet-18 | test_enriched | patches | 87.93 | 3.86 |
+| resnet18 | CA-ResNet-18 | test_enriched | pitted_surface | 77.28 | 4.71 |
+| resnet18 | CA-ResNet-18 | test_enriched | rolled-in_scale | 98.6 | 1.39 |
+| resnet18 | CA-ResNet-18 | test_enriched | scratches | 74.66 | 5.3 |
+| resnet18 | CA-ResNet-18 | test_blur | crazing | 18.41 | 7.87 |
+| resnet18 | CA-ResNet-18 | test_blur | inclusion | 75.0 | 3.02 |
+| resnet18 | CA-ResNet-18 | test_blur | patches | 92.52 | 5.44 |
+| resnet18 | CA-ResNet-18 | test_blur | pitted_surface | 65.05 | 5.14 |
+| resnet18 | CA-ResNet-18 | test_blur | rolled-in_scale | 63.71 | 2.11 |
+| resnet18 | CA-ResNet-18 | test_blur | scratches | 97.15 | 1.0 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | crazing | 33.4 | 12.98 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | inclusion | 87.84 | 2.27 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | patches | 97.13 | 1.35 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | pitted_surface | 84.91 | 3.49 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | rolled-in_scale | 69.74 | 2.89 |
+| resnet18 | CA-ResNet-18 | test_blur_7px | scratches | 99.72 | 0.49 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | crazing | 0.0 | 0.0 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | inclusion | 65.45 | 3.41 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | patches | 87.22 | 10.59 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | pitted_surface | 37.93 | 8.16 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | rolled-in_scale | 57.98 | 2.04 |
+| resnet18 | CA-ResNet-18 | test_blur_11px | scratches | 94.45 | 1.87 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | crazing | 100.0 | 0.0 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | inclusion | 99.45 | 0.48 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | patches | 100.0 | 0.0 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | pitted_surface | 99.72 | 0.49 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_neu_clean | scratches | 99.72 | 0.49 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | crazing | 93.61 | 1.98 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | inclusion | 98.56 | 1.43 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | patches | 88.45 | 2.58 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | pitted_surface | 81.45 | 5.62 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | rolled-in_scale | 99.53 | 0.81 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_enriched | scratches | 76.97 | 1.39 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | crazing | 8.7 | 15.06 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | inclusion | 69.47 | 1.34 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | patches | 79.07 | 7.69 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | pitted_surface | 63.33 | 2.4 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | rolled-in_scale | 64.66 | 3.16 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur | scratches | 95.8 | 0.52 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | crazing | 14.72 | 25.49 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | inclusion | 84.54 | 3.26 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | patches | 92.12 | 3.97 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | pitted_surface | 80.87 | 1.07 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | rolled-in_scale | 69.87 | 3.3 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_7px | scratches | 97.14 | 0.51 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | crazing | 1.09 | 1.89 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | inclusion | 59.0 | 1.67 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | patches | 62.17 | 14.31 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | pitted_surface | 40.68 | 6.98 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | rolled-in_scale | 59.37 | 4.7 |
+| efficientnet_b0 | MSF-EffNet-B0 V5 | test_blur_11px | scratches | 94.43 | 0.54 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | crazing | 100.0 | 0.0 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | inclusion | 99.17 | 0.83 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | patches | 100.0 | 0.0 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | pitted_surface | 99.44 | 0.49 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | rolled-in_scale | 100.0 | 0.0 |
+| mobilevit_s | MobileViT-S V9 | test_neu_clean | scratches | 99.72 | 0.48 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | crazing | 94.86 | 2.85 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | inclusion | 98.1 | 3.3 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | patches | 91.79 | 0.85 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | pitted_surface | 84.52 | 1.04 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | rolled-in_scale | 99.53 | 0.81 |
+| mobilevit_s | MobileViT-S V9 | test_enriched | scratches | 83.49 | 2.28 |
+| mobilevit_s | MobileViT-S V9 | test_blur | crazing | 1.63 | 2.82 |
+| mobilevit_s | MobileViT-S V9 | test_blur | inclusion | 74.26 | 6.65 |
+| mobilevit_s | MobileViT-S V9 | test_blur | patches | 78.02 | 11.98 |
+| mobilevit_s | MobileViT-S V9 | test_blur | pitted_surface | 67.55 | 4.3 |
+| mobilevit_s | MobileViT-S V9 | test_blur | rolled-in_scale | 64.18 | 0.96 |
+| mobilevit_s | MobileViT-S V9 | test_blur | scratches | 96.28 | 1.15 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | crazing | 3.17 | 5.5 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | inclusion | 88.79 | 3.96 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | patches | 89.4 | 9.37 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | pitted_surface | 87.63 | 3.74 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | rolled-in_scale | 66.42 | 0.56 |
+| mobilevit_s | MobileViT-S V9 | test_blur_7px | scratches | 98.59 | 0.5 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | crazing | 0.0 | 0.0 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | inclusion | 63.92 | 7.72 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | patches | 63.91 | 15.95 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | pitted_surface | 38.25 | 8.67 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | rolled-in_scale | 62.0 | 1.59 |
+| mobilevit_s | MobileViT-S V9 | test_blur_11px | scratches | 93.88 | 1.92 |

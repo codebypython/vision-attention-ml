@@ -166,7 +166,7 @@ def build_or_load_plot_cache(recompute: bool = False) -> dict[str, Any]:
         blur_probs_all, blur_lbls_all = [], []
         for entry in entries:
             seed = int(entry["seed"])
-            model, _, _ = _load_external_checkpoint(key, PROJECT_ROOT / entry["path"], entry.get("model_kwargs", {}), device)
+            model, _, _ = _load_external_checkpoint(key, PROJECT_ROOT / entry["path"], entry.get("model_kwargs", {}), device, arch_key=entry.get("arch_key"))
             model.eval()
             for sk, loader in loaders.items():
                 feats_l, logits_l, lbls_l = [], [], []
@@ -474,8 +474,9 @@ def plot_unified_comparison_charts(uni_fig_dir: Path) -> None:
 
     # 1. fig_u01_pareto_blur_latency_macs.png (5 models, hardware-agnostic MACs X-axis + Kaggle Tesla T4 latencies)
     t4_ms = {
-        "resnet18": "T4: 3.36 ms",
-        "efficientnet_b0": "T4: 8.30 ms",
+        "resnet18": "T4: 3.79 ms",
+        "efficientnet_b0": "T4: 9.74 ms",
+        "mobilevit_s": "T4: 12.05 ms",
         "ca_ms_mobilenetv2_v2": "T4: 10.04 ms",
     }
     with apply_v3_style():
@@ -483,16 +484,16 @@ def plot_unified_comparison_charts(uni_fig_dir: Path) -> None:
         ax.axvspan(0.12, 0.55, color=PALETTE["teal_fill"], alpha=0.45, zorder=0)
         ax.text(0.15, 78.2, "Ngân sách siêu nhẹ (<= 0.55G MACs)", ha="left", va="top", fontsize=8.4, color=PALETTE["teal"], style="italic")
 
-        px = [by_key["ca_ms_mobilenetv2_v2"]["macs_g"], by_key["resnet18"]["macs_g"]]
-        py = [by_key["ca_ms_mobilenetv2_v2"]["blur_f1_mean"], by_key["resnet18"]["blur_f1_mean"]]
-        ax.plot(px, py, linestyle="--", color=PALETTE["navy"], lw=1.4, alpha=0.75, zorder=2)
+        px = [by_key["mobilenetv2"]["macs_g"], by_key["ca_ms_mobilenetv2_v2"]["macs_g"]]
+        py = [by_key["mobilenetv2"]["blur_f1_mean"], by_key["ca_ms_mobilenetv2_v2"]["blur_f1_mean"]]
+        ax.plot(px, py, linestyle="--", color=PALETTE["rose"], lw=1.4, alpha=0.80, zorder=2)
 
         offsets = {
-            "mobilenetv2": (18, 10, "left"),
-            "efficientnet_b0": (20, -2, "left"),
-            "ca_ms_mobilenetv2_v2": (0, 28, "center"),
-            "mobilevit_s": (0, 28, "center"),
-            "resnet18": (-20, -28, "right"),
+            "mobilenetv2": (18, -16, "left"),
+            "efficientnet_b0": (22, 2, "left"),
+            "ca_ms_mobilenetv2_v2": (16, 26, "left"),
+            "mobilevit_s": (0, -32, "center"),
+            "resnet18": (-18, 22, "right"),
         }
 
         for mk in BENCHMARK_5_KEYS:
@@ -746,13 +747,11 @@ def plot_training_and_eval_suite(deep_fig_dir: Path, cache: dict[str, Any]) -> N
             ax2.plot(epochs, all_hist[key]["vl"].mean(0), color=col, lw=2.0, label=MODEL_LABELS_V3[key])
 
         ax1.set_ylim(78.0, 100.8)
-        ax1.text(6.0, 79.2, "EfficientNet-B0 Ep 1: 56.4%", fontsize=7.6, color=MODEL_COLORS_V3["efficientnet_b0"])
         ax1.set_title("(a) Đối sánh Val Macro-F1 (%) Trung bình 3 Hạt giống")
         ax1.set_xlabel("Epoch")
         ax1.set_ylabel("Val Macro-F1 (%)")
 
         ax2.set_ylim(0.24, 0.88)
-        ax2.text(9.0, 0.82, "EfficientNet-B0 Ep 1: 2.90", fontsize=7.6, color=MODEL_COLORS_V3["efficientnet_b0"])
         ax2.set_title("(b) Đối sánh Validation Loss Trung bình 3 Hạt giống")
         ax2.set_xlabel("Epoch")
         ax2.set_ylabel("Validation Loss")
